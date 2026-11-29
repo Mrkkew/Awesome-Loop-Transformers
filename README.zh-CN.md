@@ -9,13 +9,13 @@
 
 <p align="center"><strong>循环 Transformer、潜在推理与测试时计算。<br>汇集论文原文、官方代码与中英文概述，梳理研究进展。</strong></p>
 
-<p align="center"><a href="https://github.com/Mrkkew/Awesome-Loop-Transformers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Mrkkew/Awesome-Loop-Transformers?style=flat-square&labelColor=080b18&color=d8ff55"></a>&nbsp;<a href="#complete-catalog"><img alt="Papers in the full catalog" src="https://img.shields.io/badge/papers-297-5df2ff?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/actions/workflows/ci.yml"><img alt="Data and build" src="https://img.shields.io/github/actions/workflow/status/Mrkkew/Awesome-Loop-Transformers/ci.yml?style=flat-square&label=build&labelColor=080b18"></a>&nbsp;<a href="LICENSE"><img alt="License: CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-a78bfa?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="data/papers.json"><img alt="JSON catalog" src="https://img.shields.io/badge/data-JSON-c6ff4a?style=flat-square&labelColor=080b18"></a></p>
+<p align="center"><a href="https://github.com/Mrkkew/Awesome-Loop-Transformers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Mrkkew/Awesome-Loop-Transformers?style=flat-square&labelColor=080b18&color=d8ff55"></a>&nbsp;<a href="#complete-catalog"><img alt="Papers in the full catalog" src="https://img.shields.io/badge/papers-300-5df2ff?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/actions/workflows/ci.yml"><img alt="Data and build" src="https://img.shields.io/github/actions/workflow/status/Mrkkew/Awesome-Loop-Transformers/ci.yml?style=flat-square&label=build&labelColor=080b18"></a>&nbsp;<a href="LICENSE"><img alt="License: CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-a78bfa?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="data/papers.json"><img alt="JSON catalog" src="https://img.shields.io/badge/data-JSON-c6ff4a?style=flat-square&labelColor=080b18"></a></p>
 
 <p align="center"><a href="https://awesome-loop-transformers.liyulin.workers.dev/#catalog"><strong>搜索交互式论文目录 ↗</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/issues/new?template=paper-suggestion.yml">推荐论文</a></p>
 
 <p align="center"><a href="#start-here"><strong>🧭 阅读路线</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#tutorial"><strong>🧪 动手教程</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#essential-reading"><strong>📌 推荐阅读</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#complete-catalog"><strong>📚 完整目录</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#contributing"><strong>🤝 参与贡献</strong></a></p>
 
-<p align="center"><sub>297 篇论文 · 9 个研究方向 · English / 简体中文 · 文献更新: 2026-11-27</sub></p>
+<p align="center"><sub>300 篇论文 · 9 个研究方向 · English / 简体中文 · 文献更新: 2026-11-29</sub></p>
 
 ---
 
@@ -69,7 +69,7 @@
 
 **广义潜在推理：**连续思维、隐式 CoT 与递归推理等方向的代表性工作，包括 Coconut、HRM 和 TRM。这些方法不一定采用循环 Transformer，因此单独分类。
 
-2024 年以来共收录 **292** 项工作，其中核心方向 **248** 项、广义潜在推理 **44** 项；目录同时保留更早的基础研究。
+2024 年以来共收录 **295** 项工作，其中核心方向 **251** 项、广义潜在推理 **44** 项；目录同时保留更早的基础研究。
 
 <a id="complete-catalog"></a>
 
@@ -82,8 +82,8 @@
 | **[基础与理论](#foundations--theory)** | 33 | 表达能力、可编程性，以及长度与深度泛化。 |
 | **[架构与扩展](#architectures--scaling)** | 57 | 参数共享、循环核心、MoE、多分辨率设计与扩展规律。 |
 | **[潜在推理](#latent-reasoning)** | 24 | 测试时深度、隐状态中的多步计算，以及潜在 CoT。 |
-| **[自适应计算](#adaptive-compute)** | 29 | Token 级路由、学习式停止、提前退出与预算条件深度。 |
-| **[训练与机制分析](#training--analysis)** | 41 | 优化、稳定性、收敛、不动点与过度思考。 |
+| **[自适应计算](#adaptive-compute)** | 30 | Token 级路由、学习式停止、提前退出与预算条件深度。 |
+| **[训练与机制分析](#training--analysis)** | 43 | 优化、稳定性、收敛、不动点与过度思考。 |
 | **[系统与应用](#systems--applications)** | 48 | 推理延迟、KV 内存、并行循环，以及代码与工具调用。 |
 | **[循环视觉、扩散与多模态](#looped-vision,-diffusion--multimodal)** | 14 | 扩散、视频、视觉语言、检索、机器人与科学成像中的循环深度。 |
 | **[安全与监控](#safety--monitoring)** | 7 | 随循环深度变化的越狱风险、潜在计算监控、激活引导与深度稳健对齐。 |
@@ -742,7 +742,12 @@
 ### 自适应计算
 
 <details>
-<summary><strong>2026</strong> · 26 篇</summary>
+<summary><strong>2026</strong> · 27 篇</summary>
+
+- **[Practice Makes Fluent: Learning to Use Earlier Predictions in Looped Models](https://arxiv.org/abs/2611.33722)**<br>
+  Minseok seo, Hee-Seon Kim, Changick Kim · *arXiv 2026*<br>
+  让循环模型靠“练习”而不是额外的停机损失来少跑几轮。难点在于：共享权重的更新可能改善早期预测却损害最后一轮，而退出门又必须跟上质量不断变化的早期预测。FLUENT 不需要额外标签或奖励：把初始模型最后一轮的预测蒸馏进早期预测，同时把当前最后一轮的预测锚定到同一个冻结教师，再训练退出门在“与当前最后一轮不一致”和计算成本之间权衡。在未见过的 Crafter 世界里更浅深度即更好，LIBERO 用更少 action-head 迭代提升成功率，语言模型在更低所选深度下保持准确率；真机上成功率从 62.3% 提到 74.6%，成功回合的平均耗时从 69 秒降到 31 秒。<br>
+  [论文](https://arxiv.org/abs/2611.33722) · [代码](https://msseok96-cpu.github.io/FLUENT/)
 
 - **[SwiftLoop: Selective Refinement for Adaptive Implicit Reasoning in Looped Transformers](https://arxiv.org/abs/2611.31481)**<br>
   Tianyi Zhao, Ke Wan, Chen Chen · *arXiv 2026*<br>
@@ -903,7 +908,17 @@
 ### 训练与机制分析
 
 <details>
-<summary><strong>2026</strong> · 39 篇</summary>
+<summary><strong>2026</strong> · 41 篇</summary>
+
+- **[Beyond the Last Loop: Reinforcement Learning with a Teacher Extrapolated from the Model Itself](https://arxiv.org/abs/2611.31939)**<br>
+  Linghua Zhang · *arXiv 2026*<br>
+  指出循环语言模型上用可验证奖励做 RL 时信号太稀：结果每个回答只有一位，把奖励摊到各轮则是在用最后一轮采出的 token 训练中间轮。ELGO 在 GRPO 上增加一个逐 token 的稠密蒸馏项，目标是由第一轮到最后一轮外推出的分布；该分布来自一份冻结的锚副本，当学生到它的 KL 低于阈值时把锚换成当前模型，于是教师随学生进步而不会追逐自己的外推。一批之内，结果奖励在正确与错误回答间分配概率，教师决定回答内部哪些 token 更可取。在 Ouro-1.4B-Thinking 的五个数学基准上，avg@8 由 GRPO 的 62.32 提到 64.20，每个基准都最好；而把奖励摊到各轮的做法低于基线。<br>
+  [论文](https://arxiv.org/abs/2611.31939)
+
+- **[The Teacher Is Already Inside: Self-Distilling Looped Language Models Beyond Their Last Loop](https://arxiv.org/abs/2611.32452)**<br>
+  Linghua Zhang · *arXiv 2026*<br>
+  循环语言模型的后训练不好做：纯奖励 RL 需要验证器且每个回答只有一位信号，把奖励摊到各轮会让每一轮的熵塌掉，跨轮自蒸馏又只能教中间轮，因为最后一轮无法向自己那份冻结副本学习（初始化时损失为零）。ELPSD 改为利用模型里本已存在的策略——由第一轮到最后一轮外推得到的下一 token 分布——在自身 rollout 的每个已访问前缀上用精确反向 KL 把最后一轮蒸馏过去。教师与学生是同一个冻结模型，因此不需要奖励、外部教师或特权上下文；目标可证明地以权重 1+w 把最后一轮拉向基线的最后一轮、以权重 w 推离基线的第一轮。在 Ouro-1.4B-Thinking 的五个数学基准上，avg@8 从 61.15 升到 63.69，超过使用验证器的 GRPO（62.32）。<br>
+  [论文](https://arxiv.org/abs/2611.32452)
 
 - **[Loop-Count Schedules in Looped Transformers: An Empirical Study](https://arxiv.org/abs/2611.29704)**<br>
   Konstantin Kolokolov · *arXiv 2026*<br>

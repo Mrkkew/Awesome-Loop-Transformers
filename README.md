@@ -9,13 +9,13 @@
 
 <p align="center"><strong>Looped Transformers, latent reasoning, and test-time compute.<br>A bilingual reading guide with papers, official code, and research summaries.</strong></p>
 
-<p align="center"><a href="https://github.com/Mrkkew/Awesome-Loop-Transformers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Mrkkew/Awesome-Loop-Transformers?style=flat-square&labelColor=080b18&color=d8ff55"></a>&nbsp;<a href="#complete-catalog"><img alt="Papers in the full catalog" src="https://img.shields.io/badge/papers-297-5df2ff?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/actions/workflows/ci.yml"><img alt="Data and build" src="https://img.shields.io/github/actions/workflow/status/Mrkkew/Awesome-Loop-Transformers/ci.yml?style=flat-square&label=build&labelColor=080b18"></a>&nbsp;<a href="LICENSE"><img alt="License: CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-a78bfa?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="data/papers.json"><img alt="JSON catalog" src="https://img.shields.io/badge/data-JSON-c6ff4a?style=flat-square&labelColor=080b18"></a></p>
+<p align="center"><a href="https://github.com/Mrkkew/Awesome-Loop-Transformers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Mrkkew/Awesome-Loop-Transformers?style=flat-square&labelColor=080b18&color=d8ff55"></a>&nbsp;<a href="#complete-catalog"><img alt="Papers in the full catalog" src="https://img.shields.io/badge/papers-300-5df2ff?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/actions/workflows/ci.yml"><img alt="Data and build" src="https://img.shields.io/github/actions/workflow/status/Mrkkew/Awesome-Loop-Transformers/ci.yml?style=flat-square&label=build&labelColor=080b18"></a>&nbsp;<a href="LICENSE"><img alt="License: CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-a78bfa?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="data/papers.json"><img alt="JSON catalog" src="https://img.shields.io/badge/data-JSON-c6ff4a?style=flat-square&labelColor=080b18"></a></p>
 
 <p align="center"><a href="https://awesome-loop-transformers.liyulin.workers.dev/#catalog"><strong>Search the interactive catalog ↗</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/issues/new?template=paper-suggestion.yml">Suggest a paper</a></p>
 
 <p align="center"><a href="#start-here"><strong>🧭 Start here</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#tutorial"><strong>🧪 Tutorial</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#essential-reading"><strong>📌 Essential reading</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#complete-catalog"><strong>📚 Full catalog</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#contributing"><strong>🤝 Contribute</strong></a></p>
 
-<p align="center"><sub>297 papers · 9 research topics · English / 简体中文 · Last research update: 2026-11-27</sub></p>
+<p align="center"><sub>300 papers · 9 research topics · English / 简体中文 · Last research update: 2026-11-29</sub></p>
 
 ---
 
@@ -69,7 +69,7 @@ Eight entry points, from shared-depth architectures to latent reasoning. Short n
 
 **Broader latent reasoning:** selected work on continuous thoughts, implicit CoT, and recursive reasoning, including Coconut, HRM, and TRM. These methods need not use a looped Transformer and are listed separately.
 
-Of the **292 works from 2024 onward**, **248** belong to the core track and **44** to broader latent reasoning. Earlier foundations are also included.
+Of the **295 works from 2024 onward**, **251** belong to the core track and **44** to broader latent reasoning. Earlier foundations are also included.
 
 <a id="complete-catalog"></a>
 
@@ -82,8 +82,8 @@ Choose a topic below, then expand a year. Papers are ordered newest first within
 | **[Foundations & Theory](#foundations--theory)** | 33 | Expressivity, programmability, in-context optimization, length and depth generalization. |
 | **[Architectures & Scaling](#architectures--scaling)** | 57 | Weight sharing, recurrent cores, MoE, multi-resolution designs, and scaling laws. |
 | **[Latent Reasoning](#latent-reasoning)** | 24 | Test-time depth, silent multi-step computation, Huginn, Ouro, and latent CoT. |
-| **[Adaptive Compute](#adaptive-compute)** | 29 | Token routing, learned halting, early exit, and budget-conditioned depth. |
-| **[Training & Analysis](#training--analysis)** | 41 | Optimization, stability, residual scaling, fixed points, and mechanistic studies. |
+| **[Adaptive Compute](#adaptive-compute)** | 30 | Token routing, learned halting, early exit, and budget-conditioned depth. |
+| **[Training & Analysis](#training--analysis)** | 43 | Optimization, stability, residual scaling, fixed points, and mechanistic studies. |
 | **[Systems & Applications](#systems--applications)** | 48 | Serving, KV memory, parallel loops, code, and tool use. |
 | **[Looped Vision, Diffusion & Multimodal](#looped-vision,-diffusion--multimodal)** | 14 | Diffusion, video, vision-language, retrieval, robotics, and scientific imaging built on repeated depth. |
 | **[Safety & Monitoring](#safety--monitoring)** | 7 | Depth-dependent jailbreaks, latent monitoring, steering, and depth-robust alignment. |
@@ -742,7 +742,12 @@ Choose a topic below, then expand a year. Papers are ordered newest first within
 ### Adaptive Compute
 
 <details>
-<summary><strong>2026</strong> · 26 papers</summary>
+<summary><strong>2026</strong> · 27 papers</summary>
+
+- **[Practice Makes Fluent: Learning to Use Earlier Predictions in Looped Models](https://arxiv.org/abs/2611.33722)**<br>
+  Minseok seo, Hee-Seon Kim, Changick Kim · *arXiv 2026*<br>
+  Trains looped models to spend fewer iterations by practice rather than by adding a halting loss, which is hard because shared-weight updates can improve early predictions while damaging the final one, and because the exit gate has to track early predictions whose quality keeps moving. FLUENT needs no extra labels or rewards: it distils the initial model's final-loop prediction into the early predictions, anchors the current final-loop prediction to that same frozen teacher, and trains the exit gate to trade disagreement with the current final-loop prediction against computation cost. It improves performance at shallower depth in unseen Crafter worlds, raises LIBERO success with fewer action-head iterations, keeps language-model accuracy at lower selected depth, and on a real robot lifts success from 62.3% to 74.6% while cutting mean time over successful episodes from 69 s to 31 s.<br>
+  [Paper](https://arxiv.org/abs/2611.33722) · [Code](https://msseok96-cpu.github.io/FLUENT/)
 
 - **[SwiftLoop: Selective Refinement for Adaptive Implicit Reasoning in Looped Transformers](https://arxiv.org/abs/2611.31481)**<br>
   Tianyi Zhao, Ke Wan, Chen Chen · *arXiv 2026*<br>
@@ -903,7 +908,17 @@ Choose a topic below, then expand a year. Papers are ordered newest first within
 ### Training & Analysis
 
 <details>
-<summary><strong>2026</strong> · 39 papers</summary>
+<summary><strong>2026</strong> · 41 papers</summary>
+
+- **[Beyond the Last Loop: Reinforcement Learning with a Teacher Extrapolated from the Model Itself](https://arxiv.org/abs/2611.31939)**<br>
+  Linghua Zhang · *arXiv 2026*<br>
+  Argues that verifiable-reward RL on looped LMs is starved of signal, since the outcome carries one bit per response and spreading it over loops trains intermediate loops on tokens sampled from the last. ELGO adds a dense per-token distillation term to GRPO toward the distribution extrapolated from the first loop through the last, computed from a frozen anchor copy that is swapped for the current model once the student's KL to it falls below a threshold, so the teacher tracks the student without chasing its own extrapolation; inside a batch the outcome reward splits probability between correct and incorrect responses while the teacher decides which tokens are preferred. On Ouro-1.4B-Thinking it raises avg@8 across five maths benchmarks from 62.32 with GRPO to 64.20, best on every benchmark, whereas spreading the reward over loops lands below the base model.<br>
+  [Paper](https://arxiv.org/abs/2611.31939)
+
+- **[The Teacher Is Already Inside: Self-Distilling Looped Language Models Beyond Their Last Loop](https://arxiv.org/abs/2611.32452)**<br>
+  Linghua Zhang · *arXiv 2026*<br>
+  Post-training looped LMs is awkward: reward-only RL needs a verifier and only one bit per response, spreading that reward over loops collapses every loop's entropy, and cross-loop self-distillation can only teach intermediate loops because the last loop cannot learn from its own frozen copy. ELPSD instead exploits a policy the model already contains, the next-token distribution extrapolated from the first loop through the last, and distils the last loop towards it on its own rollouts with exact reverse KL at every visited prefix. Teacher and student are the same frozen model, so no reward, external teacher or privileged context is needed, and the objective provably pulls the last loop towards the base model's last loop with weight 1+w and away from its first loop with weight w. On Ouro-1.4B-Thinking it lifts avg@8 from 61.15 to 63.69 over five maths benchmarks, ahead of GRPO at 62.32, which uses a verifier.<br>
+  [Paper](https://arxiv.org/abs/2611.32452)
 
 - **[Loop-Count Schedules in Looped Transformers: An Empirical Study](https://arxiv.org/abs/2611.29704)**<br>
   Konstantin Kolokolov · *arXiv 2026*<br>
