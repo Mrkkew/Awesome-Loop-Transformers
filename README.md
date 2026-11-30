@@ -309,7 +309,7 @@ Choose a topic below, then expand a year. Papers are ordered newest first within
 
 - **[Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals](https://arxiv.org/abs/2611.31094)**<br>
   Xuanlei Zhao et al. · *arXiv 2026*<br>
-  LoopRes turns loops into large gains for LLMs that were not pretrained with them. Each looped layer attends directly to the outputs of earlier loops through a trainable loop-aware key, which matters because iterates of the same layers grow hard to tell apart, and a residual window over the latest W loops forces every pass to build incrementally on recent ones. Across 6 pretrained LLMs from 3 families and 9 benchmarks, at 2x compute it improves Qwen3-1.7B-Base by 29.1% over SFT, more than doubling the previous best, holds up to 30B, and scales more steeply than SFT as compute grows.<br>
+  LoopRes turns loops into large gains for LLMs that were not pretrained with them. Each looped layer attends directly to the outputs of earlier loops through a trainable loop-aware key, which matters because iterates of the same layers grow hard to tell apart, and a residual window over the latest W loops forces every pass to build incrementally on recent ones. Across 6 pretrained LLMs from 3 families and 9 benchmarks, at 2x compute it improves Qwen3-1.7B-Base by 29.1% over SFT, more than double the gain of the strongest baseline, holds up to 30B, and scales more steeply than SFT as compute grows.<br>
   [Paper](https://arxiv.org/abs/2611.31094)
 
 - **[Attention Latent Feedback](https://arxiv.org/abs/2611.31154)**<br>

@@ -309,7 +309,7 @@
 
 - **[Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals](https://arxiv.org/abs/2611.31094)**<br>
   Xuanlei Zhao et al. · *arXiv 2026*<br>
-  让没有用循环预训练的 LLM 也能从循环里拿到大幅收益。每个循环层通过可训练的“循环感知”键直接注意更早几轮输出的残差，这一点很关键，因为同一层的多次迭代越来越难区分；再把注意力限制在最近 W 轮的窗口内，迫使每一轮在近期结果上增量构建。在 3 个模型家族、6 个预训练 LLM、9 个基准上，2 倍算力下 Qwen3-1.7B-Base 比 SFT 高 29.1%（超过此前最好方法的两倍），到 30B 仍成立，且随算力增长比 SFT 上升更陡。<br>
+  让没有用循环预训练的 LLM 也能从循环里拿到大幅收益。每个循环层通过可训练的“循环感知”键直接注意更早几轮输出的残差，这一点很关键，因为同一层的多次迭代越来越难区分；再把注意力限制在最近 W 轮的窗口内，迫使每一轮在近期结果上增量构建。在 3 个模型家族、6 个预训练 LLM、9 个基准上，2 倍算力下 Qwen3-1.7B-Base 比 SFT 高 29.1%（增益是最强基线方法的两倍多），到 30B 仍成立，且随算力增长比 SFT 上升更陡。<br>
   [论文](https://arxiv.org/abs/2611.31094)
 
 - **[Attention Latent Feedback](https://arxiv.org/abs/2611.31154)**<br>
