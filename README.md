@@ -442,9 +442,9 @@ Choose a topic below, then expand a year. Papers are ordered newest first within
   Asks how an MoE should be looped and answers with Foil: flatten expert layers so each pass routes over twice as many experts, and untie attention per pass while experts and routers stay shared, lowering loss and balancing routing at 100B tokens.<br>
   [Paper](https://arxiv.org/abs/2609.35751) · [Code](https://github.com/SR-A-W/how-to-loop-moe)
 
-- **[Storing Is Not Remembering: LSTM-UT and Bounded Gated Memory for Looped Transformers](https://arxiv.org/abs/2609.19521)**<br>
+- **[LSTM-UT and Bounded Gated Memory for Looped Transformers](https://arxiv.org/abs/2609.19521)**<br>
   Aras Kavuncu, Muhammad Burhan Hafez · *arXiv 2026*<br>
-  Shows that keeping more history is not the same as making it usable, then adds a small bounded gated cell state to the shared block; trained to depth 12, it holds 99.7% exact accuracy at depth 60 and stays above 99.95% at depth 1,000.<br>
+  Treats looped depth as a rollout of a dynamical system on Rule 30 and separates the two abilities that LSTM-UT bundles together: a fixed decay on the residual stream is enough to keep rolling out beyond the trained depth, and an input-dependent gate is enough to recall earlier rows, while stacking the two naively does neither reliably. Trained to depth 12 it reaches 99.67±0.56 at depth 60 over five seeds, but depth 1,000 depends on the seed and spans 4.74% to 99.98%, so the headline number is a best-seed result.<br>
   [Paper](https://arxiv.org/abs/2609.19521)
 
 - **[MoRE: Mixture of Reused Experts](https://arxiv.org/abs/2609.18176)**<br>

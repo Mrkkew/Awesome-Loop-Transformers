@@ -442,9 +442,9 @@
   研究 MoE 应当如何循环，提出 Foil：压平专家层使每一轮从大一倍的专家池中路由，并让每轮拥有独立注意力参数而专家与路由器保持共享，在 100B token 上降低损失并改善路由均衡。<br>
   [论文](https://arxiv.org/abs/2609.35751) · [代码](https://github.com/SR-A-W/how-to-loop-moe)
 
-- **[Storing Is Not Remembering: LSTM-UT and Bounded Gated Memory for Looped Transformers](https://arxiv.org/abs/2609.19521)**<br>
+- **[LSTM-UT and Bounded Gated Memory for Looped Transformers](https://arxiv.org/abs/2609.19521)**<br>
   Aras Kavuncu, Muhammad Burhan Hafez · *arXiv 2026*<br>
-  指出保留更多历史并不等于历史可用，并在共享块中加入小型有界门控单元状态；仅在深度 12 训练，即在深度 60 保持 99.7% 精确精度，深度 1000 时仍高于 99.95%。<br>
+  把循环深度当作动力系统的逐步展开：在 Rule 30 上拆开 LSTM-UT 一并带来的两种能力——残差流上一个固定的衰减就足以在训练深度之外继续展开，输入相关的门控就足以召回更早的行，而把两者直接叠加反而都不可靠。训练到深度 12，深度 60 的五种子均值为 99.67±0.56；深度 1000 则依种子而定，跨度 4.74% 到 99.98%，最高值只是最好的那个种子。<br>
   [论文](https://arxiv.org/abs/2609.19521)
 
 - **[MoRE: Mixture of Reused Experts](https://arxiv.org/abs/2609.18176)**<br>
