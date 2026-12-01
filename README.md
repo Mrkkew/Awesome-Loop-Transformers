@@ -305,7 +305,7 @@ Choose a topic below, then expand a year. Papers are ordered newest first within
 - **[Scaling Looped MoE Language Models under Matched Budgets: Information Flow and Parameter Allocation](https://arxiv.org/abs/2611.34276)**<br>
   Shipeng Bai et al. · *arXiv 2026*<br>
   Improves information flow in looped MoE models with gated inner-loop state updates and a cross-stage residual, then searches configurations under strict iso-parameter and iso-FLOP budgets: a single-pass core of 25-35% of the total unrolled depth, with the saved parameters reallocated into more routed experts, wins at no extra compute. After 1T pre-training tokens, a 69B MLA and a 51B KDA MoE beat budget-matched non-recurrent baselines by 1.16 and 2.29 points on four benchmarks, and a 200B-token reproduction reaches lower perplexity than other looped designs.<br>
-  [Paper](https://arxiv.org/abs/2611.34276) · [Code](https://github.com/lxi01766/Scaling-Looped-MoE-Language-Models-under-Matched-Budgets-Information-Flow-and-Parameter-Allocation)
+  [Paper](https://arxiv.org/abs/2611.34276)
 
 - **[Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals](https://arxiv.org/abs/2611.31094)**<br>
   Xuanlei Zhao et al. · *arXiv 2026*<br>
@@ -1415,7 +1415,7 @@ Choose a topic below, then expand a year. Papers are ordered newest first within
 - **[loopxDINO: Dense Visual Prediction via Iterative Latent Reasoning](https://arxiv.org/abs/2611.29180)**<br>
   Xiangjing An, Zhibin Jiao, Aiting Chen · *arXiv 2026*<br>
   Replaces decoder depth with iteration. A frozen DINOv2-Base caches static keys and values once, and a 7.96M-parameter weight-tied cross-attention decoder updates its queries for T iterations, stabilised by step-conditioned adaLN, a LayerNorm manifold regulariser and learnable residual damping, with intermediate masks fed back as spatial attention biases. On Pascal VOC 2012 it reaches 85.66% mIoU and 65.01% Boundary IoU with 72.5% fewer parameters than a 6-layer DINO decoder, and with adaptive computation it runs at 87.3 FPS while keeping 29.64% mIoU under 60% occlusion.<br>
-  [Paper](https://arxiv.org/abs/2611.29180) · [Code](https://github.com/loopxDINO/loopxDINO)
+  [Paper](https://arxiv.org/abs/2611.29180)
 
 - **[LoopSight: Looped Vision Transformers with Gated Prediction Memory](https://arxiv.org/abs/2611.28575)**<br>
   Zhaozhi Wang, Mingrui Wu, Jiaming Zhao, An-Syu Li, Jun Luo · *arXiv 2026*<br>

@@ -305,7 +305,7 @@
 - **[Scaling Looped MoE Language Models under Matched Budgets: Information Flow and Parameter Allocation](https://arxiv.org/abs/2611.34276)**<br>
   Shipeng Bai et al. · *arXiv 2026*<br>
   先用门控的循环内状态更新与跨阶段残差改进信息流，再在严格等参数、等 FLOP 的预算下搜索配置：单遍 core 深度取展开总深度的 25%–35%，把省下的参数挪去增加每层路由专家数，零额外算力即最优。训练 1T token 后，69B MLA 与 51B KDA 两个 MoE 在四个基准上分别比同预算的非循环基线高 1.16 与 2.29 个点；200B token 的复现实验中困惑度也低于其他循环设计。<br>
-  [论文](https://arxiv.org/abs/2611.34276) · [代码](https://github.com/lxi01766/Scaling-Looped-MoE-Language-Models-under-Matched-Budgets-Information-Flow-and-Parameter-Allocation)
+  [论文](https://arxiv.org/abs/2611.34276)
 
 - **[Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals](https://arxiv.org/abs/2611.31094)**<br>
   Xuanlei Zhao et al. · *arXiv 2026*<br>
@@ -1415,7 +1415,7 @@
 - **[loopxDINO: Dense Visual Prediction via Iterative Latent Reasoning](https://arxiv.org/abs/2611.29180)**<br>
   Xiangjing An, Zhibin Jiao, Aiting Chen · *arXiv 2026*<br>
   用迭代取代解码器的堆叠深度。冻结的 DINOv2-Base 只前向一次并缓存静态 K/V，一个 7.96M 参数的共享权重交叉注意力解码器用 T 轮更新 query，靠 step 条件 adaLN、LayerNorm 超椭球流形正则与可学习残差阻尼保持稳定，中间掩码再作为空间注意力偏置反馈回去。Pascal VOC 2012 上达到 85.66% mIoU、65.01% Boundary IoU，参数比 6 层 DINO 解码器少 72.5%；配合自适应计算可跑 87.3 FPS，在 60% 遮挡下仍保留 29.64% mIoU。<br>
-  [论文](https://arxiv.org/abs/2611.29180) · [代码](https://github.com/loopxDINO/loopxDINO)
+  [论文](https://arxiv.org/abs/2611.29180)
 
 - **[LoopSight: Looped Vision Transformers with Gated Prediction Memory](https://arxiv.org/abs/2611.28575)**<br>
   Zhaozhi Wang, Mingrui Wu, Jiaming Zhao, An-Syu Li, Jun Luo · *arXiv 2026*<br>
