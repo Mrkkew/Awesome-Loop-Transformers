@@ -27,6 +27,7 @@ const intro = {
     scope: '**Looped Transformers:** models that reuse a learned Transformer layer, block, or stack through depth within a forward pass, alongside related theory, training, systems, and applications.\n\n**Broader latent reasoning:** selected work on continuous thoughts, implicit CoT, and recursive reasoning, including Coconut, HRM, and TRM. These methods need not use a looped Transformer and are listed separately.',
     map: [
       ['Foundations & Theory', 'Expressivity, programmability, in-context optimization, length and depth generalization.'],
+      ['Surveys & Overviews', 'Roadmaps and conceptual overviews that map the field rather than propose a new block.'],
       ['Architectures & Scaling', 'Weight sharing, recurrent cores, MoE, multi-resolution designs, and scaling laws.'],
       ['Latent Reasoning', 'Test-time depth, silent multi-step computation, Huginn, Ouro, and latent CoT.'],
       ['Adaptive Compute', 'Token routing, learned halting, early exit, and budget-conditioned depth.'],
@@ -94,6 +95,7 @@ const intro = {
     scope: '**循环 Transformer：**在一次前向计算中沿深度复用 Transformer 层、模块或层栈的模型，以及相关的理论、训练、系统与应用研究。\n\n**广义潜在推理：**连续思维、隐式 CoT 与递归推理等方向的代表性工作，包括 Coconut、HRM 和 TRM。这些方法不一定采用循环 Transformer，因此单独分类。',
     map: [
       ['基础与理论', '表达能力、可编程性，以及长度与深度泛化。'],
+      ['综述与总览', '梳理领域脉络的路线图与概念性总览。'],
       ['架构与扩展', '参数共享、循环核心、MoE、多分辨率设计与扩展规律。'],
       ['潜在推理', '测试时深度、隐状态中的多步计算，以及潜在 CoT。'],
       ['自适应计算', 'Token 级路由、学习式停止、提前退出与预算条件深度。'],
