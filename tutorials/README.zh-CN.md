@@ -48,6 +48,7 @@ jupyter lab tutorials/loop-transformers.zh-CN.ipynb
 | 文件 | 是什么 |
 | --- | --- |
 | `build_notebooks.py` | 两份 notebook 的唯一来源：每种语言写一遍正文，代码完全相同 |
+| `check_notebooks.py` | 跑一遍两份 notebook，并检查已提交的版本仍与生成脚本一致（CI 跑的就是它） |
 | `loop-transformers.ipynb` | 英文 notebook，带输出与图 |
 | `loop-transformers.zh-CN.ipynb` | 中文 notebook，结构与数字完全对应 |
 | `figures/*.png` | 五张图，同时内嵌在 notebook 里 |
@@ -56,6 +57,7 @@ notebook 是生成出来的：要改内容请改 `build_notebooks.py` 再重建�
 
 ```bash
 python tutorials/build_notebooks.py --execute    # 需要 torch 与 nbclient
+python tutorials/check_notebooks.py             # CI 跑的检查
 ```
 
 ## 许可

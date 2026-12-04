@@ -54,6 +54,7 @@ cell prints a message and the rest of the notebook still runs.
 | File | What it is |
 | --- | --- |
 | `build_notebooks.py` | Single source for both notebooks: prose once per language, identical code |
+| `check_notebooks.py` | Runs both notebooks and checks the committed copies still match the generator (this is the CI job) |
 | `loop-transformers.ipynb` | The English notebook, with outputs and figures |
 | `loop-transformers.zh-CN.ipynb` | The Chinese notebook, same structure and numbers |
 | `figures/*.png` | The five figures, also embedded in the notebooks |
@@ -63,6 +64,7 @@ editing notebook JSON:
 
 ```bash
 python tutorials/build_notebooks.py --execute    # needs torch + nbclient
+python tutorials/check_notebooks.py             # what CI runs
 ```
 
 ## Licence

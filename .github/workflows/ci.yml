@@ -21,3 +21,18 @@ jobs:
       - name: Ensure generated artifacts are current
         run: git diff --exit-code README.md README.zh-CN.md data/papers.json
       - run: npm run build
+
+  notebooks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install CPU PyTorch and notebook tooling
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install matplotlib nbformat nbclient ipykernel
+      - name: Execute the tutorial notebooks
+        run: python tutorials/check_notebooks.py

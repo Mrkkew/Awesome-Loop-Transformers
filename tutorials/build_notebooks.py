@@ -1129,11 +1129,14 @@ notebook 改变了你读其中某一篇的方式，它就完成任务了。
 
 def build(lang: str) -> nbformat.NotebookNode:
     nb = new_notebook()
-    for cell in CHAPTERS:
+    for index, cell in enumerate(CHAPTERS):
+        # Stable cell ids keep rebuilds diff-clean; nbformat would otherwise invent
+        # a fresh random id for every cell on every run.
+        cid = f"c{index:02d}"
         if cell["type"] == "md":
-            nb.cells.append(new_markdown_cell(cell[lang]))
+            nb.cells.append(new_markdown_cell(cell[lang], id=cid))
         else:
-            nb.cells.append(new_code_cell(cell["src"]))
+            nb.cells.append(new_code_cell(cell["src"], id=cid))
     nb.metadata.update(
         {
             "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
@@ -1161,7 +1164,13 @@ def main() -> None:
         if args.execute:
             from nbclient import NotebookClient
 
-            client = NotebookClient(nb, timeout=900, kernel_name="python3", resources={"metadata": {"path": HERE}})
+            client = NotebookClient(
+                nb,
+                timeout=900,
+                kernel_name="python3",
+                record_timing=False,  # timestamps would churn the committed files
+                resources={"metadata": {"path": HERE}},
+            )
             client.execute()
         nbformat.write(nb, path)
         print(f"wrote {path.relative_to(HERE.parent)} ({len(nb.cells)} cells)")
