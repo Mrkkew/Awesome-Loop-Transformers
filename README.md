@@ -9,13 +9,13 @@
 
 <p align="center"><strong>Looped Transformers, latent reasoning, and test-time compute.<br>A bilingual reading guide with papers, official code, and research summaries.</strong></p>
 
-<p align="center"><a href="https://github.com/Mrkkew/Awesome-Loop-Transformers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Mrkkew/Awesome-Loop-Transformers?style=flat-square&labelColor=080b18&color=d8ff55"></a>&nbsp;<a href="#complete-catalog"><img alt="Papers in the full catalog" src="https://img.shields.io/badge/papers-329-5df2ff?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/actions/workflows/ci.yml"><img alt="Data and build" src="https://img.shields.io/github/actions/workflow/status/Mrkkew/Awesome-Loop-Transformers/ci.yml?style=flat-square&label=build&labelColor=080b18"></a>&nbsp;<a href="LICENSE"><img alt="License: CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-a78bfa?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="data/papers.json"><img alt="JSON catalog" src="https://img.shields.io/badge/data-JSON-c6ff4a?style=flat-square&labelColor=080b18"></a></p>
+<p align="center"><a href="https://github.com/Mrkkew/Awesome-Loop-Transformers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Mrkkew/Awesome-Loop-Transformers?style=flat-square&labelColor=080b18&color=d8ff55"></a>&nbsp;<a href="#complete-catalog"><img alt="Papers in the full catalog" src="https://img.shields.io/badge/papers-332-5df2ff?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/actions/workflows/ci.yml"><img alt="Data and build" src="https://img.shields.io/github/actions/workflow/status/Mrkkew/Awesome-Loop-Transformers/ci.yml?style=flat-square&label=build&labelColor=080b18"></a>&nbsp;<a href="LICENSE"><img alt="License: CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-a78bfa?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="data/papers.json"><img alt="JSON catalog" src="https://img.shields.io/badge/data-JSON-c6ff4a?style=flat-square&labelColor=080b18"></a></p>
 
 <p align="center"><a href="https://awesome-loop-transformers.liyulin.workers.dev/#catalog"><strong>Search the interactive catalog ↗</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/issues/new?template=paper-suggestion.yml">Suggest a paper</a></p>
 
 <p align="center"><a href="#start-here"><strong>🧭 Start here</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#tutorial"><strong>🧪 Tutorial</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#essential-reading"><strong>📌 Essential reading</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#complete-catalog"><strong>📚 Full catalog</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#contributing"><strong>🤝 Contribute</strong></a></p>
 
-<p align="center"><sub>329 papers · 10 research topics · English / 简体中文 · Last research update: 2026-12-04</sub></p>
+<p align="center"><sub>332 papers · 10 research topics · English / 简体中文 · Last research update: 2026-12-04</sub></p>
 
 ---
 
@@ -69,7 +69,7 @@ Eight entry points, from shared-depth architectures to latent reasoning. Short n
 
 **Broader latent reasoning:** selected work on continuous thoughts, implicit CoT, and recursive reasoning, including Coconut, HRM, and TRM. These methods need not use a looped Transformer and are listed separately.
 
-Of the **324 works from 2024 onward**, **280** belong to the core track and **44** to broader latent reasoning. Earlier foundations are also included.
+Of the **327 works from 2024 onward**, **283** belong to the core track and **44** to broader latent reasoning. Earlier foundations are also included.
 
 <a id="complete-catalog"></a>
 
@@ -80,7 +80,7 @@ Choose a topic below, then expand a year. Papers are ordered newest first within
 | Track | Works | What it covers |
 | --- | :---: | --- |
 | **[Foundations & Theory](#foundations--theory)** | 33 | Expressivity, programmability, in-context optimization, length and depth generalization. |
-| **[Surveys & Overviews](#surveys--overviews)** | 2 | Roadmaps and conceptual overviews that map the field rather than propose a new block. |
+| **[Surveys & Overviews](#surveys--overviews)** | 5 | Roadmaps and conceptual overviews that map the field rather than propose a new block. |
 | **[Architectures & Scaling](#architectures--scaling)** | 66 | Weight sharing, recurrent cores, MoE, multi-resolution designs, and scaling laws. |
 | **[Latent Reasoning](#latent-reasoning)** | 26 | Test-time depth, silent multi-step computation, Huginn, Ouro, and latent CoT. |
 | **[Adaptive Compute](#adaptive-compute)** | 31 | Token routing, learned halting, early exit, and budget-conditioned depth. |
@@ -311,12 +311,27 @@ Choose a topic below, then expand a year. Papers are ordered newest first within
 </details>
 
 <details>
-<summary><strong>2025</strong> · 1 paper</summary>
+<summary><strong>2025</strong> · 4 papers</summary>
+
+- **[Implicit Reasoning in Large Language Models: A Comprehensive Survey](https://arxiv.org/abs/2509.02350)**<br>
+  Jindong Li et al. · *arXiv 2025*<br>
+  Organizes implicit reasoning by execution paradigm rather than by representation: latent optimization, signal-guided control, and layer-recurrent execution, the last being the looped-Transformer family. It also collects the structural, behavioural and representation evidence that implicit reasoning happens at all, plus the metrics and benchmarks used to measure it, which most method papers leave out. Overlaps with the latent-CoT survey above but cuts the field on a different axis, so the two work as complements.<br>
+  [Paper](https://arxiv.org/abs/2509.02350)
 
 - **[A Survey on Latent Reasoning](https://arxiv.org/abs/2507.06203)**<br>
   Rui-Jie Zhu et al. · *arXiv 2025*<br>
   Surveys activation recurrence, hidden-state propagation, compressed reasoning, and implicit-depth approaches across the broader latent-reasoning landscape.<br>
   [Paper](https://arxiv.org/abs/2507.06203) · [Code](https://github.com/multimodal-art-projection/LatentCoT-Horizon)
+
+- **[Reasoning Beyond Language: A Comprehensive Survey on Latent Chain-of-Thought Reasoning](https://arxiv.org/abs/2505.16782)**<br>
+  Xinghao Chen et al. · *EMNLP 2026 Findings*<br>
+  A taxonomy of latent CoT along two axes: token-wise horizontal methods that keep the computation inside the last hidden state, and layer-wise vertical methods that reuse blocks through depth. Each axis lists representative work, compares what the designs trade away in interpretability, speed and training cost, and closes with the design principles and open problems the field has not settled. The quickest way to see how this list's Latent Reasoning and Architectures tracks connect.<br>
+  [Paper](https://arxiv.org/abs/2505.16782)
+
+- **[Stop Overthinking: A Survey on Efficient Reasoning for Large Language Models](https://arxiv.org/abs/2503.16419)**<br>
+  Yang Sui et al. · *TMLR 2025*<br>
+  The survey for the overthinking problem this list keeps running into: longer CoT buys accuracy and then starts paying for redundant steps. Methods are sorted into model-based (distil or train a shorter reasoner), output-based (decide at inference how many steps to take) and prompt-based (control by difficulty or length), with a separate pass over training data, small models and benchmarking. Scope note: it is about reasoning length and when to stop, not about architectural depth, so it pairs with the Adaptive Compute track instead of replacing it.<br>
+  [Paper](https://arxiv.org/abs/2503.16419)
 
 </details>
 

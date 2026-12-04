@@ -9,13 +9,13 @@
 
 <p align="center"><strong>循环 Transformer、潜在推理与测试时计算。<br>汇集论文原文、官方代码与中英文概述，梳理研究进展。</strong></p>
 
-<p align="center"><a href="https://github.com/Mrkkew/Awesome-Loop-Transformers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Mrkkew/Awesome-Loop-Transformers?style=flat-square&labelColor=080b18&color=d8ff55"></a>&nbsp;<a href="#complete-catalog"><img alt="Papers in the full catalog" src="https://img.shields.io/badge/papers-329-5df2ff?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/actions/workflows/ci.yml"><img alt="Data and build" src="https://img.shields.io/github/actions/workflow/status/Mrkkew/Awesome-Loop-Transformers/ci.yml?style=flat-square&label=build&labelColor=080b18"></a>&nbsp;<a href="LICENSE"><img alt="License: CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-a78bfa?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="data/papers.json"><img alt="JSON catalog" src="https://img.shields.io/badge/data-JSON-c6ff4a?style=flat-square&labelColor=080b18"></a></p>
+<p align="center"><a href="https://github.com/Mrkkew/Awesome-Loop-Transformers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Mrkkew/Awesome-Loop-Transformers?style=flat-square&labelColor=080b18&color=d8ff55"></a>&nbsp;<a href="#complete-catalog"><img alt="Papers in the full catalog" src="https://img.shields.io/badge/papers-332-5df2ff?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/actions/workflows/ci.yml"><img alt="Data and build" src="https://img.shields.io/github/actions/workflow/status/Mrkkew/Awesome-Loop-Transformers/ci.yml?style=flat-square&label=build&labelColor=080b18"></a>&nbsp;<a href="LICENSE"><img alt="License: CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-a78bfa?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="data/papers.json"><img alt="JSON catalog" src="https://img.shields.io/badge/data-JSON-c6ff4a?style=flat-square&labelColor=080b18"></a></p>
 
 <p align="center"><a href="https://awesome-loop-transformers.liyulin.workers.dev/#catalog"><strong>搜索交互式论文目录 ↗</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/issues/new?template=paper-suggestion.yml">推荐论文</a></p>
 
 <p align="center"><a href="#start-here"><strong>🧭 阅读路线</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#tutorial"><strong>🧪 动手教程</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#essential-reading"><strong>📌 推荐阅读</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#complete-catalog"><strong>📚 完整目录</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#contributing"><strong>🤝 参与贡献</strong></a></p>
 
-<p align="center"><sub>329 篇论文 · 10 个研究方向 · English / 简体中文 · 文献更新: 2026-12-04</sub></p>
+<p align="center"><sub>332 篇论文 · 10 个研究方向 · English / 简体中文 · 文献更新: 2026-12-04</sub></p>
 
 ---
 
@@ -69,7 +69,7 @@
 
 **广义潜在推理：**连续思维、隐式 CoT 与递归推理等方向的代表性工作，包括 Coconut、HRM 和 TRM。这些方法不一定采用循环 Transformer，因此单独分类。
 
-2024 年以来共收录 **324** 项工作，其中核心方向 **280** 项、广义潜在推理 **44** 项；目录同时保留更早的基础研究。
+2024 年以来共收录 **327** 项工作，其中核心方向 **283** 项、广义潜在推理 **44** 项；目录同时保留更早的基础研究。
 
 <a id="complete-catalog"></a>
 
@@ -80,7 +80,7 @@
 | 方向 | 数量 | 关注问题 |
 | --- | :---: | --- |
 | **[基础与理论](#foundations--theory)** | 33 | 表达能力、可编程性，以及长度与深度泛化。 |
-| **[综述与总览](#surveys--overviews)** | 2 | 梳理领域脉络的路线图与概念性总览。 |
+| **[综述与总览](#surveys--overviews)** | 5 | 梳理领域脉络的路线图与概念性总览。 |
 | **[架构与扩展](#architectures--scaling)** | 66 | 参数共享、循环核心、MoE、多分辨率设计与扩展规律。 |
 | **[潜在推理](#latent-reasoning)** | 26 | 测试时深度、隐状态中的多步计算，以及潜在 CoT。 |
 | **[自适应计算](#adaptive-compute)** | 31 | Token 级路由、学习式停止、提前退出与预算条件深度。 |
@@ -311,12 +311,27 @@
 </details>
 
 <details>
-<summary><strong>2025</strong> · 1 篇</summary>
+<summary><strong>2025</strong> · 4 篇</summary>
+
+- **[Implicit Reasoning in Large Language Models: A Comprehensive Survey](https://arxiv.org/abs/2509.02350)**<br>
+  Jindong Li et al. · *arXiv 2025*<br>
+  按执行范式而不是表征形式来组织隐式推理：潜在优化、信号引导控制、层循环执行，最后一类就是循环 Transformer。它还整理了“隐式推理真的在发生”的结构、行为与表征证据，以及常用的指标与基准，这些多数方法论文不写。与上面那篇潜在 CoT 综述有重叠，但切分维度不同，两篇互补。<br>
+  [论文](https://arxiv.org/abs/2509.02350)
 
 - **[A Survey on Latent Reasoning](https://arxiv.org/abs/2507.06203)**<br>
   Rui-Jie Zhu et al. · *arXiv 2025*<br>
   系统梳理激活循环、隐藏状态传递、压缩推理与隐式深度等更广泛的潜在推理路线。<br>
   [论文](https://arxiv.org/abs/2507.06203) · [代码](https://github.com/multimodal-art-projection/LatentCoT-Horizon)
+
+- **[Reasoning Beyond Language: A Comprehensive Survey on Latent Chain-of-Thought Reasoning](https://arxiv.org/abs/2505.16782)**<br>
+  Xinghao Chen et al. · *EMNLP 2026 Findings*<br>
+  把潜在 CoT 分成两条轴：token 维度上、把计算留在最后一个隐状态里的水平方法，以及沿深度复用模块的竖直方法。两条轴各自列出代表性工作，比较它们在可解释性、速度与训练成本上的取舍，最后总结尚未定型的设计原则与开放问题。想用一张图把本目录的潜在推理与架构两条线连起来，可以先看这篇。<br>
+  [论文](https://arxiv.org/abs/2505.16782)
+
+- **[Stop Overthinking: A Survey on Efficient Reasoning for Large Language Models](https://arxiv.org/abs/2503.16419)**<br>
+  Yang Sui et al. · *TMLR 2025*<br>
+  专门梳理过度思考：更长的 CoT 先带来精度，随后开始为冗余步骤付算力。方法分三类，基于模型（蒸馏或训练更短的推理器）、基于输出（推理时决定走几步）、基于提示（按难度或长度控制），另外单独讨论训练数据、小模型与评测。范围要说清楚：它讲的是推理长度与何时停止，不是架构深度，所以与“自适应计算”一栏配合看，而不是替代它。<br>
+  [论文](https://arxiv.org/abs/2503.16419)
 
 </details>
 
