@@ -1,6 +1,15 @@
 name: Link check
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - README.md
+      - README.zh-CN.md
+      - CONTRIBUTING.md
+      - docs/**
+      - lib/papers.ts
+      - .github/workflows/links.yml
   pull_request:
   workflow_dispatch:
   schedule:
