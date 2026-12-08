@@ -9,13 +9,13 @@
 
 <p align="center"><strong>Looped Transformers, latent reasoning, and test-time compute.<br>A bilingual reading guide with papers, official code, and research summaries.</strong></p>
 
-<p align="center"><a href="https://github.com/Mrkkew/Awesome-Loop-Transformers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Mrkkew/Awesome-Loop-Transformers?style=flat-square&labelColor=080b18&color=d8ff55"></a>&nbsp;<a href="#complete-catalog"><img alt="Papers in the full catalog" src="https://img.shields.io/badge/papers-350-5df2ff?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/actions/workflows/ci.yml"><img alt="Data and build" src="https://img.shields.io/github/actions/workflow/status/Mrkkew/Awesome-Loop-Transformers/ci.yml?style=flat-square&label=build&labelColor=080b18"></a>&nbsp;<a href="LICENSE"><img alt="License: CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-a78bfa?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="data/papers.json"><img alt="JSON catalog" src="https://img.shields.io/badge/data-JSON-c6ff4a?style=flat-square&labelColor=080b18"></a></p>
+<p align="center"><a href="https://github.com/Mrkkew/Awesome-Loop-Transformers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Mrkkew/Awesome-Loop-Transformers?style=flat-square&labelColor=080b18&color=d8ff55"></a>&nbsp;<a href="#complete-catalog"><img alt="Papers in the full catalog" src="https://img.shields.io/badge/papers-352-5df2ff?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/actions/workflows/ci.yml"><img alt="Data and build" src="https://img.shields.io/github/actions/workflow/status/Mrkkew/Awesome-Loop-Transformers/ci.yml?style=flat-square&label=build&labelColor=080b18"></a>&nbsp;<a href="LICENSE"><img alt="License: CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-a78bfa?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="data/papers.json"><img alt="JSON catalog" src="https://img.shields.io/badge/data-JSON-c6ff4a?style=flat-square&labelColor=080b18"></a></p>
 
 <p align="center"><a href="https://awesome-loop-transformers.liyulin.workers.dev/#catalog"><strong>Search the interactive catalog ↗</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/issues/new?template=paper-suggestion.yml">Suggest a paper</a></p>
 
 <p align="center"><a href="#start-here"><strong>🧭 Start here</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#tutorial"><strong>🧪 Tutorial</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#essential-reading"><strong>📌 Essential reading</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#complete-catalog"><strong>📚 Full catalog</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#contributing"><strong>🤝 Contribute</strong></a></p>
 
-<p align="center"><sub>350 papers · 10 research topics · English / 简体中文 · Last research update: 2026-12-08</sub></p>
+<p align="center"><sub>352 papers · 10 research topics · English / 简体中文 · Last research update: 2026-12-08</sub></p>
 
 ---
 
@@ -69,7 +69,7 @@ Eight entry points, from shared-depth architectures to latent reasoning. Short n
 
 **Broader latent reasoning:** selected work on continuous thoughts, implicit CoT, and recursive reasoning, including Coconut, HRM, and TRM. These methods need not use a looped Transformer and are listed separately.
 
-Of the **345 works from 2024 onward**, **301** belong to the core track and **44** to broader latent reasoning. Earlier foundations are also included.
+Of the **347 works from 2024 onward**, **303** belong to the core track and **44** to broader latent reasoning. Earlier foundations are also included.
 
 <a id="complete-catalog"></a>
 
@@ -85,8 +85,8 @@ Choose a topic below, then expand a year. Papers are ordered newest first within
 | **[Latent Reasoning](#latent-reasoning)** | 29 | Test-time depth, silent multi-step computation, Huginn, Ouro, and latent CoT. |
 | **[Adaptive Compute](#adaptive-compute)** | 32 | Token routing, learned halting, early exit, and budget-conditioned depth. |
 | **[Training & Analysis](#training--analysis)** | 45 | Optimization, stability, residual scaling, fixed points, and mechanistic studies. |
-| **[Systems & Applications](#systems--applications)** | 57 | Serving, KV memory, parallel loops, code, and tool use. |
-| **[Looped Vision, Diffusion & Multimodal](#looped-vision,-diffusion--multimodal)** | 29 | Diffusion, video, vision-language, retrieval, robotics, and scientific imaging built on repeated depth. |
+| **[Systems & Applications](#systems--applications)** | 58 | Serving, KV memory, parallel loops, code, and tool use. |
+| **[Looped Vision, Diffusion & Multimodal](#looped-vision,-diffusion--multimodal)** | 30 | Diffusion, video, vision-language, retrieval, robotics, and scientific imaging built on repeated depth. |
 | **[Safety & Monitoring](#safety--monitoring)** | 8 | Depth-dependent jailbreaks, latent monitoring, steering, and depth-robust alignment. |
 | **[Broader Latent Reasoning](#broader-latent-reasoning)** | 44 | Continuous thoughts, implicit CoT, hierarchical recurrence, HRM, and TRM. |
 
@@ -1281,12 +1281,17 @@ Choose a topic below, then expand a year. Papers are ordered newest first within
 ### Systems & Applications
 
 <details>
-<summary><strong>2026</strong> · 56 papers</summary>
+<summary><strong>2026</strong> · 57 papers</summary>
 
 - **[LoopSeer: Budgeted Forest Verification for Looped Mixture-of-Experts Language Models](https://arxiv.org/abs/2612.10513)**<br>
   Muhan Xiao et al. · *arXiv 2026*<br>
   Looped MoE decoding is bound by expert memory bandwidth, because every pass loads the experts activated across all candidate tokens. LoopSeer is a lossless, training-free speculative decoder that fixes three things at once: drafter features are aligned to the matching prelude, core and coda stages across loop counts; the draft forest is capped at a hardware-matched budget and its slots are allocated globally across requests by survival score, because wide trees stop paying once expert loading outweighs the extra accepted tokens; and all passes are verified synchronously with causal short-convolution windows along each token's root-to-node path, which prevents sibling corruption in flat buffers. On two Inkling 2 Mini checkpoints across four reasoning and coding benchmarks it gives up to 2.37x single-request speedup with an external drafter, over 2x with no external weights, and 1.47-2.22x batched up to 1,837 tok/s.<br>
   [Paper](https://arxiv.org/abs/2612.10513)
+
+- **[LoopMax: Aggressive Speculative Decoding for Looped Transformers](https://arxiv.org/abs/2612.11533)**<br>
+  Haiquan Lu et al. · *arXiv 2026*<br>
+  Speculative decoding for looped transformers usually borrows a drafter built for a standard transformer, and the mismatch with the full-depth target shortens the accepted prefix. LoopMax drafts from the target itself: it reuses the pretrained weights and the final loop's prefix KV cache to propose several tokens in parallel at shallow depth, then verifies across recurrent depths, so the drafter can submit several blocks for one full-depth verification pass instead of one block at a time. Across three looped transformers and seven benchmarks it averages 9.9x over autoregressive decoding, 1.9x the speedup of DFlash and 2.8x that of LoopSpec, with a mean acceptance length above 16 tokens, 2.8x and 3.5x theirs. Matching the drafter to the depth it will be verified at is the part the external-drafter recipes miss.<br>
+  [Paper](https://arxiv.org/abs/2612.11533)
 
 - **[LoopTransX: Lossless Acceleration of Looped Transformer Decoding on Mobile NPUs](https://arxiv.org/abs/2612.08874)**<br>
   Taehwan Park et al. · *arXiv 2026*<br>
@@ -1582,7 +1587,7 @@ Choose a topic below, then expand a year. Papers are ordered newest first within
 ### Looped Vision, Diffusion & Multimodal
 
 <details>
-<summary><strong>2026</strong> · 29 papers</summary>
+<summary><strong>2026</strong> · 30 papers</summary>
 
 - **[TinyLoop: Selective Block Looping Makes Parameter-Efficient DiTs](https://arxiv.org/abs/2612.10823)**<br>
   Bochong Zhang et al. · *arXiv 2026*<br>
@@ -1593,6 +1598,11 @@ Choose a topic below, then expand a year. Papers are ordered newest first within
   Linfei Pan et al. · *arXiv 2026*<br>
   Feedforward 3D reconstruction predicts cameras and geometry in a single pass, so it cannot correct itself, and its accuracy falls on harder view graphs. The cause is depth: in a controlled study the pose information propagates only locally, and the depth the model needs grows linearly with the view-graph radius. The fix is to loop a pretrained model at test time, re-injecting the image encodings every iteration as an anchor, training at random depths with the memory of a single pass so it stays stable far beyond its training horizon, and adapting the iteration count per input. Applied to VGGT-Ω this gives LoopMap, which beats all feedforward and optimization-based baselines averaged over 23 datasets, with margins that grow on hard view graphs and long sequences; it also reconstructs incrementally, hierarchically and across sessions without being trained for that. Weights and code are released.<br>
   [Paper](https://arxiv.org/abs/2612.10865)
+
+- **[LoopViM: Looped Visual Memory Transformer](https://arxiv.org/abs/2612.11715)**<br>
+  Xingyu Chen et al. · *arXiv 2026*<br>
+  Full attention makes looped visual reasoning pay twice: linear in recurrent depth and quadratic in input tokens. LoopViM keeps a compact working memory initialised from sampled input features; it persists across iterations and is updated jointly with the dense features, so each loop gathers evidence from the dense context into the memory and redistributes it to guide the next feature update. Fine-grained prediction still sees dense features while recurrence runs against a small state. One model is trained across memory capacities and recurrent depths, which makes both inference-time dials. On multi-view 3D reconstruction it matches the full-attention recurrent baseline, DVLT, with 4.7x less compute, or scores 37.8% higher at matched compute, and runtime profiling at 1,000 views across five presets shows roughly 3x to 12x speedups.<br>
+  [Paper](https://arxiv.org/abs/2612.11715)
 
 - **[JELLO: Learning to Loop Diffusion Transformers for Reward Alignment](https://arxiv.org/abs/2612.09015)**<br>
   Leo Zhu et al. · *arXiv 2026*<br>

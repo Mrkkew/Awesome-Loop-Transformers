@@ -9,13 +9,13 @@
 
 <p align="center"><strong>循环 Transformer、潜在推理与测试时计算。<br>汇集论文原文、官方代码与中英文概述，梳理研究进展。</strong></p>
 
-<p align="center"><a href="https://github.com/Mrkkew/Awesome-Loop-Transformers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Mrkkew/Awesome-Loop-Transformers?style=flat-square&labelColor=080b18&color=d8ff55"></a>&nbsp;<a href="#complete-catalog"><img alt="Papers in the full catalog" src="https://img.shields.io/badge/papers-350-5df2ff?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/actions/workflows/ci.yml"><img alt="Data and build" src="https://img.shields.io/github/actions/workflow/status/Mrkkew/Awesome-Loop-Transformers/ci.yml?style=flat-square&label=build&labelColor=080b18"></a>&nbsp;<a href="LICENSE"><img alt="License: CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-a78bfa?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="data/papers.json"><img alt="JSON catalog" src="https://img.shields.io/badge/data-JSON-c6ff4a?style=flat-square&labelColor=080b18"></a></p>
+<p align="center"><a href="https://github.com/Mrkkew/Awesome-Loop-Transformers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Mrkkew/Awesome-Loop-Transformers?style=flat-square&labelColor=080b18&color=d8ff55"></a>&nbsp;<a href="#complete-catalog"><img alt="Papers in the full catalog" src="https://img.shields.io/badge/papers-352-5df2ff?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/actions/workflows/ci.yml"><img alt="Data and build" src="https://img.shields.io/github/actions/workflow/status/Mrkkew/Awesome-Loop-Transformers/ci.yml?style=flat-square&label=build&labelColor=080b18"></a>&nbsp;<a href="LICENSE"><img alt="License: CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-a78bfa?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="data/papers.json"><img alt="JSON catalog" src="https://img.shields.io/badge/data-JSON-c6ff4a?style=flat-square&labelColor=080b18"></a></p>
 
 <p align="center"><a href="https://awesome-loop-transformers.liyulin.workers.dev/#catalog"><strong>搜索交互式论文目录 ↗</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/issues/new?template=paper-suggestion.yml">推荐论文</a></p>
 
 <p align="center"><a href="#start-here"><strong>🧭 阅读路线</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#tutorial"><strong>🧪 动手教程</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#essential-reading"><strong>📌 推荐阅读</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#complete-catalog"><strong>📚 完整目录</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#contributing"><strong>🤝 参与贡献</strong></a></p>
 
-<p align="center"><sub>350 篇论文 · 10 个研究方向 · English / 简体中文 · 文献更新: 2026-12-08</sub></p>
+<p align="center"><sub>352 篇论文 · 10 个研究方向 · English / 简体中文 · 文献更新: 2026-12-08</sub></p>
 
 ---
 
@@ -69,7 +69,7 @@
 
 **广义潜在推理：**连续思维、隐式 CoT 与递归推理等方向的代表性工作，包括 Coconut、HRM 和 TRM。这些方法不一定采用循环 Transformer，因此单独分类。
 
-2024 年以来共收录 **345** 项工作，其中核心方向 **301** 项、广义潜在推理 **44** 项；目录同时保留更早的基础研究。
+2024 年以来共收录 **347** 项工作，其中核心方向 **303** 项、广义潜在推理 **44** 项；目录同时保留更早的基础研究。
 
 <a id="complete-catalog"></a>
 
@@ -85,8 +85,8 @@
 | **[潜在推理](#latent-reasoning)** | 29 | 测试时深度、隐状态中的多步计算，以及潜在 CoT。 |
 | **[自适应计算](#adaptive-compute)** | 32 | Token 级路由、学习式停止、提前退出与预算条件深度。 |
 | **[训练与机制分析](#training--analysis)** | 45 | 优化、稳定性、收敛、不动点与过度思考。 |
-| **[系统与应用](#systems--applications)** | 57 | 推理延迟、KV 内存、并行循环，以及代码与工具调用。 |
-| **[循环视觉、扩散与多模态](#looped-vision,-diffusion--multimodal)** | 29 | 扩散、视频、视觉语言、检索、机器人与科学成像中的循环深度。 |
+| **[系统与应用](#systems--applications)** | 58 | 推理延迟、KV 内存、并行循环，以及代码与工具调用。 |
+| **[循环视觉、扩散与多模态](#looped-vision,-diffusion--multimodal)** | 30 | 扩散、视频、视觉语言、检索、机器人与科学成像中的循环深度。 |
 | **[安全与监控](#safety--monitoring)** | 8 | 随循环深度变化的越狱风险、潜在计算监控、激活引导与深度稳健对齐。 |
 | **[广义潜在推理](#broader-latent-reasoning)** | 44 | 连续思维、隐式 CoT、层次循环、HRM 与 TRM。 |
 
@@ -1281,12 +1281,17 @@
 ### 系统与应用
 
 <details>
-<summary><strong>2026</strong> · 56 篇</summary>
+<summary><strong>2026</strong> · 57 篇</summary>
 
 - **[LoopSeer: Budgeted Forest Verification for Looped Mixture-of-Experts Language Models](https://arxiv.org/abs/2612.10513)**<br>
   Muhan Xiao et al. · *arXiv 2026*<br>
   循环 MoE 解码受限于专家权重的显存带宽：每一轮都要把所有候选 token 命中过的专家读一遍。LoopSeer 是一个无损、免训练的投机解码器，一次解决三件事：让草稿器的特征抽取层对齐到 prelude、core、coda 各阶段，跨不同循环数仍然匹配；草稿森林按硬件可承受的预算封顶，并把槽位按存活分在所有请求间全局分配——树一宽，专家加载的代价就会盖过多接受的 token；所有轮次沿每个 token 从根到节点的路径、用因果短卷积窗口同步验证，避免扁平缓冲区里兄弟节点互相污染。在两个 Inkling 2 Mini 检查点、四个推理与编程基准上：带外部草稿器单请求最高 2.37 倍，不带外部权重也能过 2 倍，批处理 1.47 到 2.22 倍，最高 1,837 tok/s。<br>
   [论文](https://arxiv.org/abs/2612.10513)
+
+- **[LoopMax: Aggressive Speculative Decoding for Looped Transformers](https://arxiv.org/abs/2612.11533)**<br>
+  Haiquan Lu et al. · *arXiv 2026*<br>
+  循环 Transformer 的投机解码通常借一个按标准 Transformer 训好的草稿器，与满深度目标不匹配，被接受的前缀就很短。LoopMax 改用目标模型自己：复用预训练权重与最后一轮的 prefix KV 缓存，在浅层并行抛出多个 token，再跨循环深度验证，于是草稿器一次可以提交多个块、只用一次满深度验证，而不是一次一块。三个循环 Transformer、七个基准上平均 9.9 倍加速，是 DFlash 的 1.9 倍、LoopSpec 的 2.8 倍，平均接受长度超过 16 个 token，分别是它们的 2.8 倍与 3.5 倍。让草稿器与它将被验证的深度对齐，正是外接草稿器那套做法缺的一环。<br>
+  [论文](https://arxiv.org/abs/2612.11533)
 
 - **[LoopTransX: Lossless Acceleration of Looped Transformer Decoding on Mobile NPUs](https://arxiv.org/abs/2612.08874)**<br>
   Taehwan Park et al. · *arXiv 2026*<br>
@@ -1582,7 +1587,7 @@
 ### 循环视觉、扩散与多模态
 
 <details>
-<summary><strong>2026</strong> · 29 篇</summary>
+<summary><strong>2026</strong> · 30 篇</summary>
 
 - **[TinyLoop: Selective Block Looping Makes Parameter-Efficient DiTs](https://arxiv.org/abs/2612.10823)**<br>
   Bochong Zhang et al. · *arXiv 2026*<br>
@@ -1593,6 +1598,11 @@
   Linfei Pan et al. · *arXiv 2026*<br>
   前馈三维重建一次就吐出相机与几何，因此无法自我修正，视图图一难精度就掉。原因在深度：受控实验显示，姿态信息只在局部传播，模型需要的深度随视图图半径线性增长。修法是在测试时把预训练模型循环起来，每一轮都把图像编码重新注入作为锚点；训练时随机深度、内存只保留单次前向的规模，所以远超训练时见过的深度仍然稳定，并且能按输入自适应迭代次数。把这个做法套到 VGGT-Ω 上得到 LoopMap：在 23 个数据集上平均超过所有前馈与优化类基线，视图图越难、序列越长，领先幅度越大；它还能增量式、分层式、跨会话地重建，而这些都不是训练时专门教的。权重与代码已公开。<br>
   [论文](https://arxiv.org/abs/2612.10865)
+
+- **[LoopViM: Looped Visual Memory Transformer](https://arxiv.org/abs/2612.11715)**<br>
+  Xingyu Chen et al. · *arXiv 2026*<br>
+  全注意力的循环视觉推理要付两重代价：随循环深度线性增长，随输入 token 数量平方增长。LoopViM 维护一份由采样输入特征初始化的紧凑工作记忆，跨迭代保留，并与稠密特征一起更新：每一轮从稠密上下文里取证据进记忆，再把结果分发出去引导下一次特征更新。于是细粒度预测仍然看得见稠密特征，而递归只在一个很小的状态上跑。同一个模型在多种记忆容量与循环深度上训练，这两者就都成了推理时可调的旋钮。多视图三维重建上，它与全注意力的循环基线 DVLT 质量相当而算力少 4.7 倍，或在同算力下任务分高 37.8%；1000 个视图、五档配置下实测加速约 3 到 12 倍。<br>
+  [论文](https://arxiv.org/abs/2612.11715)
 
 - **[JELLO: Learning to Loop Diffusion Transformers for Reward Alignment](https://arxiv.org/abs/2612.09015)**<br>
   Leo Zhu et al. · *arXiv 2026*<br>

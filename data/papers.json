@@ -50,9 +50,9 @@
     }
   ],
   "counts": {
-    "total": 350,
-    "from2024": 345,
-    "coreFrom2024": 301,
+    "total": 352,
+    "from2024": 347,
+    "coreFrom2024": 303,
     "broaderFrom2024": 44
   },
   "papers": [
@@ -6628,6 +6628,44 @@
         "zh": "前馈三维重建一次就吐出相机与几何，因此无法自我修正，视图图一难精度就掉。原因在深度：受控实验显示，姿态信息只在局部传播，模型需要的深度随视图图半径线性增长。修法是在测试时把预训练模型循环起来，每一轮都把图像编码重新注入作为锚点；训练时随机深度、内存只保留单次前向的规模，所以远超训练时见过的深度仍然稳定，并且能按输入自适应迭代次数。把这个做法套到 VGGT-Ω 上得到 LoopMap：在 23 个数据集上平均超过所有前馈与优化类基线，视图图越难、序列越长，领先幅度越大；它还能增量式、分层式、跨会话地重建，而这些都不是训练时专门教的。权重与代码已公开。"
       },
       "paper": "https://arxiv.org/abs/2612.10865"
+    },
+    {
+      "id": "2612.11533",
+      "date": "2026-12-07",
+      "title": "LoopMax: Aggressive Speculative Decoding for Looped Transformers",
+      "authors": "Haiquan Lu et al.",
+      "venue": "arXiv 2026",
+      "category": "Systems & Applications",
+      "tags": [
+        "speculative-decoding",
+        "shallow-drafting",
+        "depth-wise-verification",
+        "acceptance-length"
+      ],
+      "summary": {
+        "en": "Speculative decoding for looped transformers usually borrows a drafter built for a standard transformer, and the mismatch with the full-depth target shortens the accepted prefix. LoopMax drafts from the target itself: it reuses the pretrained weights and the final loop's prefix KV cache to propose several tokens in parallel at shallow depth, then verifies across recurrent depths, so the drafter can submit several blocks for one full-depth verification pass instead of one block at a time. Across three looped transformers and seven benchmarks it averages 9.9x over autoregressive decoding, 1.9x the speedup of DFlash and 2.8x that of LoopSpec, with a mean acceptance length above 16 tokens, 2.8x and 3.5x theirs. Matching the drafter to the depth it will be verified at is the part the external-drafter recipes miss.",
+        "zh": "循环 Transformer 的投机解码通常借一个按标准 Transformer 训好的草稿器，与满深度目标不匹配，被接受的前缀就很短。LoopMax 改用目标模型自己：复用预训练权重与最后一轮的 prefix KV 缓存，在浅层并行抛出多个 token，再跨循环深度验证，于是草稿器一次可以提交多个块、只用一次满深度验证，而不是一次一块。三个循环 Transformer、七个基准上平均 9.9 倍加速，是 DFlash 的 1.9 倍、LoopSpec 的 2.8 倍，平均接受长度超过 16 个 token，分别是它们的 2.8 倍与 3.5 倍。让草稿器与它将被验证的深度对齐，正是外接草稿器那套做法缺的一环。"
+      },
+      "paper": "https://arxiv.org/abs/2612.11533"
+    },
+    {
+      "id": "2612.11715",
+      "date": "2026-12-07",
+      "title": "LoopViM: Looped Visual Memory Transformer",
+      "authors": "Xingyu Chen et al.",
+      "venue": "arXiv 2026",
+      "category": "Looped Vision, Diffusion & Multimodal",
+      "tags": [
+        "visual-memory",
+        "working-memory",
+        "multi-view-reconstruction",
+        "inference-dials"
+      ],
+      "summary": {
+        "en": "Full attention makes looped visual reasoning pay twice: linear in recurrent depth and quadratic in input tokens. LoopViM keeps a compact working memory initialised from sampled input features; it persists across iterations and is updated jointly with the dense features, so each loop gathers evidence from the dense context into the memory and redistributes it to guide the next feature update. Fine-grained prediction still sees dense features while recurrence runs against a small state. One model is trained across memory capacities and recurrent depths, which makes both inference-time dials. On multi-view 3D reconstruction it matches the full-attention recurrent baseline, DVLT, with 4.7x less compute, or scores 37.8% higher at matched compute, and runtime profiling at 1,000 views across five presets shows roughly 3x to 12x speedups.",
+        "zh": "全注意力的循环视觉推理要付两重代价：随循环深度线性增长，随输入 token 数量平方增长。LoopViM 维护一份由采样输入特征初始化的紧凑工作记忆，跨迭代保留，并与稠密特征一起更新：每一轮从稠密上下文里取证据进记忆，再把结果分发出去引导下一次特征更新。于是细粒度预测仍然看得见稠密特征，而递归只在一个很小的状态上跑。同一个模型在多种记忆容量与循环深度上训练，这两者就都成了推理时可调的旋钮。多视图三维重建上，它与全注意力的循环基线 DVLT 质量相当而算力少 4.7 倍，或在同算力下任务分高 37.8%；1000 个视图、五档配置下实测加速约 3 到 12 倍。"
+      },
+      "paper": "https://arxiv.org/abs/2612.11715"
     }
   ]
 }
