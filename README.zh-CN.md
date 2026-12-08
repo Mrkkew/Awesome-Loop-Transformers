@@ -9,13 +9,13 @@
 
 <p align="center"><strong>循环 Transformer、潜在推理与测试时计算。<br>汇集论文原文、官方代码与中英文概述，梳理研究进展。</strong></p>
 
-<p align="center"><a href="https://github.com/Mrkkew/Awesome-Loop-Transformers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Mrkkew/Awesome-Loop-Transformers?style=flat-square&labelColor=080b18&color=d8ff55"></a>&nbsp;<a href="#complete-catalog"><img alt="Papers in the full catalog" src="https://img.shields.io/badge/papers-332-5df2ff?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/actions/workflows/ci.yml"><img alt="Data and build" src="https://img.shields.io/github/actions/workflow/status/Mrkkew/Awesome-Loop-Transformers/ci.yml?style=flat-square&label=build&labelColor=080b18"></a>&nbsp;<a href="LICENSE"><img alt="License: CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-a78bfa?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="data/papers.json"><img alt="JSON catalog" src="https://img.shields.io/badge/data-JSON-c6ff4a?style=flat-square&labelColor=080b18"></a></p>
+<p align="center"><a href="https://github.com/Mrkkew/Awesome-Loop-Transformers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Mrkkew/Awesome-Loop-Transformers?style=flat-square&labelColor=080b18&color=d8ff55"></a>&nbsp;<a href="#complete-catalog"><img alt="Papers in the full catalog" src="https://img.shields.io/badge/papers-350-5df2ff?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/actions/workflows/ci.yml"><img alt="Data and build" src="https://img.shields.io/github/actions/workflow/status/Mrkkew/Awesome-Loop-Transformers/ci.yml?style=flat-square&label=build&labelColor=080b18"></a>&nbsp;<a href="LICENSE"><img alt="License: CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-a78bfa?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="data/papers.json"><img alt="JSON catalog" src="https://img.shields.io/badge/data-JSON-c6ff4a?style=flat-square&labelColor=080b18"></a></p>
 
 <p align="center"><a href="https://awesome-loop-transformers.liyulin.workers.dev/#catalog"><strong>搜索交互式论文目录 ↗</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/issues/new?template=paper-suggestion.yml">推荐论文</a></p>
 
 <p align="center"><a href="#start-here"><strong>🧭 阅读路线</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#tutorial"><strong>🧪 动手教程</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#essential-reading"><strong>📌 推荐阅读</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#complete-catalog"><strong>📚 完整目录</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#contributing"><strong>🤝 参与贡献</strong></a></p>
 
-<p align="center"><sub>332 篇论文 · 10 个研究方向 · English / 简体中文 · 文献更新: 2026-12-04</sub></p>
+<p align="center"><sub>350 篇论文 · 10 个研究方向 · English / 简体中文 · 文献更新: 2026-12-08</sub></p>
 
 ---
 
@@ -69,7 +69,7 @@
 
 **广义潜在推理：**连续思维、隐式 CoT 与递归推理等方向的代表性工作，包括 Coconut、HRM 和 TRM。这些方法不一定采用循环 Transformer，因此单独分类。
 
-2024 年以来共收录 **327** 项工作，其中核心方向 **283** 项、广义潜在推理 **44** 项；目录同时保留更早的基础研究。
+2024 年以来共收录 **345** 项工作，其中核心方向 **301** 项、广义潜在推理 **44** 项；目录同时保留更早的基础研究。
 
 <a id="complete-catalog"></a>
 
@@ -79,15 +79,15 @@
 
 | 方向 | 数量 | 关注问题 |
 | --- | :---: | --- |
-| **[基础与理论](#foundations--theory)** | 33 | 表达能力、可编程性，以及长度与深度泛化。 |
+| **[基础与理论](#foundations--theory)** | 35 | 表达能力、可编程性，以及长度与深度泛化。 |
 | **[综述与总览](#surveys--overviews)** | 5 | 梳理领域脉络的路线图与概念性总览。 |
 | **[架构与扩展](#architectures--scaling)** | 66 | 参数共享、循环核心、MoE、多分辨率设计与扩展规律。 |
-| **[潜在推理](#latent-reasoning)** | 26 | 测试时深度、隐状态中的多步计算，以及潜在 CoT。 |
-| **[自适应计算](#adaptive-compute)** | 31 | Token 级路由、学习式停止、提前退出与预算条件深度。 |
+| **[潜在推理](#latent-reasoning)** | 29 | 测试时深度、隐状态中的多步计算，以及潜在 CoT。 |
+| **[自适应计算](#adaptive-compute)** | 32 | Token 级路由、学习式停止、提前退出与预算条件深度。 |
 | **[训练与机制分析](#training--analysis)** | 45 | 优化、稳定性、收敛、不动点与过度思考。 |
-| **[系统与应用](#systems--applications)** | 53 | 推理延迟、KV 内存、并行循环，以及代码与工具调用。 |
-| **[循环视觉、扩散与多模态](#looped-vision,-diffusion--multimodal)** | 22 | 扩散、视频、视觉语言、检索、机器人与科学成像中的循环深度。 |
-| **[安全与监控](#safety--monitoring)** | 7 | 随循环深度变化的越狱风险、潜在计算监控、激活引导与深度稳健对齐。 |
+| **[系统与应用](#systems--applications)** | 57 | 推理延迟、KV 内存、并行循环，以及代码与工具调用。 |
+| **[循环视觉、扩散与多模态](#looped-vision,-diffusion--multimodal)** | 29 | 扩散、视频、视觉语言、检索、机器人与科学成像中的循环深度。 |
+| **[安全与监控](#safety--monitoring)** | 8 | 随循环深度变化的越狱风险、潜在计算监控、激活引导与深度稳健对齐。 |
 | **[广义潜在推理](#broader-latent-reasoning)** | 44 | 连续思维、隐式 CoT、层次循环、HRM 与 TRM。 |
 
 <a id="foundations--theory"></a>
@@ -95,7 +95,17 @@
 ### 基础与理论
 
 <details>
-<summary><strong>2026</strong> · 17 篇</summary>
+<summary><strong>2026</strong> · 19 篇</summary>
+
+- **[Turing Equivalence and Characterizing P with Chain of Continuous Thought Softmax Transformers](https://arxiv.org/abs/2612.05083)**<br>
+  Peng Yin et al. · *arXiv 2026*<br>
+  连续思考能不能承载真正的计算，一直是个表达力问题，却没有明确答案。这篇文章给出回答：对固定宽度、固定深度、参数固定的因果 softmax Transformer，把最后一层隐向量直接当作下一步输入，对任何确定性图灵机都能构造出一个 Transformer，在任意二进制输入上模拟它；反馈步数有多项式上界时，可识别的语言类恰好是 P，没有上界时恰好是 RE。结论覆盖两种位置编码设置（几何共模与完全不用位置编码），所以不是位置编码方式的产物。它同时给出了潜在递归的天花板：多项式步反馈买到的正好是多项式层级的第一层，更便宜的路子并不存在。<br>
+  [论文](https://arxiv.org/abs/2612.05083)
+
+- **[What Extra Euler Steps Reveal About Residual Networks: Feature Dynamics in Weight-Tied and Untied Stages](https://arxiv.org/abs/2612.06303)**<br>
+  Jaume Ivars Grimalt · *arXiv 2026*<br>
+  这篇文章不去争论残差网络是不是 ODE 求解器，而是在推理时直接探针、不重新训练：把每个 block 以 1/R 的步长跑 R 次，只提高分辨率、不改变积分区间。在 ConvNeXt、Swin、ResNet 上，128 倍细化代价不到一个 ImageNet 点，而改变积分区间会让精度掉到 1% 左右，在相邻 block 之间插值权重则要付出 8 到 23 个点。可见一个训练好的 stage 是一串逐 block 的 ODE，而不是沿深度光滑的单个 ODE。有意思的是后半段：让 ConvNeXt-T 第三个 stage 的九个 block 共享权重，这个 stage 就变成一条光滑的流，参数少 34%、只掉 1.40 个点，冻结的后续层在第九个 block 中的第三个之后就能以 72.2% 读出它的状态，而标准模型只有 32.5%。权重共享在这里很便宜，作者也把循环语言模型点名为下一步该测的对象。<br>
+  [论文](https://arxiv.org/abs/2612.06303)
 
 - **[How to build and train your recurrent-depth model: A fixed-point perspective](https://arxiv.org/abs/2611.31513)**<br>
   Thomas Pethick · *arXiv 2026*<br>
@@ -693,7 +703,22 @@
 ### 潜在推理
 
 <details>
-<summary><strong>2026</strong> · 21 篇</summary>
+<summary><strong>2026</strong> · 24 篇</summary>
+
+- **[Wander, Don't Drift: Controlling Radial Excess in Latent Reasoning](https://arxiv.org/abs/2612.10208)**<br>
+  Yuwen Hao et al. · *arXiv 2026*<br>
+  潜在推理会在潜 token 预算变大时漂移：中间状态越走越偏，离开本该走的轨迹。Wander 把一个样本的潜 token 看作一条轨迹，用 hinge 式的信赖域约束它偏离自身质心的幅度：落在区域内的状态不动，只把可能让递归失稳的离群点拉回来。这样既保留了潜空间的探索，又去掉了预算变大时出现的失控漂移。它不需要辅助解码器，不改推理流程，也不增加解码开销；在 GSM8K、SVAMP 等推理基准上稳定性和精度都有提升，而且增益集中在潜 token 预算较大的设置上——正是无约束潜向量开始崩的地方。<br>
+  [论文](https://arxiv.org/abs/2612.10208)
+
+- **[Unleashing the Intuition Potential of Looped Reasoning Models with Memory-Based Steering](https://arxiv.org/abs/2612.08401)**<br>
+  Yourong Zang et al. · *arXiv 2026*<br>
+  在循环推理模型里，失败的那次尝试往往就停在那儿不再细化：答案反复吐出同样错的 token，隐状态要么到处游走、局部拉伸，要么收缩到一个错误状态上。文章借开放动力系统的逃逸理论做了个 push：让每次尝试远离自己最近的答案，不训练、不需要标签，就能修好相当一部分失败。直觉上会担心，在上万维的空间里往外推会把答案推乱；实际并不会，因为模型先知道哪里错、才知道怎么对：哪怕检查点几乎解不出题，正确 token 的 logit margin 也已经高于错误 token，文章把这个间隔叫直觉势，push 正是凭它先翻掉错 token。在三个循环架构、Sudoku-Extreme 与 Maze-Unique 的 45 个检查点上，单次 push 在 42 个上优于随机方向 push，在 RoFB 适用的 36 个里赢 33 个，训练早期最多能涨 41 个点。<br>
+  [论文](https://arxiv.org/abs/2612.08401)
+
+- **[When Continuous Latent Reasoning Fails: A Controlled Study of Representation Collapse](https://arxiv.org/abs/2612.06444)**<br>
+  Khashayar Alavi et al. · *arXiv 2026*<br>
+  这是这段时间关于潜在推理最有用的一篇负面结果。文章把连续推理方法按策略分成压缩、叠加、递归三类，命名了四种崩塌模式，先预测每类策略该出现哪种崩塌，再用 GPT-2 在四步与六步合成算术上微调来验证。每个潜向量都有独立损失的压缩方法，四步任务保持 99%，且比思维链快 3.2 倍。缺了这份逐潜向量的信号，压缩与经学习投影的递归都会崩塌：模型干脆忽略潜向量，效果与 pause token 持平，而后者并不携带任何输入相关信息。直接在原始隐状态上递归学得慢，训练量加到四倍也只有四步 61%、六步 35%。文章还澄清了一点：叠加下潜向量看起来更相似，只是因为取平均保留了所有 embedding 共有的方向，并不是崩塌；而仅靠一批潜向量的简单统计量、不需要标签，就能把崩塌检测出来——这点很关键，因为崩塌后的潜向量没法当文本读。<br>
+  [论文](https://arxiv.org/abs/2612.06444)
 
 - **[Characterizing Latent Reasoning Dynamics in LLMs](https://arxiv.org/abs/2612.02425)**<br>
   Prateek Humane et al. · *arXiv 2026*<br>
@@ -839,7 +864,12 @@
 ### 自适应计算
 
 <details>
-<summary><strong>2026</strong> · 28 篇</summary>
+<summary><strong>2026</strong> · 29 篇</summary>
+
+- **[Now, Not Next: Current-Correctness Supervision for Adaptive Computation](https://arxiv.org/abs/2612.09641)**<br>
+  Yan Mu et al. · *arXiv 2026*<br>
+  自适应停止通常假定模型得先预测“再多算一点有没有用”。这篇文章测的是反面：直接监督“当前答案是不是已经对了”。在两个维度上分别验证——直接作答时的网络深度、思维链时的生成长度——当前正确性监督都给出更好的精度-延迟权衡：相对固定 24 层推理，延迟降 38.45%、精度只掉 0.88 个百分点；相对固定 64 token 生成，精度涨 3.04 个点、延迟还降 26.73%。在延迟相当的情况下，它普遍优于“未来收益”监督，后者的信号不确定性太大，不足以支撑停止决策。实用的结论是：停止头不需要知道下一轮能换来什么，只需要知道这一轮是否已经收敛到答案。<br>
+  [论文](https://arxiv.org/abs/2612.09641)
 
 - **[Thinking Deeper, Not Longer: Adaptive Looped Latent Reasoning for Video](https://arxiv.org/abs/2611.40542)**<br>
   Joungbin An et al. · *arXiv 2026*<br>
@@ -1251,7 +1281,27 @@
 ### 系统与应用
 
 <details>
-<summary><strong>2026</strong> · 52 篇</summary>
+<summary><strong>2026</strong> · 56 篇</summary>
+
+- **[LoopSeer: Budgeted Forest Verification for Looped Mixture-of-Experts Language Models](https://arxiv.org/abs/2612.10513)**<br>
+  Muhan Xiao et al. · *arXiv 2026*<br>
+  循环 MoE 解码受限于专家权重的显存带宽：每一轮都要把所有候选 token 命中过的专家读一遍。LoopSeer 是一个无损、免训练的投机解码器，一次解决三件事：让草稿器的特征抽取层对齐到 prelude、core、coda 各阶段，跨不同循环数仍然匹配；草稿森林按硬件可承受的预算封顶，并把槽位按存活分在所有请求间全局分配——树一宽，专家加载的代价就会盖过多接受的 token；所有轮次沿每个 token 从根到节点的路径、用因果短卷积窗口同步验证，避免扁平缓冲区里兄弟节点互相污染。在两个 Inkling 2 Mini 检查点、四个推理与编程基准上：带外部草稿器单请求最高 2.37 倍，不带外部权重也能过 2 倍，批处理 1.47 到 2.22 倍，最高 1,837 tok/s。<br>
+  [论文](https://arxiv.org/abs/2612.10513)
+
+- **[LoopTransX: Lossless Acceleration of Looped Transformer Decoding on Mobile NPUs](https://arxiv.org/abs/2612.08874)**<br>
+  Taehwan Park et al. · *arXiv 2026*<br>
+  在手机 NPU 上，循环模型的瓶颈不是权重，而是串行的轮次；已有的自投机方法又拿不到并行度：草稿 token 之间相互依赖，而在一次 NPU 调用里跑不同循环深度会让 KV 读取成倍增加。LoopTransX 复用已生成的 token 与中间轮预测，一次抛出多个 token 而不需要连续多次模型调用；对已经比较确定的 token，把剩余轮次推迟到之后、在同一深度上一起算，使访存模式保持规整。三个模型、四个基准、两款商用手机上，相对普通自回归解码快 3.30 到 5.72 倍，相对最强的自投机基线快 2.22 到 3.88 倍，输出 token 完全一致。<br>
+  [论文](https://arxiv.org/abs/2612.08874)
+
+- **[CED-Loop: Depth Looping for Memory-Bound Decoder Inference](https://arxiv.org/abs/2612.07005)**<br>
+  Xinyu Nan et al. · *arXiv 2026*<br>
+  预填充与解码分离之后，预填充还剩一段受带宽限制的尾巴：为了很少几个 token 要把整份权重读一遍；而因果编码器-解码器结构把预填充量砍半，反而让这段尾巴占比更高。CED-Loop 不动调度，直接压内存搬运：把彼此独立的解码层合并成更少的物理 block，原地执行 r 次，于是不同的解码参数减少约 r 倍，而逻辑深度与每 token 的 FLOPs 不变；在编码器-解码器边界算一次全局 KV 投影，把缓存收成一份全局缓存加有界的局部窗口，使 KV 内存与 r 无关。每步的归一化、残差缩放与共享循环嵌入，避免多次迭代塌成均匀重复。训练表现与评测结果和稠密基线持平。<br>
+  [论文](https://arxiv.org/abs/2612.07005)
+
+- **[Loop2Vec: Depth-Recurrent LLMs as Reasoning Retrievers](https://arxiv.org/abs/2612.07682)**<br>
+  Jakob Sturm et al. · *arXiv 2026*<br>
+  需要推理的检索通常靠思维 token 买推理能力，推理摊在序列上。这篇文章换了个问法：能不能让循环 pass 承担这部分计算。四个循环 LLM 被对比学习改造成 embedder，可选地把推理轨迹蒸馏进循环 pass。四个都进入常规 LLM 检索器的区间；在三个预训练时就带递归的模型上，循环挺过了改造，并贡献了相当大一部分分数；轨迹蒸馏在其中两个上还有增益。同一个模型内，循环 pass 与思维 token 效果相当，叠加两者没有额外收益；但循环 pass 不像思维 token 那样能从“推理扩写过的查询”里获益。在 BRIGHT 上，这样改造的 Ouro-1.4B 与 4B、8B 参数的 LaSER 持平，GPU 内存少 3.70 到 5.34 倍，吞吐低 8% 到 33%。<br>
+  [论文](https://arxiv.org/abs/2612.07682)
 
 - **[LoopD: Diffusion Drafting for Looped Language Models](https://arxiv.org/abs/2612.03418)**<br>
   Wanqi Yang et al. · *arXiv 2026*<br>
@@ -1532,7 +1582,42 @@
 ### 循环视觉、扩散与多模态
 
 <details>
-<summary><strong>2026</strong> · 22 篇</summary>
+<summary><strong>2026</strong> · 29 篇</summary>
+
+- **[TinyLoop: Selective Block Looping Makes Parameter-Efficient DiTs](https://arxiv.org/abs/2612.10823)**<br>
+  Bochong Zhang et al. · *arXiv 2026*<br>
+  对 DiT 做深度剪枝能省参数，代价是生成质量；把活下来的 block 循环起来就能把深度买回来。关键在于异质性：保留下来的 block 对“再跑一次”的敏感程度差别很大，所以每个 block 的执行次数是在算力感知的分配下学出来的，而后再用未剪枝教师做中间特征蒸馏，微调这个循环学生。在 DiT-XL/2 上参数减少 49.6%，256×256 的 FID-50K 从 2.27 升到 2.76；同一套做法也能迁移到 JiT 的类别条件生成与 Qwen-Image 的文生图。<br>
+  [论文](https://arxiv.org/abs/2612.10823)
+
+- **[Structure-from-Motion by Looping a Feedforward Transformer](https://arxiv.org/abs/2612.10865)**<br>
+  Linfei Pan et al. · *arXiv 2026*<br>
+  前馈三维重建一次就吐出相机与几何，因此无法自我修正，视图图一难精度就掉。原因在深度：受控实验显示，姿态信息只在局部传播，模型需要的深度随视图图半径线性增长。修法是在测试时把预训练模型循环起来，每一轮都把图像编码重新注入作为锚点；训练时随机深度、内存只保留单次前向的规模，所以远超训练时见过的深度仍然稳定，并且能按输入自适应迭代次数。把这个做法套到 VGGT-Ω 上得到 LoopMap：在 23 个数据集上平均超过所有前馈与优化类基线，视图图越难、序列越长，领先幅度越大；它还能增量式、分层式、跨会话地重建，而这些都不是训练时专门教的。权重与代码已公开。<br>
+  [论文](https://arxiv.org/abs/2612.10865)
+
+- **[JELLO: Learning to Loop Diffusion Transformers for Reward Alignment](https://arxiv.org/abs/2612.09015)**<br>
+  Leo Zhu et al. · *arXiv 2026*<br>
+  给预训练的 DiT 加循环是个联合问题：重复哪些 block、什么时候重复、重复几次，而这些权重从没被训练成可循环。JELLO 把循环调度的进化搜索与轻量适配器训练耦合起来，子代继承父代已适配的权重，搜索因此不用在每个候选上从头开始。用它把五个潜空间与像素空间骨干对齐到人类偏好代理：偏好分与提示词跟随都有提升；Scale-RAE DiT-9.8B 上 DPG-Bench 拿到 83.85，Loop Guidance 是 82.55，推理算力还少 75%；五个骨干里有四个在 DPG-Bench 上胜过所有测试时扩展采样器，算力最多省 5 倍。学到的调度还能与奖励微调叠加，并零样本迁移到视频生成——这才把循环变成一条可学习的计算轴，而不是写死的架构选择。<br>
+  [论文](https://arxiv.org/abs/2612.09015)
+
+- **[LoopHR: Efficient High-Resolution Image Generation via Detail-Aware Loop Allocation](https://arxiv.org/abs/2612.09152)**<br>
+  Chao Liu et al. · *arXiv 2026*<br>
+  把生成做到 4K 的两条常规路都浪费算力：要么整张画布跑一个大骨干、在目标分辨率上付平方级注意力；要么在原生分辨率窗口上分别生成再融合，结果布局失配，因为每个窗口只看见自己那块裁剪，而且一片晴空和密集纹理拿到的深度完全一样。文章的出发点是：更高分辨率主要是给固定布局添细节，而低分辨率那一遍已经显示出细节该出现在哪里；这正好适合循环 Transformer，共享 block 可以在不同窗口上跑不同次数。LoopHR 让每次调用都停在原生分辨率，用一条时间对齐的参考轨迹加上衰减的低通引导把各窗口约束到同一构图上，只给那些循环尚未收敛的窗口完整深度。在 Aesthetic-4K 上，它的 Patch-FID 比基于大十倍 FLUX、SDXL 骨干的免训练方法更低，同时更快、更省内存。<br>
+  [论文](https://arxiv.org/abs/2612.09152)
+
+- **[LoopMOF: Looped Diffusion for All-Atom Generation of Metal-Organic Frameworks](https://arxiv.org/abs/2612.06822)**<br>
+  Fengxu Yang et al. · *arXiv 2026*<br>
+  逐个原子地生成金属有机框架，要求许多相互耦合的成键决定同时成立，而误差会在几百个原子的晶胞里累积。文章用一个小型因果 Transformer 写出组分与晶胞，再由循环扩散模型放置原子：每个采样步内，一个权重共享的网络在原子与显式键图上循环四次，每一轮先修正上一轮提出的键，采样器最后才落定。公开的数据库含 30 万个无条件生成的结构，最大 500 个原子；弛豫后 73.4% 通过全部 15 项 MOFChecker 检查，50.3% 同时保住了键图，37.0% 化学上合理，超过 150 原子时严格有效率仍有 47.4%。更有说服力的是，它重新发现了三个被留出的 QMOF 结构，这些结构在剑桥结构数据库里有实验合成的对应物——这一步才把材料生成与随意装饰区分开。<br>
+  [论文](https://arxiv.org/abs/2612.06822)
+
+- **[Fused Multi-Latent Reasoning: Unified Multimodal Reasoning in Latent Space](https://arxiv.org/abs/2612.07173)**<br>
+  Tianrun Xu et al. · *arXiv 2026*<br>
+  视觉-语言任务上的潜在推理经常失败，原因是潜单元的监督信号与它要替代的推理步只有很弱的对应，压缩过程中任务相关的视觉证据就漏掉了。FMLR 改为把图文融合的步骤表征蒸馏进潜单元，让每个单元对应一个多模态推理步，而不是一句被压扁的话。MSL-GRPO 再用三项一起决定何时停：答案正确性、基于阈值的“够用”信号、以及每个潜单元的代价。在视觉语言推理基准上，它比显式思维链更准，同时输出 token 少得多。代码、独立权重与完整训练语料都公开了，这一点让它可复核，而不只是好看。<br>
+  [论文](https://arxiv.org/abs/2612.07173)
+
+- **[LoopDrive: Compact End-to-End Autonomous Driving with Selectively Looped Transformers](https://arxiv.org/abs/2612.06316)**<br>
+  Haodi Weng et al. · *arXiv 2026*<br>
+  少见的一篇会指出循环在什么地方没用。文章把一个很强的端到端驾驶 Transformer 的感知、轨迹生成、轨迹打分三个模块逐个改成循环：前两个变小变省而驾驶性能保持，打分模块反而略差。作者把这种不对称归因于模块在算什么：感知与轨迹生成是在迭代细化一个表征，打分离散地在多个判断之间权衡，一个共享 block 未必能同时服务好几件事。由此得到两条经验：模块只在细化同一个对象时循环才划算，在区分多件事时不划算；另外，直接把预训练视觉骨干改成循环架构，不如先把 DINOv2 特征蒸馏进循环编码器，再接轻量 LoRA、冻结蒸馏后的骨干。<br>
+  [论文](https://arxiv.org/abs/2612.06316)
 
 - **[BiLoopFormer: Reusing a Shared Transformer Stack Forward and Backward for Vision](https://arxiv.org/abs/2612.03102)**<br>
   Zhuoran Zheng · *arXiv 2026*<br>
@@ -1653,7 +1738,12 @@
 ### 安全与监控
 
 <details>
-<summary><strong>2026</strong> · 7 篇</summary>
+<summary><strong>2026</strong> · 8 篇</summary>
+
+- **[Depth as a Unified Knob: Hidden-State Rotation Co-Governs Reasoning and Safety in Loop LMs](https://arxiv.org/abs/2612.09976)**<br>
+  Rui Wang · *arXiv 2026*<br>
+  循环语言模型把深度做成一个可调旋钮，而调它会同时改变推理精度与拒答率，通常被解读为“安全与推理”的取舍。这篇文章找到一个共同机制：有害与安全的信息在最浅的深度上就可以线性解码（AUC 0.781），并且不随循环改变；变的是整个 2048 维隐状态绕这个固定方向旋转，旋转越多，输出分布越早、越强地偏向开启拒答的 token。因果性用两种方式论证：真正参与生成的那个隐状态，在拒答的回答里携带高 71% 的拒答梯度；而用正交 Procrustes 做一次“假旋转”干预，仅改变旋转几何就能单调提高拒答倾向。深度同时提升 MATH-500 精度、减少截断，所以这个旋钮是联合的算力收益，而不是取舍；在 50 步预算下更换信用分配方案，深度剖面也没有变化。<br>
+  [论文](https://arxiv.org/abs/2612.09976)
 
 - **[Can Latent Reasoning Drive LLM Outputs Without a Trace?](https://arxiv.org/abs/2611.31015)**<br>
   Tomer Ashuach, Zorik Gekhman, Avi Caciularu, Ori Ram, Jonathan Herzig · *arXiv 2026*<br>
