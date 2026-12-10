@@ -20,9 +20,11 @@ const starHistory = (() => {
 const intro = {
   en: {
     language: '<strong>English</strong>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="README.zh-CN.md">简体中文</a>',
-    tagline: 'Looped Transformers, latent reasoning, and test-time compute.<br>A bilingual reading guide with papers, official code, and research summaries.',
-    nav: [['🧭 Start here', 'start-here'], ['🧪 Tutorial', 'tutorial'], ['📌 Essential reading', 'essential-reading'], ['📚 Full catalog', 'complete-catalog'], ['🤝 Contribute', 'contributing']],
-    trackHeader: 'Track', countHeader: 'Works', focusHeader: 'What it covers',
+    tagline: 'Explore how Transformers reuse layers and how related models reason in latent space. Find original papers, bilingual summaries, and links to the authors’ code.',
+    startReading: (count) => `${count} key papers`,
+    allPapers: (count) => `All ${count} papers`,
+    tutorialLink: 'Tutorial',
+    trackHeader: 'Topic (papers)', focusHeader: 'What it covers',
     scopeTitle: 'What this list covers',
     scope: '**Looped Transformers:** models that reuse a learned Transformer layer, block, or stack through depth within a forward pass, alongside related theory, training, systems, and applications.\n\n**Broader latent reasoning:** selected work on continuous thoughts, implicit CoT, and recursive reasoning, including Coconut, HRM, and TRM. These methods need not use a looped Transformer and are listed separately.',
     map: [
@@ -37,8 +39,8 @@ const intro = {
       ['Safety & Monitoring', 'Depth-dependent jailbreaks, latent monitoring, steering, and depth-robust alignment.'],
       ['Broader Latent Reasoning', 'Continuous thoughts, implicit CoT, hierarchical recurrence, HRM, and TRM.'],
     ],
-    essentials: 'Essential reading', catalog: 'Complete catalog', links: 'Links', updated: 'Last research update',
-    methodTitle: 'Sources and selection',
+    essentials: 'Essential reading', catalog: 'Complete catalog', links: 'Links', updated: 'Updated',
+    methodTitle: 'Sources and selection', sourcesLink: 'Paper sources',
     method: [
       'Every paper link points to arXiv, OpenReview, an official proceedings page, or the authors’ project page.',
       'Code and model links are included only when an official author/project source could be identified.',
@@ -48,7 +50,6 @@ const intro = {
       'Agent loops, repeated full-model API calls, and ordinary sequence recurrence without a direct latent-reasoning connection are out of core scope.',
     ],
     contributeTitle: 'Contributing', contribute: `Missing a paper or found an error? [Suggest a paper](${repo}/issues/new?template=paper-suggestion.yml), [report a correction](${repo}/issues/new?template=correction.yml), or open a pull request using the [contribution guide](CONTRIBUTING.md). English and Chinese contributions are both welcome.`,
-    browse: 'Search the interactive catalog ↗', suggest: 'Suggest a paper',
     startTitle: 'Start here',
     routes: [
       ['Understand the architecture', '[Universal Transformers](https://arxiv.org/abs/1807.03819) → [programmable loops](https://proceedings.mlr.press/v202/giannou23a.html) → [foundations and theory](#foundations--theory).'],
@@ -57,18 +58,18 @@ const intro = {
     ],
     essentialIntro: 'Eight entry points, from shared-depth architectures to latent reasoning. Short names link to the original papers; this is a reading selection, not a ranking.',
     essentialHeaders: ['Paper / model', 'Research question'],
-    catalogHint: 'Choose a topic below, then expand a year. Papers are ordered newest first within each group. For title, author, or model search, use the [interactive catalog](' + site + '/#catalog).',
+    catalogHint: `Choose a topic, then expand a year to see the newest papers first. The [searchable web edition](${site}/#catalog) may lag behind this list.`,
     tutorialTitle: 'Hands-on tutorial',
-    tutorialIntro: `Everything below describes the literature. [\`tutorials/\`](tutorials/) lets you run a small version of it: a seven-chapter notebook that builds a looped Transformer out of a single block. It trains on a task whose difficulty *is* the number of sequential steps, measures what extra passes buy and where they hurt, adds an ACT halting head, and finishes by reading the source of [OpenMythos](https://github.com/kyegomez/OpenMythos). CPU only, about a minute of training, no dataset to download.`,
+    tutorialIntro: 'Train a Transformer with one shared block and measure when extra passes help or hurt. The [seven-chapter tutorial](tutorials/) uses synthetic data and needs about a minute of training on CPU.',
+    notebook: 'Read the notebook', runNotebook: 'Run in Colab', resultsLabel: 'Example results',
     tutorialResults: [
       'Parameters stay flat while effective depth grows: 205,255 for the looped model at any number of passes, versus 402,951 for a fixed stack at depth 8.',
       'Accuracy follows `min(T, k)` and then *degrades* with extra passes: `k = 1` scores 1.00 at `T = 1` and 0.15 at `T = 6` — extra passes reopen a state that already holds the answer.',
       'A halting head spends 1.4 / 2.5 / 3.7 / 5.4 loops for `k = 1…4` — 3.25 on average against a fixed four — at 0.98 mean accuracy, where four passes score 0.78.',
     ],
-    tutorialHeaders: ['Notebook', 'Language', 'Run it'],
     tutorialRows: [
-      ['loop-transformers.ipynb', 'English', 'loop-transformers.ipynb'],
-      ['loop-transformers.zh-CN.ipynb', '简体中文', 'loop-transformers.zh-CN.ipynb'],
+      ['English', 'loop-transformers.ipynb'],
+      ['简体中文', 'loop-transformers.zh-CN.ipynb'],
     ],
     projectsTitle: 'Related projects',
     projects: [
@@ -88,9 +89,11 @@ const intro = {
   },
   zh: {
     language: '<strong>简体中文</strong>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="README.md">English</a>',
-    tagline: '循环 Transformer、潜在推理与测试时计算。<br>汇集论文原文、官方代码与中英文概述，梳理研究进展。',
-    nav: [['🧭 阅读路线', 'start-here'], ['🧪 动手教程', 'tutorial'], ['📌 推荐阅读', 'essential-reading'], ['📚 完整目录', 'complete-catalog'], ['🤝 参与贡献', 'contributing']],
-    trackHeader: '方向', countHeader: '数量', focusHeader: '关注问题',
+    tagline: '这份导读关注反复使用同一组层的 Transformer，也收录相关的潜在推理研究。每篇附原文和中英文短评，有作者公开的代码也会一并列出。',
+    startReading: (count) => `先读这 ${count} 篇`,
+    allPapers: (count) => `全部 ${count} 篇论文`,
+    tutorialLink: '动手教程',
+    trackHeader: '研究方向（篇数）', focusHeader: '关注问题',
     scopeTitle: '收录范围',
     scope: '**循环 Transformer：**在一次前向计算中沿深度复用 Transformer 层、模块或层栈的模型，以及相关的理论、训练、系统与应用研究。\n\n**广义潜在推理：**连续思维、隐式 CoT 与递归推理等方向的代表性工作，包括 Coconut、HRM 和 TRM。这些方法不一定采用循环 Transformer，因此单独分类。',
     map: [
@@ -105,8 +108,8 @@ const intro = {
       ['安全与监控', '随循环深度变化的越狱风险、潜在计算监控、激活引导与深度稳健对齐。'],
       ['广义潜在推理', '连续思维、隐式 CoT、层次循环、HRM 与 TRM。'],
     ],
-    essentials: '推荐阅读', catalog: '完整目录', links: '链接', updated: '文献更新',
-    methodTitle: '整理方式',
+    essentials: '推荐阅读', catalog: '完整目录', links: '链接', updated: '文献更新于',
+    methodTitle: '整理方式', sourcesLink: '收录依据',
     method: [
       '论文链接优先使用 arXiv、OpenReview、正式会议论文页或作者项目主页。',
       '代码和模型链接只收录作者或项目方公开的版本。',
@@ -116,7 +119,6 @@ const intro = {
       'Agent 工作流、重复调用完整模型的 API 流程，以及无关的普通序列循环不在核心范围内。',
     ],
     contributeTitle: '参与贡献', contribute: `欢迎[推荐论文](${repo}/issues/new?template=paper-suggestion.yml)、[反馈错误](${repo}/issues/new?template=correction.yml)，或按照[贡献指南](CONTRIBUTING.md)提交 Pull Request。中英文均可。`,
-    browse: '搜索交互式论文目录 ↗', suggest: '推荐论文',
     startTitle: '阅读路线',
     routes: [
       ['理解架构', '[Universal Transformers](https://arxiv.org/abs/1807.03819) → [循环与可编程计算](https://proceedings.mlr.press/v202/giannou23a.html) → [基础与理论](#foundations--theory)。'],
@@ -125,18 +127,18 @@ const intro = {
     ],
     essentialIntro: '从共享深度架构到潜在推理，以下八项工作可作为阅读起点。简称链接至论文原文，排列不代表评价高低。',
     essentialHeaders: ['论文 / 模型', '研究问题'],
-    catalogHint: '先选择研究方向，再展开年份；各组按首次公开日期倒序排列。如需搜索标题、作者或模型，请使用[交互式目录](' + site + '/#catalog)。',
+    catalogHint: `选择研究方向，展开年份，就能从新到旧浏览论文。也可以去[网页版](${site}/#catalog)搜索，最新收录以本页为准。`,
     tutorialTitle: '动手教程',
-    tutorialIntro: `上面的内容都在讲文献，[\`tutorials/\`](tutorials/) 让你亲手跑一个小号的版本：一份七章 notebook，用单个 block 搭出循环 Transformer。它在一个"难度恰好等于串行步数"的任务上训练这个循环，量出多循环买到了什么、又在哪开始变差，再加上一个 ACT 停机头，最后读 [OpenMythos](https://github.com/kyegomez/OpenMythos) 的源码。只用 CPU，训练约一分钟，不需要下载数据集。`,
+    tutorialIntro: '用一个共享模块搭出循环 Transformer，再改变循环次数，看看哪些题能靠多算几步答对，哪些反而会答错。这份[七章教程](tutorials/README.zh-CN.md)使用合成数据，在 CPU 上训练约需一分钟。',
+    notebook: '阅读笔记本', runNotebook: '在 Colab 中运行', resultsLabel: '实验结果示例',
     tutorialResults: [
       '参数不随深度增长：循环模型恒为 205,255，而固定深度 8 层需要 402,951。',
       '准确率大体跟着 `min(T, k)` 走，多跑反而*下降*：`k = 1` 在 `T = 1` 时是 1.00，`T = 6` 时掉到 0.15——多出来的循环会重新打开一个已经装着答案的状态。',
       '停机头在 `k = 1…4` 上分别花 1.4 / 2.5 / 3.7 / 5.4 次循环，平均 3.25 次（固定四次为 4.0），平均准确率 0.98，而固定四次是 0.78。',
     ],
-    tutorialHeaders: ['Notebook', '语言', '直接运行'],
     tutorialRows: [
-      ['loop-transformers.ipynb', 'English', 'loop-transformers.ipynb'],
-      ['loop-transformers.zh-CN.ipynb', '简体中文', 'loop-transformers.zh-CN.ipynb'],
+      ['简体中文', 'loop-transformers.zh-CN.ipynb'],
+      ['English', 'loop-transformers.ipynb'],
     ],
     projectsTitle: '相关项目',
     projects: [
@@ -184,24 +186,20 @@ function render(lang) {
   const broaderCount = papers.filter((paper) => Number(paper.date.slice(0, 4)) >= 2024 && paper.category === 'Broader Latent Reasoning').length;
   const badge = (alt, src, href) => `<a href="${href}"><img alt="${alt}" src="${src}"></a>`;
   const badges = [
-    badge('GitHub stars', 'https://img.shields.io/github/stars/Mrkkew/Awesome-Loop-Transformers?style=flat-square&labelColor=080b18&color=d8ff55', repo),
-    badge('Papers in the full catalog', `https://img.shields.io/badge/papers-${papers.length}-5df2ff?style=flat-square&labelColor=080b18`, '#complete-catalog'),
     badge('Data and build', 'https://img.shields.io/github/actions/workflow/status/Mrkkew/Awesome-Loop-Transformers/ci.yml?style=flat-square&label=build&labelColor=080b18', `${repo}/actions/workflows/ci.yml`),
     badge('License: CC BY 4.0', 'https://img.shields.io/badge/license-CC%20BY%204.0-a78bfa?style=flat-square&labelColor=080b18', 'LICENSE'),
     badge('JSON catalog', 'https://img.shields.io/badge/data-JSON-c6ff4a?style=flat-square&labelColor=080b18', 'data/papers.json'),
   ].join('&nbsp;');
-  const nav = t.nav.map(([label, anchor]) => `<a href="#${anchor}"><strong>${label}</strong></a>`).join('&nbsp;&nbsp;·&nbsp;&nbsp;');
   const out = [
     '<!-- This file is generated from lib/papers.ts. Edit the data source, then run npm run artifacts. -->',
     '<a id="top"></a>', '',
     `<p align="center">${t.language}</p>`, '',
-    `<p align="center"><a href="${site}"><img src="public/readme-hero.png" alt="${lang === 'en' ? 'Awesome Loop Transformers: a shared Transformer block updates a latent state over repeated steps before readout.' : 'Awesome Loop Transformers：共享 Transformer 模块经多次循环更新隐状态，再输出结果。'}" width="100%" /></a></p>`, '',
+    `<p align="center"><a href="#start-here"><img src="public/readme-hero.png" alt="${lang === 'en' ? 'Awesome Loop Transformers: a shared Transformer block updates a latent state over repeated steps before readout.' : 'Awesome Loop Transformers：共享 Transformer 模块经多次循环更新隐状态，再输出结果。'}" width="100%" /></a></p>`, '',
     '<h1 align="center">Awesome Loop Transformers</h1>', '',
-    `<p align="center"><strong>${t.tagline}</strong></p>`, '',
+    `<p align="center">${t.tagline}</p>`, '',
+    `<p align="center"><strong><a href="#essential-reading">${t.startReading(readingSelection.length)}</a></strong> · <a href="#complete-catalog">${t.allPapers(papers.length)}</a> · <a href="#tutorial">${t.tutorialLink}</a></p>`, '',
+    `<p align="center"><sub>${categories.length} ${lang === 'en' ? 'topics' : '个研究方向'} · ${t.updated} ${lastUpdated} · <a href="#sources">${t.sourcesLink}</a></sub></p>`, '',
     `<p align="center">${badges}</p>`, '',
-    `<p align="center"><a href="${site}/#catalog"><strong>${t.browse}</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="${repo}/issues/new?template=paper-suggestion.yml">${t.suggest}</a></p>`, '',
-    `<p align="center">${nav}</p>`, '',
-    `<p align="center"><sub>${papers.length} ${lang === 'en' ? 'papers' : '篇论文'} · ${categories.length} ${lang === 'en' ? 'research topics' : '个研究方向'} · English / 简体中文 · ${t.updated}: ${lastUpdated}</sub></p>`, '',
     '---', '',
     ...section(t.startTitle, 'start-here'),
     ...t.routes.map(([label, route]) => `- **${label}** — ${route}`), '',
@@ -209,9 +207,10 @@ function render(lang) {
       ? '→ [Compare the mechanisms and learn what to measure](docs/reading-guide.md): recurrent depth, continuous thoughts, routing, and parallel loops.'
       : '→ [方法对照与阅读要点](docs/reading-guide.zh-CN.md)：辨析循环深度、连续思维、路由与并行循环，并了解如何比较实验结果。', '',
     ...section(t.tutorialTitle, 'tutorial'), t.tutorialIntro, '',
+    ...t.tutorialRows.map(([language, file]) => `- **${language}** · [${t.notebook}](tutorials/${file}) · [${t.runNotebook}](https://colab.research.google.com/github/Mrkkew/Awesome-Loop-Transformers/blob/main/tutorials/${file})`), '',
+    '<details>', `<summary>${t.resultsLabel}</summary>`, '',
     ...t.tutorialResults.map((item) => `- ${item}`), '',
-    `| ${t.tutorialHeaders.join(' | ')} |`, '| --- | :---: | :--- |',
-    ...t.tutorialRows.map(([, language, file]) => `| [\`${file}\`](tutorials/${file}) | ${language} | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Mrkkew/Awesome-Loop-Transformers/blob/main/tutorials/${file}) |`), '',
+    '</details>', '',
     ...section(t.essentials, 'essential-reading'), t.essentialIntro, '',
     `| ${t.essentialHeaders.join(' | ')} |`, '| --- | --- |',
     ...readingSelection.map(([id, name, en, zh]) => {
@@ -224,11 +223,12 @@ function render(lang) {
       ? `Of the **${recentCount} works from 2024 onward**, **${recentCount - broaderCount}** belong to the core track and **${broaderCount}** to broader latent reasoning. Earlier foundations are also included.`
       : `2024 年以来共收录 **${recentCount}** 项工作，其中核心方向 **${recentCount - broaderCount}** 项、广义潜在推理 **${broaderCount}** 项；目录同时保留更早的基础研究。`, '',
     ...section(t.catalog, 'complete-catalog'), t.catalogHint, '',
-    `| ${t.trackHeader} | ${t.countHeader} | ${t.focusHeader} |`, '| --- | :---: | --- |',
+    `| ${t.trackHeader} | ${t.focusHeader} |`, '| --- | --- |',
     ...t.map.map(([name, desc], index) => {
       const category = categories[index];
       const count = papers.filter((paper) => paper.category === category).length;
-      return `| **[${name}](#${categoryAnchor(category)})** | ${count} | ${desc} |`;
+      const label = lang === 'en' ? `${name} (${count})` : `${name}（${count}）`;
+      return `| **[${label}](#${categoryAnchor(category)})** | ${desc} |`;
     }), '',
   ];
 
@@ -251,7 +251,7 @@ function render(lang) {
   const dataLinks = lang === 'en'
     ? 'Data source: [lib/papers.ts](lib/papers.ts) · Machine-readable export: [data/papers.json](data/papers.json) · [Citation](CITATION.cff)'
     : '数据源：[lib/papers.ts](lib/papers.ts) · 机器可读数据：[data/papers.json](data/papers.json) · [引用信息](CITATION.cff)';
-  out.push(`## ${t.methodTitle}`, '', ...t.method.map((item) => `- ${item}`), '', `## ${t.projectsTitle}`, '', ...t.projects.map((item) => `- ${item}`), '', ...section(t.contributeTitle, 'contributing'), t.contribute, '', ...section(t.citationTitle, 'citation'), t.citationIntro, '', '```bibtex', t.citationBibtex, '```', '', (t.citationNote ? [t.citationNote, ''] : []),
+  out.push(...section(t.methodTitle, 'sources'), ...t.method.map((item) => `- ${item}`), '', `## ${t.projectsTitle}`, '', ...t.projects.map((item) => `- ${item}`), '', ...section(t.contributeTitle, 'contributing'), t.contribute, '', ...section(t.citationTitle, 'citation'), t.citationIntro, '', '```bibtex', t.citationBibtex, '```', '', (t.citationNote ? [t.citationNote, ''] : []),
     ...(starHistory ? [
       ...section(t.starTitle, 'star-history'),
       '<picture>',

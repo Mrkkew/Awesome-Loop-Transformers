@@ -3,19 +3,17 @@
 
 <p align="center"><strong>简体中文</strong>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="README.md">English</a></p>
 
-<p align="center"><a href="https://awesome-loop-transformers.liyulin.workers.dev"><img src="public/readme-hero.png" alt="Awesome Loop Transformers：共享 Transformer 模块经多次循环更新隐状态，再输出结果。" width="100%" /></a></p>
+<p align="center"><a href="#start-here"><img src="public/readme-hero.png" alt="Awesome Loop Transformers：共享 Transformer 模块经多次循环更新隐状态，再输出结果。" width="100%" /></a></p>
 
 <h1 align="center">Awesome Loop Transformers</h1>
 
-<p align="center"><strong>循环 Transformer、潜在推理与测试时计算。<br>汇集论文原文、官方代码与中英文概述，梳理研究进展。</strong></p>
+<p align="center">这份导读关注反复使用同一组层的 Transformer，也收录相关的潜在推理研究。每篇附原文和中英文短评，有作者公开的代码也会一并列出。</p>
 
-<p align="center"><a href="https://github.com/Mrkkew/Awesome-Loop-Transformers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Mrkkew/Awesome-Loop-Transformers?style=flat-square&labelColor=080b18&color=d8ff55"></a>&nbsp;<a href="#complete-catalog"><img alt="Papers in the full catalog" src="https://img.shields.io/badge/papers-352-5df2ff?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/actions/workflows/ci.yml"><img alt="Data and build" src="https://img.shields.io/github/actions/workflow/status/Mrkkew/Awesome-Loop-Transformers/ci.yml?style=flat-square&label=build&labelColor=080b18"></a>&nbsp;<a href="LICENSE"><img alt="License: CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-a78bfa?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="data/papers.json"><img alt="JSON catalog" src="https://img.shields.io/badge/data-JSON-c6ff4a?style=flat-square&labelColor=080b18"></a></p>
+<p align="center"><strong><a href="#essential-reading">先读这 8 篇</a></strong> · <a href="#complete-catalog">全部 352 篇论文</a> · <a href="#tutorial">动手教程</a></p>
 
-<p align="center"><a href="https://awesome-loop-transformers.liyulin.workers.dev/#catalog"><strong>搜索交互式论文目录 ↗</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/issues/new?template=paper-suggestion.yml">推荐论文</a></p>
+<p align="center"><sub>10 个研究方向 · 文献更新于 2026-12-08 · <a href="#sources">收录依据</a></sub></p>
 
-<p align="center"><a href="#start-here"><strong>🧭 阅读路线</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#tutorial"><strong>🧪 动手教程</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#essential-reading"><strong>📌 推荐阅读</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#complete-catalog"><strong>📚 完整目录</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#contributing"><strong>🤝 参与贡献</strong></a></p>
-
-<p align="center"><sub>352 篇论文 · 10 个研究方向 · English / 简体中文 · 文献更新: 2026-12-08</sub></p>
+<p align="center"><a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/actions/workflows/ci.yml"><img alt="Data and build" src="https://img.shields.io/github/actions/workflow/status/Mrkkew/Awesome-Loop-Transformers/ci.yml?style=flat-square&label=build&labelColor=080b18"></a>&nbsp;<a href="LICENSE"><img alt="License: CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-a78bfa?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="data/papers.json"><img alt="JSON catalog" src="https://img.shields.io/badge/data-JSON-c6ff4a?style=flat-square&labelColor=080b18"></a></p>
 
 ---
 
@@ -33,16 +31,19 @@
 
 ## 动手教程
 
-上面的内容都在讲文献，[`tutorials/`](tutorials/) 让你亲手跑一个小号的版本：一份七章 notebook，用单个 block 搭出循环 Transformer。它在一个"难度恰好等于串行步数"的任务上训练这个循环，量出多循环买到了什么、又在哪开始变差，再加上一个 ACT 停机头，最后读 [OpenMythos](https://github.com/kyegomez/OpenMythos) 的源码。只用 CPU，训练约一分钟，不需要下载数据集。
+用一个共享模块搭出循环 Transformer，再改变循环次数，看看哪些题能靠多算几步答对，哪些反而会答错。这份[七章教程](tutorials/README.zh-CN.md)使用合成数据，在 CPU 上训练约需一分钟。
+
+- **简体中文** · [阅读笔记本](tutorials/loop-transformers.zh-CN.ipynb) · [在 Colab 中运行](https://colab.research.google.com/github/Mrkkew/Awesome-Loop-Transformers/blob/main/tutorials/loop-transformers.zh-CN.ipynb)
+- **English** · [阅读笔记本](tutorials/loop-transformers.ipynb) · [在 Colab 中运行](https://colab.research.google.com/github/Mrkkew/Awesome-Loop-Transformers/blob/main/tutorials/loop-transformers.ipynb)
+
+<details>
+<summary>实验结果示例</summary>
 
 - 参数不随深度增长：循环模型恒为 205,255，而固定深度 8 层需要 402,951。
 - 准确率大体跟着 `min(T, k)` 走，多跑反而*下降*：`k = 1` 在 `T = 1` 时是 1.00，`T = 6` 时掉到 0.15——多出来的循环会重新打开一个已经装着答案的状态。
 - 停机头在 `k = 1…4` 上分别花 1.4 / 2.5 / 3.7 / 5.4 次循环，平均 3.25 次（固定四次为 4.0），平均准确率 0.98，而固定四次是 0.78。
 
-| Notebook | 语言 | 直接运行 |
-| --- | :---: | :--- |
-| [`loop-transformers.ipynb`](tutorials/loop-transformers.ipynb) | English | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Mrkkew/Awesome-Loop-Transformers/blob/main/tutorials/loop-transformers.ipynb) |
-| [`loop-transformers.zh-CN.ipynb`](tutorials/loop-transformers.zh-CN.ipynb) | 简体中文 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Mrkkew/Awesome-Loop-Transformers/blob/main/tutorials/loop-transformers.zh-CN.ipynb) |
+</details>
 
 <a id="essential-reading"></a>
 
@@ -75,20 +76,20 @@
 
 ## 完整目录
 
-先选择研究方向，再展开年份；各组按首次公开日期倒序排列。如需搜索标题、作者或模型，请使用[交互式目录](https://awesome-loop-transformers.liyulin.workers.dev/#catalog)。
+选择研究方向，展开年份，就能从新到旧浏览论文。也可以去[网页版](https://awesome-loop-transformers.liyulin.workers.dev/#catalog)搜索，最新收录以本页为准。
 
-| 方向 | 数量 | 关注问题 |
-| --- | :---: | --- |
-| **[基础与理论](#foundations--theory)** | 35 | 表达能力、可编程性，以及长度与深度泛化。 |
-| **[综述与总览](#surveys--overviews)** | 5 | 梳理领域脉络的路线图与概念性总览。 |
-| **[架构与扩展](#architectures--scaling)** | 66 | 参数共享、循环核心、MoE、多分辨率设计与扩展规律。 |
-| **[潜在推理](#latent-reasoning)** | 29 | 测试时深度、隐状态中的多步计算，以及潜在 CoT。 |
-| **[自适应计算](#adaptive-compute)** | 32 | Token 级路由、学习式停止、提前退出与预算条件深度。 |
-| **[训练与机制分析](#training--analysis)** | 45 | 优化、稳定性、收敛、不动点与过度思考。 |
-| **[系统与应用](#systems--applications)** | 58 | 推理延迟、KV 内存、并行循环，以及代码与工具调用。 |
-| **[循环视觉、扩散与多模态](#looped-vision,-diffusion--multimodal)** | 30 | 扩散、视频、视觉语言、检索、机器人与科学成像中的循环深度。 |
-| **[安全与监控](#safety--monitoring)** | 8 | 随循环深度变化的越狱风险、潜在计算监控、激活引导与深度稳健对齐。 |
-| **[广义潜在推理](#broader-latent-reasoning)** | 44 | 连续思维、隐式 CoT、层次循环、HRM 与 TRM。 |
+| 研究方向（篇数） | 关注问题 |
+| --- | --- |
+| **[基础与理论（35）](#foundations--theory)** | 表达能力、可编程性，以及长度与深度泛化。 |
+| **[综述与总览（5）](#surveys--overviews)** | 梳理领域脉络的路线图与概念性总览。 |
+| **[架构与扩展（66）](#architectures--scaling)** | 参数共享、循环核心、MoE、多分辨率设计与扩展规律。 |
+| **[潜在推理（29）](#latent-reasoning)** | 测试时深度、隐状态中的多步计算，以及潜在 CoT。 |
+| **[自适应计算（32）](#adaptive-compute)** | Token 级路由、学习式停止、提前退出与预算条件深度。 |
+| **[训练与机制分析（45）](#training--analysis)** | 优化、稳定性、收敛、不动点与过度思考。 |
+| **[系统与应用（58）](#systems--applications)** | 推理延迟、KV 内存、并行循环，以及代码与工具调用。 |
+| **[循环视觉、扩散与多模态（30）](#looped-vision,-diffusion--multimodal)** | 扩散、视频、视觉语言、检索、机器人与科学成像中的循环深度。 |
+| **[安全与监控（8）](#safety--monitoring)** | 随循环深度变化的越狱风险、潜在计算监控、激活引导与深度稳健对齐。 |
+| **[广义潜在推理（44）](#broader-latent-reasoning)** | 连续思维、隐式 CoT、层次循环、HRM 与 TRM。 |
 
 <a id="foundations--theory"></a>
 
@@ -2034,6 +2035,8 @@
 </details>
 
 [↑ 返回目录](#complete-catalog)
+
+<a id="sources"></a>
 
 ## 整理方式
 

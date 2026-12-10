@@ -3,19 +3,17 @@
 
 <p align="center"><strong>English</strong>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="README.zh-CN.md">简体中文</a></p>
 
-<p align="center"><a href="https://awesome-loop-transformers.liyulin.workers.dev"><img src="public/readme-hero.png" alt="Awesome Loop Transformers: a shared Transformer block updates a latent state over repeated steps before readout." width="100%" /></a></p>
+<p align="center"><a href="#start-here"><img src="public/readme-hero.png" alt="Awesome Loop Transformers: a shared Transformer block updates a latent state over repeated steps before readout." width="100%" /></a></p>
 
 <h1 align="center">Awesome Loop Transformers</h1>
 
-<p align="center"><strong>Looped Transformers, latent reasoning, and test-time compute.<br>A bilingual reading guide with papers, official code, and research summaries.</strong></p>
+<p align="center">Explore how Transformers reuse layers and how related models reason in latent space. Find original papers, bilingual summaries, and links to the authors’ code.</p>
 
-<p align="center"><a href="https://github.com/Mrkkew/Awesome-Loop-Transformers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Mrkkew/Awesome-Loop-Transformers?style=flat-square&labelColor=080b18&color=d8ff55"></a>&nbsp;<a href="#complete-catalog"><img alt="Papers in the full catalog" src="https://img.shields.io/badge/papers-352-5df2ff?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/actions/workflows/ci.yml"><img alt="Data and build" src="https://img.shields.io/github/actions/workflow/status/Mrkkew/Awesome-Loop-Transformers/ci.yml?style=flat-square&label=build&labelColor=080b18"></a>&nbsp;<a href="LICENSE"><img alt="License: CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-a78bfa?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="data/papers.json"><img alt="JSON catalog" src="https://img.shields.io/badge/data-JSON-c6ff4a?style=flat-square&labelColor=080b18"></a></p>
+<p align="center"><strong><a href="#essential-reading">8 key papers</a></strong> · <a href="#complete-catalog">All 352 papers</a> · <a href="#tutorial">Tutorial</a></p>
 
-<p align="center"><a href="https://awesome-loop-transformers.liyulin.workers.dev/#catalog"><strong>Search the interactive catalog ↗</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/issues/new?template=paper-suggestion.yml">Suggest a paper</a></p>
+<p align="center"><sub>10 topics · Updated 2026-12-08 · <a href="#sources">Paper sources</a></sub></p>
 
-<p align="center"><a href="#start-here"><strong>🧭 Start here</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#tutorial"><strong>🧪 Tutorial</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#essential-reading"><strong>📌 Essential reading</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#complete-catalog"><strong>📚 Full catalog</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#contributing"><strong>🤝 Contribute</strong></a></p>
-
-<p align="center"><sub>352 papers · 10 research topics · English / 简体中文 · Last research update: 2026-12-08</sub></p>
+<p align="center"><a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/actions/workflows/ci.yml"><img alt="Data and build" src="https://img.shields.io/github/actions/workflow/status/Mrkkew/Awesome-Loop-Transformers/ci.yml?style=flat-square&label=build&labelColor=080b18"></a>&nbsp;<a href="LICENSE"><img alt="License: CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-a78bfa?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="data/papers.json"><img alt="JSON catalog" src="https://img.shields.io/badge/data-JSON-c6ff4a?style=flat-square&labelColor=080b18"></a></p>
 
 ---
 
@@ -33,16 +31,19 @@
 
 ## Hands-on tutorial
 
-Everything below describes the literature. [`tutorials/`](tutorials/) lets you run a small version of it: a seven-chapter notebook that builds a looped Transformer out of a single block. It trains on a task whose difficulty *is* the number of sequential steps, measures what extra passes buy and where they hurt, adds an ACT halting head, and finishes by reading the source of [OpenMythos](https://github.com/kyegomez/OpenMythos). CPU only, about a minute of training, no dataset to download.
+Train a Transformer with one shared block and measure when extra passes help or hurt. The [seven-chapter tutorial](tutorials/) uses synthetic data and needs about a minute of training on CPU.
+
+- **English** · [Read the notebook](tutorials/loop-transformers.ipynb) · [Run in Colab](https://colab.research.google.com/github/Mrkkew/Awesome-Loop-Transformers/blob/main/tutorials/loop-transformers.ipynb)
+- **简体中文** · [Read the notebook](tutorials/loop-transformers.zh-CN.ipynb) · [Run in Colab](https://colab.research.google.com/github/Mrkkew/Awesome-Loop-Transformers/blob/main/tutorials/loop-transformers.zh-CN.ipynb)
+
+<details>
+<summary>Example results</summary>
 
 - Parameters stay flat while effective depth grows: 205,255 for the looped model at any number of passes, versus 402,951 for a fixed stack at depth 8.
 - Accuracy follows `min(T, k)` and then *degrades* with extra passes: `k = 1` scores 1.00 at `T = 1` and 0.15 at `T = 6` — extra passes reopen a state that already holds the answer.
 - A halting head spends 1.4 / 2.5 / 3.7 / 5.4 loops for `k = 1…4` — 3.25 on average against a fixed four — at 0.98 mean accuracy, where four passes score 0.78.
 
-| Notebook | Language | Run it |
-| --- | :---: | :--- |
-| [`loop-transformers.ipynb`](tutorials/loop-transformers.ipynb) | English | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Mrkkew/Awesome-Loop-Transformers/blob/main/tutorials/loop-transformers.ipynb) |
-| [`loop-transformers.zh-CN.ipynb`](tutorials/loop-transformers.zh-CN.ipynb) | 简体中文 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Mrkkew/Awesome-Loop-Transformers/blob/main/tutorials/loop-transformers.zh-CN.ipynb) |
+</details>
 
 <a id="essential-reading"></a>
 
@@ -75,20 +76,20 @@ Of the **347 works from 2024 onward**, **303** belong to the core track and **44
 
 ## Complete catalog
 
-Choose a topic below, then expand a year. Papers are ordered newest first within each group. For title, author, or model search, use the [interactive catalog](https://awesome-loop-transformers.liyulin.workers.dev/#catalog).
+Choose a topic, then expand a year to see the newest papers first. The [searchable web edition](https://awesome-loop-transformers.liyulin.workers.dev/#catalog) may lag behind this list.
 
-| Track | Works | What it covers |
-| --- | :---: | --- |
-| **[Foundations & Theory](#foundations--theory)** | 35 | Expressivity, programmability, in-context optimization, length and depth generalization. |
-| **[Surveys & Overviews](#surveys--overviews)** | 5 | Roadmaps and conceptual overviews that map the field rather than propose a new block. |
-| **[Architectures & Scaling](#architectures--scaling)** | 66 | Weight sharing, recurrent cores, MoE, multi-resolution designs, and scaling laws. |
-| **[Latent Reasoning](#latent-reasoning)** | 29 | Test-time depth, silent multi-step computation, Huginn, Ouro, and latent CoT. |
-| **[Adaptive Compute](#adaptive-compute)** | 32 | Token routing, learned halting, early exit, and budget-conditioned depth. |
-| **[Training & Analysis](#training--analysis)** | 45 | Optimization, stability, residual scaling, fixed points, and mechanistic studies. |
-| **[Systems & Applications](#systems--applications)** | 58 | Serving, KV memory, parallel loops, code, and tool use. |
-| **[Looped Vision, Diffusion & Multimodal](#looped-vision,-diffusion--multimodal)** | 30 | Diffusion, video, vision-language, retrieval, robotics, and scientific imaging built on repeated depth. |
-| **[Safety & Monitoring](#safety--monitoring)** | 8 | Depth-dependent jailbreaks, latent monitoring, steering, and depth-robust alignment. |
-| **[Broader Latent Reasoning](#broader-latent-reasoning)** | 44 | Continuous thoughts, implicit CoT, hierarchical recurrence, HRM, and TRM. |
+| Topic (papers) | What it covers |
+| --- | --- |
+| **[Foundations & Theory (35)](#foundations--theory)** | Expressivity, programmability, in-context optimization, length and depth generalization. |
+| **[Surveys & Overviews (5)](#surveys--overviews)** | Roadmaps and conceptual overviews that map the field rather than propose a new block. |
+| **[Architectures & Scaling (66)](#architectures--scaling)** | Weight sharing, recurrent cores, MoE, multi-resolution designs, and scaling laws. |
+| **[Latent Reasoning (29)](#latent-reasoning)** | Test-time depth, silent multi-step computation, Huginn, Ouro, and latent CoT. |
+| **[Adaptive Compute (32)](#adaptive-compute)** | Token routing, learned halting, early exit, and budget-conditioned depth. |
+| **[Training & Analysis (45)](#training--analysis)** | Optimization, stability, residual scaling, fixed points, and mechanistic studies. |
+| **[Systems & Applications (58)](#systems--applications)** | Serving, KV memory, parallel loops, code, and tool use. |
+| **[Looped Vision, Diffusion & Multimodal (30)](#looped-vision,-diffusion--multimodal)** | Diffusion, video, vision-language, retrieval, robotics, and scientific imaging built on repeated depth. |
+| **[Safety & Monitoring (8)](#safety--monitoring)** | Depth-dependent jailbreaks, latent monitoring, steering, and depth-robust alignment. |
+| **[Broader Latent Reasoning (44)](#broader-latent-reasoning)** | Continuous thoughts, implicit CoT, hierarchical recurrence, HRM, and TRM. |
 
 <a id="foundations--theory"></a>
 
@@ -2034,6 +2035,8 @@ Choose a topic below, then expand a year. Papers are ordered newest first within
 </details>
 
 [↑ Back to catalog](#complete-catalog)
+
+<a id="sources"></a>
 
 ## Sources and selection
 
