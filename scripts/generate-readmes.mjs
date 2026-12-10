@@ -53,7 +53,7 @@ const intro = {
     startTitle: 'Start here',
     routes: [
       ['Understand the architecture', '[Universal Transformers](https://arxiv.org/abs/1807.03819) → [programmable loops](https://proceedings.mlr.press/v202/giannou23a.html) → [foundations and theory](#foundations--theory).'],
-      ['Study reasoning and scaling', '[Huginn](https://arxiv.org/abs/2502.05171) → [Ouro](https://arxiv.org/abs/2510.25741) → [adaptive compute](#adaptive-compute) and [parallel loops](https://arxiv.org/abs/2510.24824).'],
+      ['Study reasoning and scaling', '[Huginn](https://arxiv.org/abs/2502.05171) → [Ouro](https://arxiv.org/abs/2510.25741) → [Xiaomi’s MiMiMo (700B MoE)](https://arxiv.org/abs/2612.13385). Then explore [adaptive compute](#adaptive-compute) and [parallel loops](https://arxiv.org/abs/2510.24824).'],
       ['Explore related methods', '[Coconut](https://arxiv.org/abs/2412.06769), [HRM](https://arxiv.org/abs/2506.21734), and [TRM](https://arxiv.org/abs/2510.04871) → [broader latent reasoning](#broader-latent-reasoning).'],
     ],
     essentialIntro: 'Eight entry points, from shared-depth architectures to latent reasoning. Short names link to the original papers; this is a reading selection, not a ranking.',
@@ -122,7 +122,7 @@ const intro = {
     startTitle: '阅读路线',
     routes: [
       ['理解架构', '[Universal Transformers](https://arxiv.org/abs/1807.03819) → [循环与可编程计算](https://proceedings.mlr.press/v202/giannou23a.html) → [基础与理论](#foundations--theory)。'],
-      ['研究推理与扩展', '[Huginn](https://arxiv.org/abs/2502.05171) → [Ouro](https://arxiv.org/abs/2510.25741) → [自适应计算](#adaptive-compute)与[并行循环](https://arxiv.org/abs/2510.24824)。'],
+      ['研究推理与扩展', '[Huginn](https://arxiv.org/abs/2502.05171) → [Ouro](https://arxiv.org/abs/2510.25741) → [小米 MiMiMo（700B MoE）](https://arxiv.org/abs/2612.13385)，再看[自适应计算](#adaptive-compute)和[并行循环](https://arxiv.org/abs/2510.24824)。'],
       ['了解相关方法', '[Coconut](https://arxiv.org/abs/2412.06769)、[HRM](https://arxiv.org/abs/2506.21734)、[TRM](https://arxiv.org/abs/2510.04871) → [广义潜在推理](#broader-latent-reasoning)。'],
     ],
     essentialIntro: '从共享深度架构到潜在推理，以下八项工作可作为阅读起点。简称链接至论文原文，排列不代表评价高低。',

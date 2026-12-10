@@ -1460,7 +1460,185 @@ export const papers: Paper[] = [
   {
     id: '2612.11715', date: '2026-12-07', title: 'LoopViM: Looped Visual Memory Transformer', authors: 'Xingyu Chen et al.', venue: 'arXiv 2026', category: "Looped Vision, Diffusion & Multimodal", tags: ['visual-memory', 'working-memory', 'multi-view-reconstruction', 'inference-dials'],
     summary: { en: 'Full attention makes looped visual reasoning pay twice: linear in recurrent depth and quadratic in input tokens. LoopViM keeps a compact working memory initialised from sampled input features; it persists across iterations and is updated jointly with the dense features, so each loop gathers evidence from the dense context into the memory and redistributes it to guide the next feature update. Fine-grained prediction still sees dense features while recurrence runs against a small state. One model is trained across memory capacities and recurrent depths, which makes both inference-time dials. On multi-view 3D reconstruction it matches the full-attention recurrent baseline, DVLT, with 4.7x less compute, or scores 37.8% higher at matched compute, and runtime profiling at 1,000 views across five presets shows roughly 3x to 12x speedups.', zh: '全注意力的循环视觉推理要付两重代价：随循环深度线性增长，随输入 token 数量平方增长。LoopViM 维护一份由采样输入特征初始化的紧凑工作记忆，跨迭代保留，并与稠密特征一起更新：每一轮从稠密上下文里取证据进记忆，再把结果分发出去引导下一次特征更新。于是细粒度预测仍然看得见稠密特征，而递归只在一个很小的状态上跑。同一个模型在多种记忆容量与循环深度上训练，这两者就都成了推理时可调的旋钮。多视图三维重建上，它与全注意力的循环基线 DVLT 质量相当而算力少 4.7 倍，或在同算力下任务分高 37.8%；1000 个视图、五档配置下实测加速约 3 到 12 倍。' }, paper: 'https://arxiv.org/abs/2612.11715'
+  },
+  {
+    id: '2612.06928', date: '2026-12-04', title: 'Fast and Slow Thinking in AI',
+    authors: 'GuangYang Wu', venue: 'arXiv 2026', category: 'Adaptive Compute', tags: ['looped-moe', 'adaptive-depth', 'skip-routing'],
+    summary: {
+      en: 'Fast-Slow Loop-MoE repeats a shared block and lets tokens skip expert computation on a pass. At a fixed compute budget, the saved feed-forward work pays for 22.4% more training tokens and optimizer updates. Across three seeds, this design has the lowest validation loss of the twelve architectures tested at that budget.',
+      zh: 'Fast-Slow Loop-MoE 反复使用同一模块，路由器可以让部分 token 跳过当轮的专家计算。在相同算力下，省下的前馈计算让模型多训练了 22.4% 的 token，更新次数也相应增加。作者用三个随机种子比较了 12 种架构，这一方案的验证损失最低。',
+    },
+    paper: 'https://arxiv.org/abs/2612.06928',
+    code: 'https://github.com/JoeyMonki/Fast-and-Slow-Thinking-in-AI',
+  },
+  {
+    id: '2612.09421', date: '2026-12-06', title: 'Beyond Encoder Tokens: Learning Query Prefixes for Autoregressive Editing',
+    authors: 'Shawn Chen et al.', venue: 'arXiv 2026', category: 'Looped Vision, Diffusion & Multimodal', tags: ['image-editing', 'shared-blocks', 'query-prefix'],
+    summary: {
+      en: 'LePA builds an editing prefix from ordered queries over the source image and instruction. Shared Transformer blocks refine the queries over several passes, and learned exit weights combine the intermediate states. With the same prefix token budget, causal queries improve editing fidelity and consistency over encoder features or bidirectional queries.',
+      zh: 'LePA 先让一组按顺序排列的查询读取原图和编辑指令，再用共享的 Transformer 层多次更新查询，把各轮状态加权合成编辑器的前缀。前缀 token 数相同时，这组因果查询比编码器特征或双向查询更能兼顾图像保真度和编辑一致性。',
+    },
+    paper: 'https://arxiv.org/abs/2612.09421',
+  },
+  {
+    id: '2612.10105', date: '2026-12-06', title: 'GALA: Global Amortized Latent Attention for KV Cache Compression',
+    authors: 'Guang Yang, Fengchen Liu', venue: 'arXiv 2026', category: 'Systems & Applications', tags: ['kv-cache', 'looped-moe', 'cache-compression'],
+    summary: {
+      en: 'GALA encodes a common KV base on the first full-attention pass and stores a compact residual for each visit. On a 26.4B looped MoE, the FP8 cache payload for full attention falls eightfold to 2.25 KiB per token. After distillation and post-training, mean accuracy across six benchmarks is 0.71 percentage points below the uncompressed model.',
+      zh: '循环模型的多轮注意力计算会留下相似的键和值。GALA 在第一次完整注意力计算时存下一份公共表示，每次访问再存一份紧凑的残差。在 264 亿参数的循环 MoE 上，完整注意力的 FP8 缓存缩至原来的八分之一，即每个 token 2.25 KiB。经过蒸馏和后训练，六项评测的平均准确率比未压缩模型低 0.71 个百分点。',
+    },
+    paper: 'https://arxiv.org/abs/2612.10105',
+  },
+  {
+    id: '2612.10918', date: '2026-12-07', title: 'Looped Conditioning for Generative Image Restoration',
+    authors: 'Tongtong Cheng et al.', venue: 'arXiv 2026', category: 'Looped Vision, Diffusion & Multimodal', tags: ['image-restoration', 'recurrent-conditioning', 'shared-blocks'],
+    summary: {
+      en: 'A small set of slots reads image and language features several times through one shared attention block. The resulting state adjusts the text-conditioning features of a frozen diffusion Transformer. The restoration interface has 11.6M trainable parameters and refines the condition while keeping sampling to a single eight-step trajectory per image or tile.',
+      zh: '这项工作把循环放在图像修复的条件输入上。一组状态通过共享注意力模块多次读取图像和文本，再据此调整冻结扩散 Transformer 的文本条件。这个接口有 1160 万个可训练参数，每幅图或图块仍只需一次八步采样。',
+    },
+    paper: 'https://arxiv.org/abs/2612.10918',
+  },
+  {
+    id: '2612.11435', date: '2026-12-07', title: 'Latent Depth Recursion Reveals Post-Training Dynamics in Multimodal LLMs',
+    authors: 'Sanghwan Kim et al.', venue: 'arXiv 2026', category: 'Training & Analysis', tags: ['layer-repetition', 'post-training', 'multimodal-reasoning'],
+    summary: {
+      en: 'Which wrong answers can a frozen model fix by running some layers again? Testing every route in a bounded family shows that fewer errors remain correctable after post-training, and test-time routing captures little of what remains. Building a fixed route into post-training improves reasoning and perception, but requires a separate model for each task category.',
+      zh: '把一段层再跑一次，能纠正哪些原本答错的样本？作者在限定的层段组合内逐一测试，发现语言和多模态模型经过后训练后，重跑层段能纠正的错误变少，推理时也更难选中有效的路径。按任务类别预先选好重复的层段并纳入训练，能改善推理和感知表现，代价是每类任务要单独训练一个模型。',
+    },
+    paper: 'https://arxiv.org/abs/2612.11435',
+  },
+  {
+    id: '2612.12107', date: '2026-12-07', title: 'RecScale: Stack Less, Loop More for Parameter-Efficient Scaling in Sequential Recommendation',
+    authors: 'Yuqing Liu et al.', venue: 'arXiv 2026', category: 'Systems & Applications', tags: ['sequential-recommendation', 'weight-sharing', 'low-rank-adapters'],
+    summary: {
+      en: 'RecScale builds a 16-layer sequential recommender by running two encoder blocks eight times and studies how much quality depth-specific low-rank updates can recover. Across four Amazon datasets, the specialized attention-based HSTU model cuts encoder parameters by at least 57.7% with a 0.94% average relative loss in NDCG@10. The study also tests the same idea on Mamba-2.',
+      zh: 'RecScale 用两个编码模块循环八次，在序列推荐中实现 16 层的计算深度，并检验各深度单独使用低秩适配器能补回多少效果。在四组亚马逊数据上，采用注意力的 HSTU 版本至少节省 57.7% 的编码器参数，NDCG@10 平均相对下降 0.94%。论文也在 Mamba-2 上检验了同一做法。',
+    },
+    paper: 'https://arxiv.org/abs/2612.12107',
+    code: 'https://github.com/KevinC2015/RecScale',
+  },
+  {
+    id: '2612.12385', date: '2026-12-08', title: 'LoopDistill: Student-Aware Knowledge Distillation for Looped Language Models',
+    authors: 'Yucheng Zhang et al.', venue: 'arXiv 2026', category: 'Training & Analysis', tags: ['knowledge-distillation', 'intermediate-supervision', 'ouro'],
+    summary: {
+      en: 'LoopDistill builds a teaching target for each selected loop from the reasoning traces the student produces at that depth. It aligns the training gradients with the final loop to reduce interference between readouts. On Ouro-2.6B, the mean gain over the strongest baseline across four mathematics benchmarks and one coding benchmark was 12.7 points with the Qwen teacher and 3.5 with gpt-oss.',
+      zh: '同一道题，Ouro 在不同循环深度给出的解题过程可能不同。LoopDistill 根据学生模型在各深度生成的轨迹分别构造蒸馏目标，并以最后一轮的梯度为参照，减少各轮训练目标之间的干扰。在四项数学评测和一项代码评测上，以 Qwen 或 gpt-oss 为教师时，Ouro-2.6B 的平均分分别比最强基线高 12.7 和 3.5 个百分点。',
+    },
+    paper: 'https://arxiv.org/abs/2612.12385',
+  },
+  {
+    id: '2612.12433', date: '2026-12-08', title: 'Expressivity Gains and Frozen-KV Bottlenecks in Looped Transformers',
+    authors: 'Qizhuo Xie et al.', venue: 'arXiv 2026', category: 'Foundations & Theory', tags: ['expressivity', 'kv-cache', 'communication-complexity'],
+    summary: {
+      en: 'Freezing context keys and values saves work on later loops but limits how positions can exchange information. Under the paper’s finite-precision attention model, following a chain of k pointers takes at least k loops when the cache is frozen at the input. Updating the whole context in parallel reduces the required loop count to logarithmic in k.',
+      zh: '固定上下文的键和值可以省去每轮刷新缓存的成本，也会限制信息在位置之间传播。在论文设定的有限精度注意力下，若从输入起就冻结缓存，沿指针链走 k 跳至少需要 k 轮。允许各位置每轮并行更新后，同一任务只需对数级轮数。',
+    },
+    paper: 'https://arxiv.org/abs/2612.12433',
+  },
+  {
+    id: '2612.12434', date: '2026-12-08', title: 'RiboLoop: A parameter-efficient and interpretable RNA foundation Model',
+    authors: 'Jiahao Zhang et al.', venue: 'arXiv 2026', category: 'Systems & Applications', tags: ['rna', 'weight-sharing', 'representation-analysis'],
+    summary: {
+      en: 'RiboLoop repeatedly applies the same Transformer layers to encode RNA. Probing each pass reveals that features used for function prediction reach nearly their final performance early, while secondary-structure predictions improve more gradually. The comparison shows which tasks still benefit from additional depth within the same model.',
+      zh: 'RiboLoop 让同一组 Transformer 层反复编码 RNA，然后逐轮检验隐状态已经包含哪些信息。功能预测在前几轮就接近最终水平，二级结构预测则随循环逐步改善。这样可以在同一模型上比较哪些任务更需要额外的计算深度。',
+    },
+    paper: 'https://arxiv.org/abs/2612.12434',
+    code: 'https://github.com/mbzuai-pai/RiboLoop',
+    project: 'https://pa-interp.github.io/riboloop/',
+  },
+  {
+    id: '2612.12494', date: '2026-12-08', title: 'Looped Foundation Transformer for Video Geometry',
+    authors: 'Zequn Chen et al.', venue: 'arXiv 2026', category: 'Looped Vision, Diffusion & Multimodal', tags: ['video-geometry', 'camera-pose', 'weight-sharing'],
+    summary: {
+      en: 'LoFT uses two weight-sharing loops to recover 3D geometry from video. One aggregates features over widening temporal windows interleaved with attention over the full clip. The other feeds updated camera poses and fields of view back into feature refinement. The same weights support different refinement depths, and widening the initial window on longer clips reduces trajectory drift.',
+      zh: 'LoFT 用两组各自共享权重的循环从视频恢复三维几何。第一组逐步扩大观察的时间窗口，并穿插整段视频的注意力计算。第二组估计每帧的相机位姿和视场，再把估计结果送回下一轮更新特征。推理时可以改变循环次数，对较长视频增大初始窗口还能减少轨迹漂移。',
+    },
+    paper: 'https://arxiv.org/abs/2612.12494',
+    code: 'https://github.com/HorizonRobotics/LoFT',
+    project: 'https://horizonrobotics.github.io/robot_lab/loft/',
+  },
+  {
+    id: '2612.12575', date: '2026-12-08', title: 'LiTe: A Linear Probe Is Enough to Stop Latent Reasoning',
+    authors: 'Jinho Ju, Minhyeok Lee', venue: 'arXiv 2026', category: 'Broader Latent Reasoning', tags: ['continuous-thought', 'early-exit', 'linear-probe'],
+    summary: {
+      en: 'LiTe fits a logistic probe to the continuous thought vectors of a frozen model. After each latent step, the probe decides whether to stop, using labels derived from reference solution lengths. Across 20 models it cuts the number of latent steps by 30% on average, with mean accuracy within 0.31 percentage points of fixed-length reasoning.',
+      zh: 'LiTe 在冻结模型的连续思维向量上训练一个逻辑回归探针，每走一步就判断能否停下来。训练标签取自参考解答的步数，可以直接复用已有数据。对 20 个模型的测试中，潜在推理步数平均减少 30%，平均准确率与固定步数方案相差不超过 0.31 个百分点。',
+    },
+    paper: 'https://arxiv.org/abs/2612.12575',
+  },
+  {
+    id: '2612.12889', date: '2026-12-08', title: 'Depth Is Not Enough: Compositional Generalization in Looped Transformers',
+    authors: 'Quentin Guilhot, Hugh Blayney, Xiaowen Dong', venue: 'arXiv 2026', category: 'Foundations & Theory', tags: ['compositional-generalization', 'operand-routing', 'length-extrapolation'],
+    summary: {
+      en: 'Tests whether a looped Transformer can find the right operands when scans and arithmetic trees grow beyond their training sizes. Extra iterations bring little benefit once accuracy plateaus. Restricting attention to the correct operand positions restores extrapolation on scans and recovers most of it on trees one level deeper than those seen in training.',
+      zh: '共享模块可以反复计算，但算术树变大后，模型还能找对每一步的操作数吗？在扫描和算术树任务上，超出训练范围后，多算几轮往往无济于事。若把注意力限制在正确的操作数位置，模型就能处理更长的扫描序列，在比训练样本多一层的树上也能恢复大部分表现。',
+    },
+    paper: 'https://arxiv.org/abs/2612.12889',
+  },
+  {
+    id: '2612.13385', date: '2026-12-08', title: 'Scaling Looped Language Models: Regularization and Efficiency in Depth',
+    authors: 'Boyi Zeng et al.', venue: 'arXiv 2026', category: 'Architectures & Scaling', tags: ['mimimo', 'mixture-of-experts', 'weight-sharing', 'parameter-efficiency'],
+    summary: {
+      en: 'Xiaomi and Shanghai Jiao Tong University’s MiMiMo runs a 22-layer block twice in a 700B HySparse2 model. The passes share the routed experts and have separate attention weights and routers. This adds 0.74% to the parameter count and yields results similar to duplicating the block (+38%) on three agent benchmarks. After fine-tuning on trajectories seen up to eight times, validation loss is 11% lower than for the single-pass model.',
+      zh: '小米与上海交大的 MiMiMo 在约 7000 亿参数的 HySparse2 模型中，把连续 22 层跑两遍。两遍共用路由专家，各有一套注意力权重和路由器。总参数只增加 0.74%，三项智能体评测的表现接近为第二遍另配整套权重的方案，后者要多用约 38% 的参数。同一条训练轨迹最多使用八次时，MiMiMo 的验证损失比只跑一遍的基线低 11%。',
+    },
+    paper: 'https://arxiv.org/abs/2612.13385',
+  },
+  {
+    id: '2612.14519', date: '2026-12-09', title: 'LoopChem: Addressing Representation Alignment and Derivation-State Decay across Loops in Molecular String Generation',
+    authors: 'Farshad Noravesh et al.', venue: 'arXiv 2026', category: 'Systems & Applications', tags: ['molecular-generation', 'weight-sharing', 'early-exit'],
+    summary: {
+      en: 'LoopChem applies a shared Transformer block several times before predicting the next token in a molecular string. A training loss keeps loop representations aligned with the initial token states, and the model can stop looping when its representations stabilize. On QM9, up to 99.2% of the generated strings are valid.',
+      zh: 'LoopChem 用同一个 Transformer 模块多次更新隐状态，再预测分子字符串的下一个 token。训练时，它约束各轮表示与最初的 token 状态保持一致。推理时，表示一旦稳定就可以结束当前 token 的循环。在 QM9 上，生成字符串的有效率最高为 99.2%。',
+    },
+    paper: 'https://arxiv.org/abs/2612.14519',
+  },
+  {
+    id: '2612.14712', date: '2026-12-09', title: 'Direct Mixture Optimization: Your Looped Language Model is Secretly a Finite Mixture Model',
+    authors: 'Ziqi Wei et al.', venue: 'arXiv 2026', category: 'Adaptive Compute', tags: ['adaptive-depth', 'mixture-likelihood', 'early-exit'],
+    summary: {
+      en: 'A token can exit a looped model at several depths, each with a different next-token prediction. Direct Mixture Optimization weights those predictions by their exit probabilities and trains on the likelihood of the resulting mixture. On 80M- and 135M-parameter models this improves language modeling and makes the number of passes more responsive to the input.',
+      zh: '对于同一个 token，循环模型可以在多个深度退出，各深度给出的下一个 token 分布也不同。DMO 按退出概率把这些分布混合起来，直接优化混合分布的似然。在 8000 万和 1.35 亿参数的模型上，这种训练方式改善了语言建模表现，各 token 使用的循环次数也更能随输入变化。',
+    },
+    paper: 'https://arxiv.org/abs/2612.14712',
+  },
+  {
+    id: '2612.14915', date: '2026-12-09', title: 'Scaling Latent Width: Dynamic-Width Looped Transformers for Non-Monotonic Constraint Satisfaction',
+    authors: 'Yixin Wu, Haipeng Li, Jin Ning', venue: 'arXiv 2026', category: 'Architectures & Scaling', tags: ['latent-width', 'parallel-hypotheses', 'constraint-satisfaction'],
+    summary: {
+      en: 'The Dynamic-Width Looped Block updates several candidate solutions in parallel with shared weights. Attention lets the candidates exchange information, and each variable can draw its answer from a different candidate. Experiments on hard Sudoku, graph coloring and 3-SAT show where preserving alternatives helps after more iterations on one candidate yield diminishing returns.',
+      zh: '这项工作让共享循环模块同时维护多个候选解。各候选解通过注意力交换信息，每个变量可以分别从不同候选解中选取答案。在高难度数独、图着色和 3-SAT 上，沿单个候选解继续迭代的收益有限，保留多个可能解能提高求解成功率。',
+    },
+    paper: 'https://arxiv.org/abs/2612.14915',
+  },
+  {
+    id: '2612.15005', date: '2026-12-09', title: 'LoopDAS: Delta-Guided Activation Sparsity for Efficient Inference in Looped Language Models',
+    authors: 'Zhaoxu Ding et al.', venue: 'arXiv 2026', category: 'Systems & Applications', tags: ['activation-sparsity', 'cross-loop-reuse', 'inference'],
+    summary: {
+      en: 'LoopDAS reuses the result of a shared projection and updates selected input channels according to how much they have changed since the previous loop. On Huginn at 60% activation sparsity, eight-task mean accuracy is 62.77% versus 62.80% for dense execution. The authors report 1.23–1.46× faster decoding on an A100 using custom kernels.',
+      zh: '同一投影在下一轮再次使用时，LoopDAS 复用上一轮的结果，根据输入的变化选择需要更新的通道。在 Huginn 上，60% 激活稀疏度下的八项任务平均准确率为 62.77%，稠密计算为 62.80%。作者在 A100 上用专用算子测得解码速度为稠密基线的 1.23 至 1.46 倍。',
+    },
+    paper: 'https://arxiv.org/abs/2612.15005',
+  },
+  {
+    id: '2612.15131', date: '2026-12-09', title: 'MIRA: Multimodal Interleaved Reasoning with Adaptive Visual Tokens',
+    authors: 'Kuei-Chun Wang et al.', venue: 'arXiv 2026', category: 'Broader Latent Reasoning', tags: ['continuous-visual-tokens', 'multimodal-reasoning', 'interleaved-reasoning'],
+    summary: {
+      en: 'MIRA interleaves text with continuous visual tokens distilled from vision encoders. When a question calls for spatial or perceptual evidence, the model can choose which visual token to generate. Its training objective rewards selecting a relevant token and preserving the visual evidence it represents. The paper evaluates these choices on spatial and functional reasoning tasks.',
+      zh: 'MIRA 让模型在推理过程中交替生成文本和连续视觉 token。遇到需要判断位置、深度或细节的问题时，模型可以按需选择从视觉编码器蒸馏来的表示。训练既奖励选对视觉 token，也要求它保留图像证据。论文在空间关系和物体功能等任务上检验了这种做法。',
+    },
+    paper: 'https://arxiv.org/abs/2612.15131',
+    project: 'https://kueichun3748.github.io/MIRA-project-page/',
+  },
+  {
+    id: '2612.15467', date: '2026-12-09', title: 'MixLoop: Mixed-Depth Serving of Looped Language Models via Model-System Co-Design',
+    authors: 'Yongjun He et al.', venue: 'arXiv 2026', category: 'Systems & Applications', tags: ['mixed-depth-serving', 'loop-scheduling', 'kv-cache', 'low-rank-adapters'],
+    summary: {
+      en: 'MixLoop serves requests that ask the same looped model to run at different depths. It trains a low-rank adapter for each target depth, schedules work one loop at a time, and manages the KV cache according to depth. On a mix of compute budgets the authors report up to 2.36× the throughput of their serving baselines, with lower latency.',
+      zh: 'MixLoop 让同一个循环模型同时处理需要不同循环次数的推理请求。系统为各个目标深度训练低秩适配器，以单轮循环为单位调度，并按深度管理 KV 缓存。作者在这种混合负载下测得的吞吐量最高达到对照系统的 2.36 倍，延迟也更低。',
+    },
+    paper: 'https://arxiv.org/abs/2612.15467',
   }
 ];
 
-export const lastUpdated = '2026-12-08';
+export const lastUpdated = '2026-12-10';
