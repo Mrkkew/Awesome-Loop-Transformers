@@ -1638,7 +1638,16 @@ export const papers: Paper[] = [
       zh: 'MixLoop 让同一个循环模型同时处理需要不同循环次数的推理请求。系统为各个目标深度训练低秩适配器，以单轮循环为单位调度，并按深度管理 KV 缓存。作者在这种混合负载下测得的吞吐量最高达到对照系统的 2.36 倍，延迟也更低。',
     },
     paper: 'https://arxiv.org/abs/2612.15467',
+  },
+  {
+    id: '2612.21644', date: '2026-12-14', title: 'Rethinking Depth in Looped Transformers: Mechanisms, Capabilities, and Computational Trade-offs',
+    authors: 'Yulin Li', venue: 'arXiv 2026', category: 'Surveys & Overviews', tags: ['survey', 'recurrent-depth', 'depth-generalization', 'adaptive-compute'],
+    summary: {
+      en: 'When can a model solve harder problems by running a shared block more times than it did during training? The survey compares how models retain and reuse intermediate results across language, vision, and embodied control. It also examines why a stable prediction can be a poor signal to stop and when fewer passes reduce latency.',
+      zh: '推理时比训练时多跑几轮，模型就能解出更难的题吗？这篇综述比较了语言、视觉和具身控制模型如何保留和利用各轮的中间结果。即使当前预测已经稳定，模型也可能还在为后续决策收集信息。文中据此讨论何时适合提前退出，以及减少循环次数在什么条件下才能缩短推理时间。',
+    },
+    paper: 'https://arxiv.org/abs/2612.21644',
   }
 ];
 
-export const lastUpdated = '2026-12-10';
+export const lastUpdated = '2026-12-15';

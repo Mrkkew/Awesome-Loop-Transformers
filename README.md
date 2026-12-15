@@ -9,9 +9,11 @@
 
 <p align="center">Explore how Transformers reuse layers and how related models reason in latent space. Find original papers, bilingual summaries, and links to the authors’ code.</p>
 
-<p align="center"><strong><a href="#essential-reading">8 key papers</a></strong> · <a href="#complete-catalog">All 371 papers</a> · <a href="#tutorial">Tutorial</a></p>
+<p align="center">Companion survey · <strong><a href="https://arxiv.org/abs/2612.21644">Rethinking Depth in Looped Transformers</a></strong> · <a href="https://arxiv.org/pdf/2612.21644">PDF</a> · <a href="#citation">BibTeX</a></p>
 
-<p align="center"><sub>10 topics · Updated 2026-12-10 · <a href="#sources">Paper sources</a></sub></p>
+<p align="center"><strong><a href="#essential-reading">8 key papers</a></strong> · <a href="#complete-catalog">All 372 papers</a> · <a href="#tutorial">Tutorial</a></p>
+
+<p align="center"><sub>10 topics · Updated 2026-12-15 · <a href="#sources">Paper sources</a></sub></p>
 
 <p align="center"><a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/actions/workflows/ci.yml"><img alt="Data and build" src="https://img.shields.io/github/actions/workflow/status/Mrkkew/Awesome-Loop-Transformers/ci.yml?style=flat-square&label=build&labelColor=080b18"></a>&nbsp;<a href="LICENSE"><img alt="License: CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-a78bfa?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="data/papers.json"><img alt="JSON catalog" src="https://img.shields.io/badge/data-JSON-c6ff4a?style=flat-square&labelColor=080b18"></a></p>
 
@@ -70,7 +72,7 @@ Eight entry points, from shared-depth architectures to latent reasoning. Short n
 
 **Broader latent reasoning:** selected work on continuous thoughts, implicit CoT, and recursive reasoning, including Coconut, HRM, and TRM. These methods need not use a looped Transformer and are listed separately.
 
-Of the **366 works from 2024 onward**, **320** belong to the core track and **46** to broader latent reasoning. Earlier foundations are also included.
+Of the **367 works from 2024 onward**, **321** belong to the core track and **46** to broader latent reasoning. Earlier foundations are also included.
 
 <a id="complete-catalog"></a>
 
@@ -81,7 +83,7 @@ Choose a topic, then expand a year to see the newest papers first. The [searchab
 | Topic (papers) | What it covers |
 | --- | --- |
 | **[Foundations & Theory (37)](#foundations--theory)** | Expressivity, programmability, in-context optimization, length and depth generalization. |
-| **[Surveys & Overviews (5)](#surveys--overviews)** | Roadmaps and conceptual overviews that map the field rather than propose a new block. |
+| **[Surveys & Overviews (6)](#surveys--overviews)** | Roadmaps and conceptual overviews that map the field rather than propose a new block. |
 | **[Architectures & Scaling (68)](#architectures--scaling)** | Weight sharing, recurrent cores, MoE, multi-resolution designs, and scaling laws. |
 | **[Latent Reasoning (29)](#latent-reasoning)** | Test-time depth, silent multi-step computation, Huginn, Ouro, and latent CoT. |
 | **[Adaptive Compute (34)](#adaptive-compute)** | Token routing, learned halting, early exit, and budget-conditioned depth. |
@@ -322,7 +324,12 @@ Choose a topic, then expand a year to see the newest papers first. The [searchab
 ### Surveys & Overviews
 
 <details>
-<summary><strong>2026</strong> · 1 paper</summary>
+<summary><strong>2026</strong> · 2 papers</summary>
+
+- **[Rethinking Depth in Looped Transformers: Mechanisms, Capabilities, and Computational Trade-offs](https://arxiv.org/abs/2612.21644)**<br>
+  Yulin Li · *arXiv 2026*<br>
+  When can a model solve harder problems by running a shared block more times than it did during training? The survey compares how models retain and reuse intermediate results across language, vision, and embodied control. It also examines why a stable prediction can be a poor signal to stop and when fewer passes reduce latency.<br>
+  [Paper](https://arxiv.org/abs/2612.21644)
 
 - **[Looped Transformers: Architecture, Training, and Inference](https://arxiv.org/abs/2611.35712)**<br>
   Minh Le et al. · *arXiv 2026*<br>
@@ -2156,7 +2163,22 @@ Missing a paper or found an error? [Suggest a paper](https://github.com/Mrkkew/A
 
 ## Citation
 
-If this list is useful in your work, you can cite it as:
+**Companion survey**
+
+```bibtex
+@misc{li2026rethinkingdepthloopedtransformers,
+    title = {Rethinking Depth in Looped Transformers:
+             Mechanisms, Capabilities, and Computational Trade-offs},
+    author = {Yulin Li},
+    year = {2026},
+    eprint = {2612.21644},
+    archivePrefix = {arXiv},
+    primaryClass = {cs.CL},
+    url = {https://arxiv.org/abs/2612.21644},
+}
+```
+
+**Paper catalog**
 
 ```bibtex
 @misc{li2026awesomelooptransformers,
@@ -2166,7 +2188,6 @@ If this list is useful in your work, you can cite it as:
     url = {https://github.com/Mrkkew/Awesome-Loop-Transformers},
 }
 ```
-
 
 <a id="star-history"></a>
 

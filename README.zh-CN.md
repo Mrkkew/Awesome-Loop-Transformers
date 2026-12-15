@@ -9,9 +9,11 @@
 
 <p align="center">这份导读关注反复使用同一组层的 Transformer，也收录相关的潜在推理研究。每篇附原文和中英文短评，有作者公开的代码也会一并列出。</p>
 
-<p align="center"><strong><a href="#essential-reading">先读这 8 篇</a></strong> · <a href="#complete-catalog">全部 371 篇论文</a> · <a href="#tutorial">动手教程</a></p>
+<p align="center">配套综述 · <strong><a href="https://arxiv.org/abs/2612.21644">Rethinking Depth in Looped Transformers</a></strong> · <a href="https://arxiv.org/pdf/2612.21644">PDF</a> · <a href="#citation">BibTeX</a></p>
 
-<p align="center"><sub>10 个研究方向 · 文献更新于 2026-12-10 · <a href="#sources">收录依据</a></sub></p>
+<p align="center"><strong><a href="#essential-reading">先读这 8 篇</a></strong> · <a href="#complete-catalog">全部 372 篇论文</a> · <a href="#tutorial">动手教程</a></p>
+
+<p align="center"><sub>10 个研究方向 · 文献更新于 2026-12-15 · <a href="#sources">收录依据</a></sub></p>
 
 <p align="center"><a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/actions/workflows/ci.yml"><img alt="Data and build" src="https://img.shields.io/github/actions/workflow/status/Mrkkew/Awesome-Loop-Transformers/ci.yml?style=flat-square&label=build&labelColor=080b18"></a>&nbsp;<a href="LICENSE"><img alt="License: CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-a78bfa?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="data/papers.json"><img alt="JSON catalog" src="https://img.shields.io/badge/data-JSON-c6ff4a?style=flat-square&labelColor=080b18"></a></p>
 
@@ -70,7 +72,7 @@
 
 **广义潜在推理：**连续思维、隐式 CoT 与递归推理等方向的代表性工作，包括 Coconut、HRM 和 TRM。这些方法不一定采用循环 Transformer，因此单独分类。
 
-2024 年以来共收录 **366** 项工作，其中核心方向 **320** 项、广义潜在推理 **46** 项；目录同时保留更早的基础研究。
+2024 年以来共收录 **367** 项工作，其中核心方向 **321** 项、广义潜在推理 **46** 项；目录同时保留更早的基础研究。
 
 <a id="complete-catalog"></a>
 
@@ -81,7 +83,7 @@
 | 研究方向（篇数） | 关注问题 |
 | --- | --- |
 | **[基础与理论（37）](#foundations--theory)** | 表达能力、可编程性，以及长度与深度泛化。 |
-| **[综述与总览（5）](#surveys--overviews)** | 梳理领域脉络的路线图与概念性总览。 |
+| **[综述与总览（6）](#surveys--overviews)** | 梳理领域脉络的路线图与概念性总览。 |
 | **[架构与扩展（68）](#architectures--scaling)** | 参数共享、循环核心、MoE、多分辨率设计与扩展规律。 |
 | **[潜在推理（29）](#latent-reasoning)** | 测试时深度、隐状态中的多步计算，以及潜在 CoT。 |
 | **[自适应计算（34）](#adaptive-compute)** | Token 级路由、学习式停止、提前退出与预算条件深度。 |
@@ -322,7 +324,12 @@
 ### 综述与总览
 
 <details>
-<summary><strong>2026</strong> · 1 篇</summary>
+<summary><strong>2026</strong> · 2 篇</summary>
+
+- **[Rethinking Depth in Looped Transformers: Mechanisms, Capabilities, and Computational Trade-offs](https://arxiv.org/abs/2612.21644)**<br>
+  Yulin Li · *arXiv 2026*<br>
+  推理时比训练时多跑几轮，模型就能解出更难的题吗？这篇综述比较了语言、视觉和具身控制模型如何保留和利用各轮的中间结果。即使当前预测已经稳定，模型也可能还在为后续决策收集信息。文中据此讨论何时适合提前退出，以及减少循环次数在什么条件下才能缩短推理时间。<br>
+  [论文](https://arxiv.org/abs/2612.21644)
 
 - **[Looped Transformers: Architecture, Training, and Inference](https://arxiv.org/abs/2611.35712)**<br>
   Minh Le et al. · *arXiv 2026*<br>
@@ -2156,7 +2163,22 @@
 
 ## 引用
 
-如果这份目录对你有帮助，可以这样引用：
+**配套综述**
+
+```bibtex
+@misc{li2026rethinkingdepthloopedtransformers,
+    title = {Rethinking Depth in Looped Transformers:
+             Mechanisms, Capabilities, and Computational Trade-offs},
+    author = {Yulin Li},
+    year = {2026},
+    eprint = {2612.21644},
+    archivePrefix = {arXiv},
+    primaryClass = {cs.CL},
+    url = {https://arxiv.org/abs/2612.21644},
+}
+```
+
+**论文目录**
 
 ```bibtex
 @misc{li2026awesomelooptransformers,
@@ -2166,7 +2188,6 @@
     url = {https://github.com/Mrkkew/Awesome-Loop-Transformers},
 }
 ```
-
 
 <a id="star-history"></a>
 

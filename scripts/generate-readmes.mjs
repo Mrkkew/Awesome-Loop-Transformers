@@ -5,6 +5,24 @@ const repo = 'https://github.com/Mrkkew/Awesome-Loop-Transformers';
 const site = 'https://awesome-loop-transformers.liyulin.workers.dev';
 const scholar = 'https://scholar.google.com/citations?user=XmxB9fIAAAAJ&hl=zh-CN';
 
+const survey = papers.find((paper) => paper.id === '2612.21644');
+if (!survey) throw new Error('Missing companion survey in the paper catalog');
+const surveyBibtex = `@misc{li2026rethinkingdepthloopedtransformers,
+    title = {${survey.title.replace(': ', ':\n             ')}},
+    author = {${survey.authors}},
+    year = {${survey.date.slice(0, 4)}},
+    eprint = {${survey.id}},
+    archivePrefix = {arXiv},
+    primaryClass = {cs.CL},
+    url = {${survey.paper}},
+}`;
+const catalogBibtex = `@misc{li2026awesomelooptransformers,
+    title = {Awesome Loop Transformers},
+    author = {Yulin Li},
+    year = {2026},
+    url = {${repo}},
+}`;
+
 // `npm run stars` writes this; the section only appears once it exists, so a
 // fresh clone without network still renders.
 const starHistory = (() => {
@@ -76,14 +94,8 @@ const intro = {
       '**[OpenMythos](https://github.com/kyegomez/OpenMythos)** — a readable recurrent-depth Transformer in PyTorch: Prelude → shared `RecurrentBlock` → Coda, with LTI-stable state injection, per-pass LoRA, ACT halting, switchable MLA/GQA and fine-grained MoE. Chapter 5 of the tutorial reads its source line by line.',
     ],
     citationTitle: 'Citation',
-    citationIntro: 'If this list is useful in your work, you can cite it as:',
-    citationBibtex: `@misc{li2026awesomelooptransformers,
-    title = {Awesome Loop Transformers},
-    author = {Yulin Li},
-    year = {2026},
-    url = {https://github.com/Mrkkew/Awesome-Loop-Transformers},
-}`,
-    citationNote: '',
+    surveyLabel: 'Companion survey',
+    catalogLabel: 'Paper catalog',
     starTitle: 'Star history',
     back: '↑ Back to catalog',
   },
@@ -145,14 +157,8 @@ const intro = {
       '**[OpenMythos](https://github.com/kyegomez/OpenMythos)** —— 用 PyTorch 写成的、可读性很好的递归深度 Transformer：Prelude → 共享 `RecurrentBlock` → Coda，配 LTI 稳定注入、逐次循环 LoRA、ACT 停机、可切换的 MLA/GQA 与细粒度 MoE。教程第 5 章逐行读它的源码。',
     ],
     citationTitle: '引用',
-    citationIntro: '如果这份目录对你有帮助，可以这样引用：',
-    citationBibtex: `@misc{li2026awesomelooptransformers,
-    title = {Awesome Loop Transformers},
-    author = {Yulin Li},
-    year = {2026},
-    url = {https://github.com/Mrkkew/Awesome-Loop-Transformers},
-}`,
-    citationNote: '',
+    surveyLabel: '配套综述',
+    catalogLabel: '论文目录',
     starTitle: 'Star 趋势',
     back: '↑ 返回目录',
   },
@@ -197,6 +203,7 @@ function render(lang) {
     `<p align="center"><a href="#start-here"><img src="public/readme-hero.png" alt="${lang === 'en' ? 'Awesome Loop Transformers: a shared Transformer block updates a latent state over repeated steps before readout.' : 'Awesome Loop Transformers：共享 Transformer 模块经多次循环更新隐状态，再输出结果。'}" width="100%" /></a></p>`, '',
     '<h1 align="center">Awesome Loop Transformers</h1>', '',
     `<p align="center">${t.tagline}</p>`, '',
+    `<p align="center">${t.surveyLabel} · <strong><a href="${survey.paper}">${survey.title.split(':')[0]}</a></strong> · <a href="https://arxiv.org/pdf/${survey.id}">PDF</a> · <a href="#citation">BibTeX</a></p>`, '',
     `<p align="center"><strong><a href="#essential-reading">${t.startReading(readingSelection.length)}</a></strong> · <a href="#complete-catalog">${t.allPapers(papers.length)}</a> · <a href="#tutorial">${t.tutorialLink}</a></p>`, '',
     `<p align="center"><sub>${categories.length} ${lang === 'en' ? 'topics' : '个研究方向'} · ${t.updated} ${lastUpdated} · <a href="#sources">${t.sourcesLink}</a></sub></p>`, '',
     `<p align="center">${badges}</p>`, '',
@@ -251,7 +258,10 @@ function render(lang) {
   const dataLinks = lang === 'en'
     ? 'Data source: [lib/papers.ts](lib/papers.ts) · Machine-readable export: [data/papers.json](data/papers.json) · [Citation](CITATION.cff)'
     : '数据源：[lib/papers.ts](lib/papers.ts) · 机器可读数据：[data/papers.json](data/papers.json) · [引用信息](CITATION.cff)';
-  out.push(...section(t.methodTitle, 'sources'), ...t.method.map((item) => `- ${item}`), '', `## ${t.projectsTitle}`, '', ...t.projects.map((item) => `- ${item}`), '', ...section(t.contributeTitle, 'contributing'), t.contribute, '', ...section(t.citationTitle, 'citation'), t.citationIntro, '', '```bibtex', t.citationBibtex, '```', '', (t.citationNote ? [t.citationNote, ''] : []),
+  out.push(...section(t.methodTitle, 'sources'), ...t.method.map((item) => `- ${item}`), '', `## ${t.projectsTitle}`, '', ...t.projects.map((item) => `- ${item}`), '', ...section(t.contributeTitle, 'contributing'), t.contribute, '',
+    ...section(t.citationTitle, 'citation'),
+    `**${t.surveyLabel}**`, '', '```bibtex', surveyBibtex, '```', '',
+    `**${t.catalogLabel}**`, '', '```bibtex', catalogBibtex, '```', '',
     ...(starHistory ? [
       ...section(t.starTitle, 'star-history'),
       '<picture>',
