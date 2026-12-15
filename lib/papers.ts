@@ -836,7 +836,7 @@ export const papers: Paper[] = [
   },
   {
     id: '2610.11570', date: '2026-10-08', title: 'Scaling to Tens of Thousands of Test-Time Iterations with Loop-Native Attention Residuals', authors: 'Pengxiang Li et al.', venue: 'arXiv 2026', category: 'Architectures & Scaling', tags: ['residual-scaling', 'overthinking', 'test-time-compute', 'test-time-depth'],
-    summary: { en: 'Argues looped Transformers need loop-native residuals: content-weighted, temporally decayed aggregation of past recurrent states suppresses unreliable updates and lets a 7M model keep improving beyond 20,000 test-time iterations on Sudoku-Extreme.', zh: '主张循环 Transformer 需要专属的循环原生残差：以内容加权与时间衰减聚合历史循环状态，抑制不可靠更新，使 7M 参数模型在数独极限版上超过两万次测试时迭代仍持续提升。' }, paper: 'https://arxiv.org/abs/2610.11570', code: 'https://github.com/pixeli99/InfiLoop'
+    summary: { en: 'Argues looped Transformers need loop-native residuals: content-weighted, temporally decayed aggregation of past recurrent states suppresses unreliable updates and lets a 7M model keep improving beyond 20,000 test-time iterations on Sudoku-Extreme.', zh: '主张循环 Transformer 需要专属的循环原生残差：以内容加权与时间衰减聚合历史循环状态，抑制不可靠更新，使 7M 参数模型在数独极限版上超过两万次测试时迭代仍持续提升。' }, paper: 'https://arxiv.org/abs/2610.11570', project: 'https://huggingface.co/pengxiang/InfiLoop-Sudoku'
   },
   {
     id: '2610.12448', date: '2026-10-08', title: 'One Block, Multiple Depths: Recurrent Vision Transformers with Depth-Programmed Experts', authors: 'Adrian Bulat, Yassine Ouali, Georgios Tzimiropoulos', venue: 'arXiv 2026', category: 'Architectures & Scaling', tags: ['vision-transformer', 'mixture-of-experts', 'elastic-depth', 'weight-sharing'],

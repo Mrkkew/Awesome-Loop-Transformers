@@ -535,7 +535,7 @@
 - **[Scaling to Tens of Thousands of Test-Time Iterations with Loop-Native Attention Residuals](https://arxiv.org/abs/2610.11570)**<br>
   Pengxiang Li et al. · *arXiv 2026*<br>
   主张循环 Transformer 需要专属的循环原生残差：以内容加权与时间衰减聚合历史循环状态，抑制不可靠更新，使 7M 参数模型在数独极限版上超过两万次测试时迭代仍持续提升。<br>
-  [论文](https://arxiv.org/abs/2610.11570) · [代码](https://github.com/pixeli99/InfiLoop)
+  [论文](https://arxiv.org/abs/2610.11570) · [主页](https://huggingface.co/pengxiang/InfiLoop-Sudoku)
 
 - **[One Block, Multiple Depths: Recurrent Vision Transformers with Depth-Programmed Experts](https://arxiv.org/abs/2610.12448)**<br>
   Adrian Bulat, Yassine Ouali, Georgios Tzimiropoulos · *arXiv 2026*<br>

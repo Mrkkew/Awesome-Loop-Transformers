@@ -535,7 +535,7 @@ Choose a topic, then expand a year to see the newest papers first. The [searchab
 - **[Scaling to Tens of Thousands of Test-Time Iterations with Loop-Native Attention Residuals](https://arxiv.org/abs/2610.11570)**<br>
   Pengxiang Li et al. · *arXiv 2026*<br>
   Argues looped Transformers need loop-native residuals: content-weighted, temporally decayed aggregation of past recurrent states suppresses unreliable updates and lets a 7M model keep improving beyond 20,000 test-time iterations on Sudoku-Extreme.<br>
-  [Paper](https://arxiv.org/abs/2610.11570) · [Code](https://github.com/pixeli99/InfiLoop)
+  [Paper](https://arxiv.org/abs/2610.11570) · [Project](https://huggingface.co/pengxiang/InfiLoop-Sudoku)
 
 - **[One Block, Multiple Depths: Recurrent Vision Transformers with Depth-Programmed Experts](https://arxiv.org/abs/2610.12448)**<br>
   Adrian Bulat, Yassine Ouali, Georgios Tzimiropoulos · *arXiv 2026*<br>
