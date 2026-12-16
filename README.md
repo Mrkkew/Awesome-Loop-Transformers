@@ -2195,7 +2195,7 @@ Missing a paper or found an error? [Suggest a paper](https://github.com/Mrkkew/A
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="public/star-history-dark.svg">
-  <img alt="Cumulative GitHub stars for Mrkkew/Awesome-Loop-Transformers by date" src="public/star-history.svg" width="100%">
+  <img alt="GitHub star trend and latest total for Mrkkew/Awesome-Loop-Transformers" src="public/star-history.svg" width="100%">
 </picture>
 
 ---

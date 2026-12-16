@@ -19,7 +19,6 @@ const OUT_DARK = 'public/star-history-dark.svg';
 const fixture = process.argv.includes('--fixture');
 const starsFile = process.argv.find((arg) => arg.startsWith('--stars='))?.slice(8);
 
-const INK = '#11182B';
 const CYAN = '#1F7A99';
 const LIME = '#C8FF62';
 
@@ -80,24 +79,12 @@ function toSeries(stars, created) {
   return points.filter(([d], i) => i === 0 || d !== points[i - 1][0]);
 }
 
-/** Axis step that keeps the labels whole numbers and at most five rows. */
-function niceStep(max) {
-  for (let magnitude = 1; magnitude <= 10 ** 6; magnitude *= 10) {
-    for (const multiplier of [1, 2, 2.5, 5]) {
-      const step = multiplier * magnitude;
-      if (Number.isInteger(step) && max / step <= 5) return step;
-    }
-  }
-  return 10 ** 6;
-}
-
 const DAY_MS = 86_400_000;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-function dateLabel(ms, withYear) {
+function dateLabel(ms) {
   const date = new Date(ms);
-  const label = `${MONTHS[date.getUTCMonth()]} ${date.getUTCDate()}`;
-  return withYear ? `${label}, ${date.getUTCFullYear()}` : label;
+  return `${MONTHS[date.getUTCMonth()]} ${date.getUTCDate()}, ${date.getUTCFullYear()}`;
 }
 
 // Keep actual counts at both endpoints, on Sundays and on the first of each
@@ -163,9 +150,7 @@ function smoothPath(pts) {
 function renderSvg(points, meta, theme) {
   const dark = theme === 'dark';
   const bg = dark ? '#0D1117' : '#FFFFFF';
-  const text = dark ? '#E6EDF3' : INK;
   const muted = dark ? '#A5B2C1' : '#566579';
-  const grid = dark ? '#26303A' : '#E3EAF0';
   const base = dark ? '#394654' : '#C9D4DE';
   const accent = dark ? LIME : CYAN;
 
@@ -175,53 +160,31 @@ function renderSvg(points, meta, theme) {
   const [start] = series[0];
   const [end, total] = series.at(-1);
   const totalLabel = `${total} ${total === 1 ? 'star' : 'stars'}`;
-  const digits = String(total).length;
-  const left = 26 + digits * 15;
-  const right = W - 38;
+  const left = 24;
+  const right = W - 24;
   const top = 54;
   const bottom = H - 51;
   const x = (ms) => left + (ms - start) / (end - start || 1) * (right - left);
   const y = (value) => bottom - value / (total || 1) * (bottom - top);
   const curve = smoothPath(series.map(([ms, value]) => [x(ms), y(value)]));
-  const acrossYears = new Date(start).getUTCFullYear() !== new Date(end).getUTCFullYear();
-  const step = niceStep(Math.max(total, 1));
-  const rows = [];
-  for (let value = 0; value <= total; value += step) {
-    rows.push(`<g transform="translate(0 ${y(value).toFixed(1)})"${value / step % 2 ? ' class="minor"' : ''}>
-    <path d="M${left} 0 H${right}" stroke="${value ? grid : base}"${value ? ' stroke-dasharray="3 5"' : ''}/>
-    <text x="${left - 13}" dy=".34em" text-anchor="end">${value}</text>
-  </g>`);
-  }
-
-  // Reserve space for both endpoint dates. Narrow views have larger type
-  // in SVG units, so they need more space between month labels.
-  const marks = [];
-  let nextLabel = left + 140;
-  let nextCompactLabel = left + 248;
-  for (const [ms, count] of series) {
+  // Keep the latest star count as the only number on the chart.
+  const labels = [];
+  let nextLabel = left;
+  for (const [ms] of series) {
     const date = new Date(ms);
-    const cx = x(ms);
-    if (date.getUTCDate() !== 1 || cx < nextLabel || right - cx < (acrossYears ? 148 : 100)) continue;
-    const label = end - start > 365 * DAY_MS
-      ? `${MONTHS[date.getUTCMonth()]} ${date.getUTCFullYear()}` : dateLabel(ms, false);
-    const showOnMobile = cx >= nextCompactLabel && right - cx >= 244;
-    nextLabel = cx + 112;
-    if (showOnMobile) nextCompactLabel = cx + 166;
-    const cy = y(count).toFixed(1);
-    marks.push(`<g transform="translate(${cx.toFixed(1)} 0)" text-anchor="middle"${showOnMobile ? '' : ' class="minor"'}>
-    <path d="M0 ${cy} V${bottom}" stroke="${base}" stroke-dasharray="3 5"/>
-    <circle cy="${cy}" r="4.5" stroke="${accent}" stroke-width="2.5" fill="${bg}"/>
-    <text x="-6" y="${cy}" dy="-1em" fill="${text}" font-size="16" font-weight="600">${count}</text>
-    <text y="${bottom + 32}">${label}</text>
-  </g>`);
+    if (ms !== start && date.getUTCDate() !== 1) continue;
+    const cx = Math.min(x(ms), right - 40);
+    if (cx < nextLabel) continue;
+    const anchor = ms === start ? 'start' : 'middle';
+    labels.push(`<text x="${cx.toFixed(1)}" y="${bottom + 32}" text-anchor="${anchor}">${MONTHS[date.getUTCMonth()]}</text>`);
+    nextLabel = cx + 120;
   }
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="15" fill="${muted}">
-  <title id="title">${meta.title} · ${totalLabel} on ${dateLabel(end, true)}</title>
-  <desc id="desc">Current stars accumulated since ${dateLabel(start, true)}. The curve connects weekly counts and marks totals on the first of selected months.</desc>
+  <title id="title">${meta.title} · ${totalLabel} on ${dateLabel(end)}</title>
+  <desc id="desc">Cumulative GitHub stars from ${dateLabel(start)} to ${dateLabel(end)}.</desc>
   <style>
     @media (max-width: 600px) {
-      .minor { display: none }
       text { font-size: 21px }
       .total { font-size: 27px }
       .trend { stroke-width: 3.8 }
@@ -239,15 +202,13 @@ function renderSvg(points, meta, theme) {
     </linearGradient>
   </defs>
   <rect width="100%" height="100%" fill="${bg}"/>
-  ${rows.join('\n  ')}
+  <path d="M${left} ${bottom} H${right}" stroke="${base}"/>
   <path d="${curve} L${x(end)} ${bottom} H${left} Z" fill="url(#area)"/>
   <path class="trend" d="${curve}" fill="none" stroke="${accent}" stroke-width="3" stroke-linecap="round"/>
-  ${marks.join('\n  ')}
+  ${labels.join('\n  ')}
   <circle cx="${x(end)}" cy="${y(total)}" r="11" fill="${accent}" opacity="0.14"/>
   <circle cx="${x(end)}" cy="${y(total)}" r="6" fill="${accent}" stroke="${bg}" stroke-width="2"/>
   <text class="total" x="${right + 5}" y="${top - 18}" text-anchor="end" font-size="21" font-weight="700" fill="${accent}">${totalLabel}</text>
-  <text x="${left}" y="${bottom + 32}">${dateLabel(start, true)}</text>
-  <text x="${right}" y="${bottom + 32}" text-anchor="end">${dateLabel(end, acrossYears)}</text>
 </svg>
 `;
 }
