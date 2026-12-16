@@ -151,7 +151,9 @@ function renderSvg(points, meta, theme) {
   const dark = theme === 'dark';
   const bg = dark ? '#0D1117' : '#FFFFFF';
   const muted = dark ? '#A5B2C1' : '#566579';
-  const base = dark ? '#394654' : '#C9D4DE';
+  const axis = dark ? '#7D8C9E' : '#8291A2';
+  const grid = dark ? '#29333D' : '#E1E7ED';
+  const ink = dark ? '#E6EDF3' : '#1F2937';
   const accent = dark ? LIME : CYAN;
 
   const W = 832;
@@ -160,38 +162,49 @@ function renderSvg(points, meta, theme) {
   const [start] = series[0];
   const [end, total] = series.at(-1);
   const totalLabel = `${total} ${total === 1 ? 'star' : 'stars'}`;
-  const left = 24;
-  const right = W - 24;
+  const left = 36;
+  // Allow for half the width of the centered total at the largest text size.
+  const right = W - Math.max(left, 10 + String(total).length * 11);
   const top = 54;
   const bottom = H - 51;
   const x = (ms) => left + (ms - start) / (end - start || 1) * (right - left);
   const y = (value) => bottom - value / (total || 1) * (bottom - top);
   const curve = smoothPath(series.map(([ms, value]) => [x(ms), y(value)]));
-  // Keep the latest star count as the only number on the chart.
+  // Unnumbered ticks keep the latest star count as the only visible number.
+  const ticks = [];
+  const guides = [];
+  for (let i = 1; i <= 4; i += 1) {
+    const cy = (bottom - (bottom - top) * i / 4).toFixed(1);
+    ticks.push(`M${left} ${cy} h-6`);
+    guides.push(`M${left} ${cy} H${right}`);
+  }
+
   const labels = [];
   let nextLabel = left;
   for (const [ms] of series) {
     const date = new Date(ms);
     if (ms !== start && date.getUTCDate() !== 1) continue;
-    const cx = Math.min(x(ms), right - 40);
+    const cx = x(ms);
     if (cx < nextLabel) continue;
-    const anchor = ms === start ? 'start' : 'middle';
-    labels.push(`<text x="${cx.toFixed(1)}" y="${bottom + 32}" text-anchor="${anchor}">${MONTHS[date.getUTCMonth()]}</text>`);
+    ticks.push(`M${cx.toFixed(1)} ${bottom} v6`);
+    labels.push(`<text x="${cx.toFixed(1)}" y="${bottom + 32}" text-anchor="middle">${MONTHS[date.getUTCMonth()]}</text>`);
     nextLabel = cx + 120;
   }
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="15" fill="${muted}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" fill="${muted}">
   <title id="title">${meta.title} · ${totalLabel} on ${dateLabel(end)}</title>
   <desc id="desc">Cumulative GitHub stars from ${dateLabel(start)} to ${dateLabel(end)}.</desc>
   <style>
     @media (max-width: 600px) {
       text { font-size: 21px }
-      .total { font-size: 27px }
+      .total { font-size: 25px }
+      .axes { stroke-width: 2 }
       .trend { stroke-width: 3.8 }
     }
     @media (max-width: 460px) {
       text { font-size: 28px }
-      .total { font-size: 33px }
+      .total { font-size: 32px }
+      .axes { stroke-width: 2.6 }
       .trend { stroke-width: 4.5 }
     }
   </style>
@@ -202,13 +215,15 @@ function renderSvg(points, meta, theme) {
     </linearGradient>
   </defs>
   <rect width="100%" height="100%" fill="${bg}"/>
-  <path d="M${left} ${bottom} H${right}" stroke="${base}"/>
+  <path d="${guides.join(' ')}" fill="none" stroke="${grid}" stroke-dasharray="3 5"/>
   <path d="${curve} L${x(end)} ${bottom} H${left} Z" fill="url(#area)"/>
+  <path class="axes" d="M${left} ${top} V${bottom} H${right} ${ticks.join(' ')}" fill="none" stroke="${axis}" stroke-width="1.5"/>
   <path class="trend" d="${curve}" fill="none" stroke="${accent}" stroke-width="3" stroke-linecap="round"/>
+  <text x="${left}" y="${top - 19}" font-weight="500">Stars</text>
   ${labels.join('\n  ')}
   <circle cx="${x(end)}" cy="${y(total)}" r="11" fill="${accent}" opacity="0.14"/>
   <circle cx="${x(end)}" cy="${y(total)}" r="6" fill="${accent}" stroke="${bg}" stroke-width="2"/>
-  <text class="total" x="${right + 5}" y="${top - 18}" text-anchor="end" font-size="21" font-weight="700" fill="${accent}">${totalLabel}</text>
+  <text class="total" x="${right}" y="${top - 19}" text-anchor="middle" font-size="19" font-weight="500" fill="${ink}">${total}</text>
 </svg>
 `;
 }
