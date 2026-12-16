@@ -2195,7 +2195,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="public/star-history-dark.svg">
-  <img alt="Star history of Mrkkew/Awesome-Loop-Transformers" src="public/star-history.svg">
+  <img alt="Mrkkew/Awesome-Loop-Transformers 的 GitHub Star 增长曲线" src="public/star-history.svg" width="100%">
 </picture>
 
 ---

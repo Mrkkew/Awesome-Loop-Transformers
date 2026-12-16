@@ -97,6 +97,7 @@ const intro = {
     surveyLabel: 'Companion survey',
     catalogLabel: 'Paper catalog',
     starTitle: 'Star history',
+    starAlt: (name) => `Cumulative GitHub stars for ${name} by date`,
     back: '↑ Back to catalog',
   },
   zh: {
@@ -160,6 +161,7 @@ const intro = {
     surveyLabel: '配套综述',
     catalogLabel: '论文目录',
     starTitle: 'Star 趋势',
+    starAlt: (name) => `${name} 的 GitHub Star 增长曲线`,
     back: '↑ 返回目录',
   },
 };
@@ -266,7 +268,7 @@ function render(lang) {
       ...section(t.starTitle, 'star-history'),
       '<picture>',
       `  <source media="(prefers-color-scheme: dark)" srcset="public/star-history-dark.svg">`,
-      `  <img alt="Star history of ${starHistory.repo}" src="public/star-history.svg">`,
+      `  <img alt="${t.starAlt(starHistory.repo)}" src="public/star-history.svg" width="100%">`,
       '</picture>',
       '',
     ] : []),

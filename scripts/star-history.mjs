@@ -85,52 +85,40 @@ function niceStep(max) {
   for (let magnitude = 1; magnitude <= 10 ** 6; magnitude *= 10) {
     for (const multiplier of [1, 2, 2.5, 5]) {
       const step = multiplier * magnitude;
-      if (max / step <= 5) return step;
+      if (Number.isInteger(step) && max / step <= 5) return step;
     }
   }
   return 10 ** 6;
 }
 
-/**
- * Stars arrive as a point process, so a curve drawn straight through the daily
- * counts inherits every corner: long flats, then near-vertical rises. Smoothing
- * the *arrival rate* with a small Gaussian and integrating it keeps the curve
- * monotone, starts at zero, and still ends at the exact total — only the shape
- * between the corners is softened.
- */
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const DAY_MS = 86_400_000;
-const SIGMA_DAYS = 4.2;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-/** Daily arrivals → smoothed cumulative curve, anchored at the true day range and total. */
-function smoothCumulative(points) {
-  const start = parse(points[0][0]);
-  const days = Math.round((parse(points.at(-1)[0]) - start) / DAY_MS) + 1;
-  const arrivals = new Array(days).fill(0);
-  for (let i = 1; i < points.length; i += 1) {
-    arrivals[Math.round((parse(points[i][0]) - start) / DAY_MS)] += points[i][1] - points[i - 1][1];
-  }
-  const radius = Math.ceil(SIGMA_DAYS * 3);
-  const kernel = Array.from({ length: radius * 2 + 1 }, (_, i) => Math.exp(-0.5 * ((i - radius) / SIGMA_DAYS) ** 2));
-  const total = points.at(-1)[1];
-  const raw = [];
-  let running = 0;
-  for (let i = 0; i < days; i += 1) {
-    let sum = 0;
-    let weight = 0;
-    for (let k = -radius; k <= radius; k += 1) {
-      const j = i + k;
-      if (j < 0 || j >= days) continue;
-      const w = kernel[k + radius];
-      sum += arrivals[j] * w;
-      weight += w;
+function dateLabel(ms, withYear) {
+  const date = new Date(ms);
+  const label = `${MONTHS[date.getUTCMonth()]} ${date.getUTCDate()}`;
+  return withYear ? `${label}, ${date.getUTCFullYear()}` : label;
+}
+
+// Keep actual counts at both endpoints, on Sundays and on the first of each
+// month. Anchor both ends of long quiet periods so the curve stays flat.
+function snapshots(points) {
+  const samples = [];
+  for (let i = 0; i < points.length; i += 1) {
+    const [iso, count] = points[i];
+    const start = parse(iso);
+    const next = i + 1 < points.length ? parse(points[i + 1][0]) : start + DAY_MS;
+    const quiet = i === 0 || next - start >= 7 * DAY_MS;
+    for (let ms = start; ms < next; ms += DAY_MS) {
+      const date = new Date(ms);
+      const boundary = ms === start || ms === next - DAY_MS;
+      const checkpoint = date.getUTCDay() === 0 || date.getUTCDate() === 1;
+      if (checkpoint || (quiet && boundary) || i === points.length - 1) {
+        samples.push([ms, count]);
+      }
     }
-    running += weight ? sum / weight : 0;
-    raw.push(running);
   }
-  // the kernel spends mass past the final day, so rescale to land exactly on the total
-  const scale = raw.at(-1) ? total / raw.at(-1) : 1;
-  return raw.map((v, i) => [start + i * DAY_MS, Math.min(v * scale, total)]);
+  return samples;
 }
 
 /** Monotone cubic: smooth, and it cannot overshoot the values it passes through. */
@@ -174,80 +162,92 @@ function smoothPath(pts) {
 
 function renderSvg(points, meta, theme) {
   const dark = theme === 'dark';
-  const W = 800;
-  const H = 533;
-  const pad = { l: 38, r: 30, t: 62, b: 46 };
   const bg = dark ? '#0D1117' : '#FFFFFF';
   const text = dark ? '#E6EDF3' : INK;
-  const muted = dark ? '#8B949E' : '#5C6578';
-  const grid = dark ? '#191F27' : '#F1F4F9';
-  const base = dark ? '#2C333E' : '#E2E7F0';
+  const muted = dark ? '#A5B2C1' : '#566579';
+  const grid = dark ? '#26303A' : '#E3EAF0';
+  const base = dark ? '#394654' : '#C9D4DE';
   const accent = dark ? LIME : CYAN;
 
-  const x0 = pad.l;
-  const x1 = W - pad.r;
-  const y0 = pad.t + 14;
-  const y1 = H - pad.b;
-  const first = parse(points[0][0]);
-  const lastDate = parse(points.at(-1)[0]);
-  const span = Math.max(lastDate - first, 14 * DAY_MS);
-  const total = points.at(-1)[1];
-  const yStep = niceStep(Math.max(total, 1));
-  const yMax = Math.ceil(Math.max(total, 1) / yStep) * yStep;
-  const sx = (ms) => x0 + ((ms - first) / span) * (x1 - x0);
-  const sy = (v) => y1 - (v / yMax) * (y1 - y0);
-
-  const series = smoothCumulative(points);
-  const pts = series.map(([ms, v]) => [sx(ms), sy(v)]);
-  const curve = smoothPath(pts);
-  const area = `${curve} L${pts.at(-1)[0].toFixed(1)},${y1} L${pts[0][0].toFixed(1)},${y1} Z`;
-
-  const yTicks = Math.round(yMax / yStep);
-  const yMarks = Array.from({ length: yTicks + 1 }, (_, i) => {
-    const value = yStep * i;
-    return `<line x1="${x0}" y1="${sy(value).toFixed(1)}" x2="${x1}" y2="${sy(value).toFixed(1)}" stroke="${i === 0 ? base : grid}" stroke-width="1"/>
-  <text x="${x0 - 12}" y="${(sy(value) + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="${muted}">${Math.round(value)}</text>`;
-  }).join('\n  ');
-
-  const months = [];
-  for (let cursor = new Date(Date.UTC(new Date(first).getUTCFullYear(), new Date(first).getUTCMonth(), 1)); cursor.getTime() <= lastDate; cursor = new Date(Date.UTC(cursor.getUTCFullYear(), cursor.getUTCMonth() + 1, 1))) {
-    months.push(cursor.getTime());
+  const W = 832;
+  const H = 318;
+  const series = snapshots(points);
+  const [start] = series[0];
+  const [end, total] = series.at(-1);
+  const totalLabel = `${total} ${total === 1 ? 'star' : 'stars'}`;
+  const digits = String(total).length;
+  const left = 26 + digits * 15;
+  const right = W - 38;
+  const top = 54;
+  const bottom = H - 51;
+  const x = (ms) => left + (ms - start) / (end - start || 1) * (right - left);
+  const y = (value) => bottom - value / (total || 1) * (bottom - top);
+  const curve = smoothPath(series.map(([ms, value]) => [x(ms), y(value)]));
+  const acrossYears = new Date(start).getUTCFullYear() !== new Date(end).getUTCFullYear();
+  const step = niceStep(Math.max(total, 1));
+  const rows = [];
+  for (let value = 0; value <= total; value += step) {
+    rows.push(`<g transform="translate(0 ${y(value).toFixed(1)})"${value / step % 2 ? ' class="minor"' : ''}>
+    <path d="M${left} 0 H${right}" stroke="${value ? grid : base}"${value ? ' stroke-dasharray="3 5"' : ''}/>
+    <text x="${left - 13}" dy=".34em" text-anchor="end">${value}</text>
+  </g>`);
   }
-  const multiYear = span > 3 * 365 * DAY_MS;
-  const thin = Math.ceil(months.length / 7);
-  const kept = months.filter((_, i) => i % thin === 0 || i === months.length - 1);
-  const xMarks = kept.map((ms, i) => {
-    const d = new Date(ms);
-    const label = (multiYear ? `${MONTHS[d.getUTCMonth()].slice(0, 3)} ${d.getUTCFullYear()}` : MONTHS[d.getUTCMonth()]).toUpperCase();
-    const anchor = i === 0 ? 'start' : i === kept.length - 1 ? 'end' : 'middle';
-    // the first tick can fall before the first data point (1 Sept vs 4 Sept)
-    const x = Math.min(Math.max(sx(ms), x0), x1 - 2);
-    return `<text x="${x.toFixed(1)}" y="${y1 + 24}" text-anchor="${anchor}" font-size="9.5" letter-spacing="0.14em" fill="${muted}">${label}</text>`;
-  }).join('\n  ');
 
-  const endX = sx(lastDate);
-  const endY = sy(total);
+  // Reserve space for both endpoint dates. Narrow views have larger type
+  // in SVG units, so they need more space between month labels.
+  const marks = [];
+  let nextLabel = left + 140;
+  let nextCompactLabel = left + 248;
+  for (const [ms, count] of series) {
+    const date = new Date(ms);
+    const cx = x(ms);
+    if (date.getUTCDate() !== 1 || cx < nextLabel || right - cx < (acrossYears ? 148 : 100)) continue;
+    const label = end - start > 365 * DAY_MS
+      ? `${MONTHS[date.getUTCMonth()]} ${date.getUTCFullYear()}` : dateLabel(ms, false);
+    const showOnMobile = cx >= nextCompactLabel && right - cx >= 244;
+    nextLabel = cx + 112;
+    if (showOnMobile) nextCompactLabel = cx + 166;
+    const cy = y(count).toFixed(1);
+    marks.push(`<g transform="translate(${cx.toFixed(1)} 0)" text-anchor="middle"${showOnMobile ? '' : ' class="minor"'}>
+    <path d="M0 ${cy} V${bottom}" stroke="${base}" stroke-dasharray="3 5"/>
+    <circle cy="${cy}" r="4.5" stroke="${accent}" stroke-width="2.5" fill="${bg}"/>
+    <text x="-6" y="${cy}" dy="-1em" fill="${text}" font-size="16" font-weight="600">${count}</text>
+    <text y="${bottom + 32}">${label}</text>
+  </g>`);
+  }
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${total} stars since ${points[0][0]}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="15" fill="${muted}">
+  <title id="title">${meta.title} · ${totalLabel} on ${dateLabel(end, true)}</title>
+  <desc id="desc">Current stars accumulated since ${dateLabel(start, true)}. The curve connects weekly counts and marks totals on the first of selected months.</desc>
+  <style>
+    @media (max-width: 600px) {
+      .minor { display: none }
+      text { font-size: 21px }
+      .total { font-size: 27px }
+      .trend { stroke-width: 3.8 }
+    }
+    @media (max-width: 460px) {
+      text { font-size: 28px }
+      .total { font-size: 33px }
+      .trend { stroke-width: 4.5 }
+    }
+  </style>
   <defs>
-    <linearGradient id="fill-${theme}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="${accent}" stop-opacity="${dark ? 0.20 : 0.22}"/>
-      <stop offset="70%" stop-color="${accent}" stop-opacity="${dark ? 0.05 : 0.06}"/>
-      <stop offset="100%" stop-color="${accent}" stop-opacity="0"/>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="${accent}" stop-opacity="0.17"/>
+      <stop offset="100%" stop-color="${accent}" stop-opacity="0.02"/>
     </linearGradient>
   </defs>
-  <rect width="${W}" height="${H}" fill="${bg}"/>
-  <line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" stroke="${base}" stroke-width="1"/>
-  ${yMarks}
-  ${xMarks}
-  <path d="${area}" fill="url(#fill-${theme})"/>
-  <path d="${curve}" fill="none" stroke="${accent}" stroke-width="2.2" stroke-linecap="round"/>
-  <circle cx="${endX.toFixed(1)}" cy="${endY.toFixed(1)}" r="7" fill="${accent}" opacity="0.10"/>
-  <circle cx="${endX.toFixed(1)}" cy="${endY.toFixed(1)}" r="3.4" fill="${bg}" stroke="${accent}" stroke-width="2.2"/>
-  <text x="${endX.toFixed(1)}" y="${Math.max(endY - 15, 26).toFixed(1)}" text-anchor="middle" font-size="13.5" font-weight="700" fill="${text}">${total}</text>
-  <circle cx="${x0 + 4}" cy="${y0 - 50}" r="3.4" fill="${accent}"/>
-  <text x="${x0 + 13}" y="${y0 - 46}" font-size="12" fill="${text}">${meta.title}</text>
-  <text x="${x0}" y="${y0 - 9}" font-size="9" letter-spacing="0.18em" fill="${muted}">STARS</text>
+  <rect width="100%" height="100%" fill="${bg}"/>
+  ${rows.join('\n  ')}
+  <path d="${curve} L${x(end)} ${bottom} H${left} Z" fill="url(#area)"/>
+  <path class="trend" d="${curve}" fill="none" stroke="${accent}" stroke-width="3" stroke-linecap="round"/>
+  ${marks.join('\n  ')}
+  <circle cx="${x(end)}" cy="${y(total)}" r="11" fill="${accent}" opacity="0.14"/>
+  <circle cx="${x(end)}" cy="${y(total)}" r="6" fill="${accent}" stroke="${bg}" stroke-width="2"/>
+  <text class="total" x="${right + 5}" y="${top - 18}" text-anchor="end" font-size="21" font-weight="700" fill="${accent}">${totalLabel}</text>
+  <text x="${left}" y="${bottom + 32}">${dateLabel(start, true)}</text>
+  <text x="${right}" y="${bottom + 32}" text-anchor="end">${dateLabel(end, acrossYears)}</text>
 </svg>
 `;
 }
