@@ -7,7 +7,7 @@ const scholar = 'https://scholar.google.com/citations?user=XmxB9fIAAAAJ&hl=zh-CN
 
 const survey = papers.find((paper) => paper.id === '2612.21644');
 if (!survey) throw new Error('Missing companion survey in the paper catalog');
-const surveyBibtex = `@misc{li2026rethinkingdepthloopedtransformers,
+const surveyBibtex = `@misc{li2026loopedtransformersparameterefficiency,
     title = {${survey.title.replace(': ', ':\n             ')}},
     author = {${survey.authors}},
     year = {${survey.date.slice(0, 4)}},
@@ -203,7 +203,7 @@ function render(lang) {
     `<p align="center"><a href="#start-here"><img src="public/readme-hero.png" alt="${lang === 'en' ? 'Awesome Loop Transformers: a shared Transformer block updates a latent state over repeated steps before readout.' : 'Awesome Loop Transformers：共享 Transformer 模块经多次循环更新隐状态，再输出结果。'}" width="100%" /></a></p>`, '',
     '<h1 align="center">Awesome Loop Transformers</h1>', '',
     `<p align="center">${t.tagline}</p>`, '',
-    `<p align="center">${t.surveyLabel} · <strong><a href="${survey.paper}">${survey.title.split(':')[0]}</a></strong> · <a href="https://arxiv.org/pdf/${survey.id}">PDF</a> · <a href="#citation">BibTeX</a></p>`, '',
+    `<p align="center"><strong><a href="${survey.paper}">${survey.title}</a></strong><br>${t.surveyLabel} · <a href="https://arxiv.org/pdf/${survey.id}">PDF</a> · <a href="#citation">BibTeX</a></p>`, '',
     `<p align="center"><strong><a href="#essential-reading">${t.startReading(readingSelection.length)}</a></strong> · <a href="#complete-catalog">${t.allPapers(papers.length)}</a> · <a href="#tutorial">${t.tutorialLink}</a></p>`, '',
     `<p align="center"><sub>${categories.length} ${lang === 'en' ? 'topics' : '个研究方向'} · ${t.updated} ${lastUpdated} · <a href="#sources">${t.sourcesLink}</a></sub></p>`, '',
     `<p align="center">${badges}</p>`, '',

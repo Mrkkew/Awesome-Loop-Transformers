@@ -9,7 +9,7 @@
 
 <p align="center">Explore how Transformers reuse layers and how related models reason in latent space. Find original papers, bilingual summaries, and links to the authors’ code.</p>
 
-<p align="center">Companion survey · <strong><a href="https://arxiv.org/abs/2612.21644">Rethinking Depth in Looped Transformers</a></strong> · <a href="https://arxiv.org/pdf/2612.21644">PDF</a> · <a href="#citation">BibTeX</a></p>
+<p align="center"><strong><a href="https://arxiv.org/abs/2612.21644">Looped Transformers: From Parameter Efficiency to Inference-Time Scaling</a></strong><br>Companion survey · <a href="https://arxiv.org/pdf/2612.21644">PDF</a> · <a href="#citation">BibTeX</a></p>
 
 <p align="center"><strong><a href="#essential-reading">8 key papers</a></strong> · <a href="#complete-catalog">All 372 papers</a> · <a href="#tutorial">Tutorial</a></p>
 
@@ -326,7 +326,7 @@ Choose a topic, then expand a year to see the newest papers first. The [searchab
 <details>
 <summary><strong>2026</strong> · 2 papers</summary>
 
-- **[Rethinking Depth in Looped Transformers: Mechanisms, Capabilities, and Computational Trade-offs](https://arxiv.org/abs/2612.21644)**<br>
+- **[Looped Transformers: From Parameter Efficiency to Inference-Time Scaling](https://arxiv.org/abs/2612.21644)**<br>
   Yulin Li · *arXiv 2026*<br>
   When can a model solve harder problems by running a shared block more times than it did during training? The survey compares how models retain and reuse intermediate results across language, vision, and embodied control. It also examines why a stable prediction can be a poor signal to stop and when fewer passes reduce latency.<br>
   [Paper](https://arxiv.org/abs/2612.21644)
@@ -2166,9 +2166,9 @@ Missing a paper or found an error? [Suggest a paper](https://github.com/Mrkkew/A
 **Companion survey**
 
 ```bibtex
-@misc{li2026rethinkingdepthloopedtransformers,
-    title = {Rethinking Depth in Looped Transformers:
-             Mechanisms, Capabilities, and Computational Trade-offs},
+@misc{li2026loopedtransformersparameterefficiency,
+    title = {Looped Transformers:
+             From Parameter Efficiency to Inference-Time Scaling},
     author = {Yulin Li},
     year = {2026},
     eprint = {2612.21644},

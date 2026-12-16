@@ -1640,7 +1640,7 @@ export const papers: Paper[] = [
     paper: 'https://arxiv.org/abs/2612.15467',
   },
   {
-    id: '2612.21644', date: '2026-12-14', title: 'Rethinking Depth in Looped Transformers: Mechanisms, Capabilities, and Computational Trade-offs',
+    id: '2612.21644', date: '2026-12-14', title: 'Looped Transformers: From Parameter Efficiency to Inference-Time Scaling',
     authors: 'Yulin Li', venue: 'arXiv 2026', category: 'Surveys & Overviews', tags: ['survey', 'recurrent-depth', 'depth-generalization', 'adaptive-compute'],
     summary: {
       en: 'When can a model solve harder problems by running a shared block more times than it did during training? The survey compares how models retain and reuse intermediate results across language, vision, and embodied control. It also examines why a stable prediction can be a poor signal to stop and when fewer passes reduce latency.',

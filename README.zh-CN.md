@@ -9,7 +9,7 @@
 
 <p align="center">这份导读关注反复使用同一组层的 Transformer，也收录相关的潜在推理研究。每篇附原文和中英文短评，有作者公开的代码也会一并列出。</p>
 
-<p align="center">配套综述 · <strong><a href="https://arxiv.org/abs/2612.21644">Rethinking Depth in Looped Transformers</a></strong> · <a href="https://arxiv.org/pdf/2612.21644">PDF</a> · <a href="#citation">BibTeX</a></p>
+<p align="center"><strong><a href="https://arxiv.org/abs/2612.21644">Looped Transformers: From Parameter Efficiency to Inference-Time Scaling</a></strong><br>配套综述 · <a href="https://arxiv.org/pdf/2612.21644">PDF</a> · <a href="#citation">BibTeX</a></p>
 
 <p align="center"><strong><a href="#essential-reading">先读这 8 篇</a></strong> · <a href="#complete-catalog">全部 372 篇论文</a> · <a href="#tutorial">动手教程</a></p>
 
@@ -326,7 +326,7 @@
 <details>
 <summary><strong>2026</strong> · 2 篇</summary>
 
-- **[Rethinking Depth in Looped Transformers: Mechanisms, Capabilities, and Computational Trade-offs](https://arxiv.org/abs/2612.21644)**<br>
+- **[Looped Transformers: From Parameter Efficiency to Inference-Time Scaling](https://arxiv.org/abs/2612.21644)**<br>
   Yulin Li · *arXiv 2026*<br>
   推理时比训练时多跑几轮，模型就能解出更难的题吗？这篇综述比较了语言、视觉和具身控制模型如何保留和利用各轮的中间结果。即使当前预测已经稳定，模型也可能还在为后续决策收集信息。文中据此讨论何时适合提前退出，以及减少循环次数在什么条件下才能缩短推理时间。<br>
   [论文](https://arxiv.org/abs/2612.21644)
@@ -2166,9 +2166,9 @@
 **配套综述**
 
 ```bibtex
-@misc{li2026rethinkingdepthloopedtransformers,
-    title = {Rethinking Depth in Looped Transformers:
-             Mechanisms, Capabilities, and Computational Trade-offs},
+@misc{li2026loopedtransformersparameterefficiency,
+    title = {Looped Transformers:
+             From Parameter Efficiency to Inference-Time Scaling},
     author = {Yulin Li},
     year = {2026},
     eprint = {2612.21644},

@@ -7021,7 +7021,7 @@
     {
       "id": "2612.21644",
       "date": "2026-12-14",
-      "title": "Rethinking Depth in Looped Transformers: Mechanisms, Capabilities, and Computational Trade-offs",
+      "title": "Looped Transformers: From Parameter Efficiency to Inference-Time Scaling",
       "authors": "Yulin Li",
       "venue": "arXiv 2026",
       "category": "Surveys & Overviews",
