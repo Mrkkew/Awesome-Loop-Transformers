@@ -34,3 +34,11 @@ test('quoted apostrophes, attribute order, entities and diacritics are supported
 test('arXiv social title wrappers do not cause false mismatches', () => {
   assert.equal(assessSource(paper, 200, `<meta property='og:title' content='[2510.24824] ${paper.title} | arXiv'>Submitted on 28 Oct 2025`).kind, 'matched');
 });
+
+test('a source title that glues the author list onto the title still matches', () => {
+  const record = { ...paper, authors: 'Ada Lovelace, Grace Hopper' };
+  const html = page(`${paper.title}Ada Lovelace, Grace Hopper`);
+  assert.equal(assessSource(record, 200, html).kind, 'matched');
+  const other = { ...record, authors: 'Kurt Godel' };
+  assert.equal(assessSource(other, 200, html).kind, 'mismatch');
+});

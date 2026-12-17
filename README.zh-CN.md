@@ -11,9 +11,9 @@
 
 <p align="center"><strong><a href="https://arxiv.org/abs/2612.21644">Looped Transformers: From Parameter Efficiency to Inference-Time Scaling</a></strong><br>配套综述 · <a href="https://arxiv.org/pdf/2612.21644">PDF</a> · <a href="#citation">BibTeX</a></p>
 
-<p align="center"><strong><a href="#essential-reading">先读这 8 篇</a></strong> · <a href="#complete-catalog">全部 372 篇论文</a> · <a href="#tutorial">动手教程</a></p>
+<p align="center"><strong><a href="#essential-reading">先读这 8 篇</a></strong> · <a href="#complete-catalog">全部 393 篇论文</a> · <a href="#tutorial">动手教程</a></p>
 
-<p align="center"><sub>10 个研究方向 · 文献更新于 2026-12-15 · <a href="#sources">收录依据</a></sub></p>
+<p align="center"><sub>10 个研究方向 · 文献更新于 2026-12-16 · <a href="#sources">收录依据</a></sub></p>
 
 <p align="center"><a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/actions/workflows/ci.yml"><img alt="Data and build" src="https://img.shields.io/github/actions/workflow/status/Mrkkew/Awesome-Loop-Transformers/ci.yml?style=flat-square&label=build&labelColor=080b18"></a>&nbsp;<a href="LICENSE"><img alt="License: CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-a78bfa?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="data/papers.json"><img alt="JSON catalog" src="https://img.shields.io/badge/data-JSON-c6ff4a?style=flat-square&labelColor=080b18"></a></p>
 
@@ -72,7 +72,7 @@
 
 **广义潜在推理：**连续思维、隐式 CoT 与递归推理等方向的代表性工作，包括 Coconut、HRM 和 TRM。这些方法不一定采用循环 Transformer，因此单独分类。
 
-2024 年以来共收录 **367** 项工作，其中核心方向 **321** 项、广义潜在推理 **46** 项；目录同时保留更早的基础研究。
+2024 年以来共收录 **388** 项工作，其中核心方向 **342** 项、广义潜在推理 **46** 项；目录同时保留更早的基础研究。
 
 <a id="complete-catalog"></a>
 
@@ -82,15 +82,15 @@
 
 | 研究方向（篇数） | 关注问题 |
 | --- | --- |
-| **[基础与理论（37）](#foundations--theory)** | 表达能力、可编程性，以及长度与深度泛化。 |
+| **[基础与理论（39）](#foundations--theory)** | 表达能力、可编程性，以及长度与深度泛化。 |
 | **[综述与总览（6）](#surveys--overviews)** | 梳理领域脉络的路线图与概念性总览。 |
-| **[架构与扩展（68）](#architectures--scaling)** | 参数共享、循环核心、MoE、多分辨率设计与扩展规律。 |
-| **[潜在推理（29）](#latent-reasoning)** | 测试时深度、隐状态中的多步计算，以及潜在 CoT。 |
+| **[架构与扩展（73）](#architectures--scaling)** | 参数共享、循环核心、MoE、多分辨率设计与扩展规律。 |
+| **[潜在推理（31）](#latent-reasoning)** | 测试时深度、隐状态中的多步计算，以及潜在 CoT。 |
 | **[自适应计算（34）](#adaptive-compute)** | Token 级路由、学习式停止、提前退出与预算条件深度。 |
-| **[训练与机制分析（47）](#training--analysis)** | 优化、稳定性、收敛、不动点与过度思考。 |
-| **[系统与应用（64）](#systems--applications)** | 推理延迟、KV 内存、并行循环，以及代码与工具调用。 |
-| **[循环视觉、扩散与多模态（33）](#looped-vision,-diffusion--multimodal)** | 扩散、视频、视觉语言、检索、机器人与科学成像中的循环深度。 |
-| **[安全与监控（8）](#safety--monitoring)** | 随循环深度变化的越狱风险、潜在计算监控、激活引导与深度稳健对齐。 |
+| **[训练与机制分析（50）](#training--analysis)** | 优化、稳定性、收敛、不动点与过度思考。 |
+| **[系统与应用（69）](#systems--applications)** | 推理延迟、KV 内存、并行循环，以及代码与工具调用。 |
+| **[循环视觉、扩散与多模态（35）](#looped-vision,-diffusion--multimodal)** | 扩散、视频、视觉语言、检索、机器人与科学成像中的循环深度。 |
+| **[安全与监控（10）](#safety--monitoring)** | 随循环深度变化的越狱风险、潜在计算监控、激活引导与深度稳健对齐。 |
 | **[广义潜在推理（46）](#broader-latent-reasoning)** | 连续思维、隐式 CoT、层次循环、HRM 与 TRM。 |
 
 <a id="foundations--theory"></a>
@@ -98,7 +98,17 @@
 ### 基础与理论
 
 <details>
-<summary><strong>2026</strong> · 21 篇</summary>
+<summary><strong>2026</strong> · 23 篇</summary>
+
+- **[Beyond Stability: Attention-to-MLP Interaction in Infinite-Depth Transformers](https://arxiv.org/abs/2612.26055)**<br>
+  Zihan Yao, Ruoyu Wu, Tianxiang Gao · *arXiv 2026*<br>
+  用来稳定残差累积的深度缩放，会在深度增大时让「注意力输出送入 MLP」这条交互消失，尽管架构本身仍然是顺序执行的。作者在 Depth-μP 和 CompleteP 两种残差缩放下，同时控制表示矩和权重复用响应，给出使交互系数与残差缩放无关、保持 O(1) 的充分稳定条件；而在标准的绑定取法下，该交互按 L^-1/2（Depth-μP）和 L^-1（CompleteP）衰减。实验验证了预测的深度趋势，说明独立系数能保住交互并改善学习；输入相关的门还能进一步提升，其中带符号的 SiLU 和线性门优于只取正的 sigmoid 门。<br>
+  [论文](https://arxiv.org/abs/2612.26055)
+
+- **[Structural Limits of Parallel Search in Continuous Chain-of-Thought](https://arxiv.org/abs/2612.26327)**<br>
+  Dinh Minh Hai, Pham Tien Kha · *arXiv 2026*<br>
+  文章给单向量连续思维循环一个统一理论，调停「构造性证明说能做并行广度优先搜索」与「实证说塌缩成单线程」这两派结论。它指出两道墙：量级为 d/ln n 的几何容量上限（并带吸收性误报），以及中心化双线性注意力算子的三条耦合定律。定律一给出平移不变的覆盖—干扰守恒律，说明当词表大于 d + H 时 H 个头（Hh = d）也消不掉干扰；定律二在均匀球面码上把有效支撑比 k_eff/k 界在 e^{-c²}，并在有界峰度下封住 softmax 过滤窗口；定律三说明词表一旦大于 h + 1，答案级监督会把 β(t) 推到无穷、k_eff(t) 压到 1，全前沿监督则停在有限帕累托均衡，想用深度绕开凝聚需要 L = Ω(k) 个串行剥离层。无捷径图、置换标签的 ProsQA 以及 Pythia、Qwen2.5（r_eff 在 15–24 之间）的实测与这三条定律都吻合。<br>
+  [论文](https://arxiv.org/abs/2612.26327)
 
 - **[Expressivity Gains and Frozen-KV Bottlenecks in Looped Transformers](https://arxiv.org/abs/2612.12433)**<br>
   Qizhuo Xie et al. · *arXiv 2026*<br>
@@ -370,7 +380,32 @@
 ### 架构与扩展
 
 <details>
-<summary><strong>2026</strong> · 61 篇</summary>
+<summary><strong>2026</strong> · 66 篇</summary>
+
+- **[Graph-Looped Transformer](https://arxiv.org/abs/2612.23876)**<br>
+  Michael K. Chen, Samip Dahal, Akshay Vegesna · *arXiv 2026*<br>
+  Graph-Looped Transformer 把解码块排成完全图：每个块到每个块（包括自己）都有一条可学习的残差连接，这些块和连边被复用若干圈。它针对的不是算力最优，而是数据受限、算力充裕的情形：在固定 token 预算和对齐参数上限下，各规模验证损失下降约 0.14–0.16 nat；180M 的 GLT 低于 1.11B 顺序基线，也低于各规模的循环深度基线。<br>
+  [论文](https://arxiv.org/abs/2612.23876)
+
+- **[Orthogonal Looped Transformer](https://arxiv.org/abs/2612.24410)**<br>
+  Zijie Yu, Teng Long, Yue Song · *arXiv 2026*<br>
+  Orthogonal Looped Transformer 约束每次注意力和 MLP 的更新都与进入该分支的隐藏状态正交，让每一圈写的都是当前状态尚未覆盖的方向。在相同训练 token 下，它在 81M–330M 的四个骨架上、4 圈和 8 圈时都降低验证困惑度，11 个下游任务的五样例平均准确率在每个骨架上也有提升；只跑 4 圈就能达到 8 圈基线的困惑度，解码速度快 65–67%。<br>
+  [论文](https://arxiv.org/abs/2612.24410)
+
+- **[HelixLoop: Scaling Looped Transformers with Loop Transition Blocks](https://arxiv.org/abs/2612.24497)**<br>
+  Muhan Xiao, Shijian Li · *arXiv 2026*<br>
+  HelixLoop 把一套完整的标准注意力核心夹在不共享的 prelude 和 coda 层之间，并在每一圈的出口加一个轻量的 Loop Transition Block。它和 Attention Residuals 一起构成读—写双流：用每一圈的增量和轨迹摘要去缩放已经写完的块、精修最后一块，同时保持每个条目单独可读，因此不会伤到精确联想回忆。140M 和 370M 预训练里它在参数量相当的情况下优于均匀循环基线，四圈 2k Passkey 召回保持 100%；370M 的 36 层局部变体验证损失几乎追平最强的 48 层 ARLoop-SW 基线，FLOPs 少 22.6%、KV 缓存少 25%、解码延迟低 14.4%。作者还发现核心较浅时循环边界核更好，核心较深时零状态的局部更新更划算、延迟更低。<br>
+  [论文](https://arxiv.org/abs/2612.24497)
+
+- **[DeltaLoop: Controlling Residual Writes in Looped Transformers](https://arxiv.org/abs/2612.22671)**<br>
+  Yunkai Chai et al. · *arXiv 2026*<br>
+  权重共享下，同一批注意力层反复跑会产生高度对齐的更新；再叠上选择性残差路由，就会出现范数尖峰和跨输入的 directional collapse（方向塌缩）。DeltaLoop 把单流深度路由和一个不到 0.1% 额外参数的写控制块配在一起：每次共享输出投影之前，先归一化注意力上下文、软性擦除与上一圈的重叠、再按各头范数过一个有界门。等 FLOPs 下它优于标准循环模型和多流残差基线，效果相当于算力多 1.5 倍的标准循环模型，下游准确率也更高；把这套写控制单独加到普通加性循环上同样有效。<br>
+  [论文](https://arxiv.org/abs/2612.22671)
+
+- **[PoFormer: Recurrent Pointer Addressing for Length Generalization](https://arxiv.org/abs/2612.19518)**<br>
+  Entang Wang, Tianze Chang, Michael Hahn · *arXiv 2026*<br>
+  PoFormer 把循环 Transformer 的状态拆成两部分：控制器携带中间计算，指针记录当前访问的存储位置；指定的注意力头作为指针头，既能做局部偏移也能按内容跳转。作者提出 P-RASP——RASP 的指针式循环扩展——并证明 PoFormer 在有限步内可以模拟其中的程序。在受控算法任务上，它的长度外推优于标准模型和普通循环基线，指针轨迹还能直接暴露指针漂移、读取停滞这类失败。<br>
+  [论文](https://arxiv.org/abs/2612.19518)
 
 - **[Scaling Latent Width: Dynamic-Width Looped Transformers for Non-Monotonic Constraint Satisfaction](https://arxiv.org/abs/2612.14915)**<br>
   Yixin Wu, Haipeng Li, Jin Ning · *arXiv 2026*<br>
@@ -731,7 +766,17 @@
 ### 潜在推理
 
 <details>
-<summary><strong>2026</strong> · 24 篇</summary>
+<summary><strong>2026</strong> · 26 篇</summary>
+
+- **[Rethinking Latent Reasoning Methods: Latent Reasoning LLMs Have Not Taken Advantage of Token Continuity](https://arxiv.org/abs/2612.26220)**<br>
+  Zhi Zheng, Wei Liu, Wee Sun Lee · *arXiv 2026*<br>
+  作者检验潜在推理方法是否真的用到了潜在状态的连续性：在 CODI、Coconut 以及 SIM-CoT 监督的变体上，让每个潜在状态都经过一个小的、按位置区分的向量量化码本。码本几乎立刻塌缩为每个位置只剩一个活跃向量，也就是所有输入拿到同样的潜在 token，但量化后的模型仍保留了大部分准确率——Llama-3.2-1B 上 CODI 平均 41.56 对 41.94，另外三个骨架也都在 0.7 个点以内；常规的反塌缩手段无效，码本变大也不单调更好。潜在 rollout 的作用在训练阶段，而不是推理时依赖输入的通道，由此得到 Q-Latent：对已确认塌缩的检查点，把学到的状态作为固定前缀直接注入、不再循环展开，Llama-3.2-1B 上准确率完全相同，端到端耗时降到 0.67 倍。<br>
+  [论文](https://arxiv.org/abs/2612.26220)
+
+- **[Think Silently, Zoom-In Out Loud: Hybrid Latent Reasoning for Long-Video Agents](https://arxiv.org/abs/2612.24034)**<br>
+  Ines Riahi, Abduljalil Radman, Jorma Laaksonen · *arXiv 2026*<br>
+  SilentZoom 采用混合式推理：只有触发 zoom 的步骤和关键证据用文字写出来，其余步骤留在潜在状态里。训练轨迹给每句推理标了角色，只有角色允许、且基座模型对该句预测置信度高时，才把它放进潜在推理。经过监督微调和只用答案做奖励的强化学习后，它在七个长视频与视频推理基准上比基座高 11.1 个点；当有一小部分推理走潜在时，混合轨迹训练也比全文本轨迹训练高 1.8 个点。<br>
+  [论文](https://arxiv.org/abs/2612.24034)
 
 - **[Wander, Don't Drift: Controlling Radial Excess in Latent Reasoning](https://arxiv.org/abs/2612.10208)**<br>
   Yuwen Hao et al. · *arXiv 2026*<br>
@@ -1078,7 +1123,22 @@
 ### 训练与机制分析
 
 <details>
-<summary><strong>2026</strong> · 45 篇</summary>
+<summary><strong>2026</strong> · 48 篇</summary>
+
+- **[Trading Loops for Layers: Distilling Recurrent-Depth Transformers into Feed-Forward Students](https://arxiv.org/abs/2612.26865)**<br>
+  James O' Neill, Fergal Reid · *arXiv 2026*<br>
+  把交易倒过来做：把训练好的循环模型展开 t 圈，变成 t 份不共享的块拷贝（层计算量与原模型跑 t 圈相同的前馈 Transformer），再用每个块一个 rank-32 适配器、在带标注的单选题数据上朝教师的全循环行为训练，最后按 0.7 的系数并回权重；一旦拷贝复现不了教师（比如 Ouro 超过一圈时），先用几十亿 token 蒸馏一遍。作者证明：若每圈更新以速率 ρ 收缩，t 圈时的输出与任何更大圈数的输出相差不超过 O(ρ^{2t}) nat/token，所以学生所需深度不随被替代的循环数增长（Huginn 测得 ρ≈0.85）。Ouro-1.4B 的 24 层和 48 层学生在相同层计算量下分别高出教师 11.1 和 3.3 个点，72 层学生追平教师跑三圈和四圈；Huginn-3.5B 的学生在六个单选题任务上高出 6.7–10.5 个点；不看标签、只用 32 步教师的输出训练出的 12 步学生就能追平 32 步的教师，而同等大小的单共享适配器循环对照在第 12 步落后 2.9 个点。<br>
+  [论文](https://arxiv.org/abs/2612.26865)
+
+- **[Do Loops Count as Reasoning Steps? On the Nature of Recurrence in Pretrained Looped Language Models](https://arxiv.org/abs/2612.25599)**<br>
+  Siqi Zhu et al. · *arXiv 2026*<br>
+  文章考察预训练循环语言模型里每一圈到底算出了什么：逐圈观察 next-token 预测与隐藏状态，并对隐藏状态做干预。结论是循环和推理步并非一一对应——后一圈更多是在精修已有预测：在生成的所有 token 里，它保留概率最高的那个 token 并提升其概率的比例是 42%–68%，真正换掉它的只有 3%–22%；而最可能的下一个 token 无论隐藏状态是收敛、漂移还是成环，最终都会稳定下来。推理准确率在默认循环数附近就饱和；靠后的循环仍在为后面的 token 构造表示，而非循环模型在浅层就完成了这件事；等算力下延长思维链比增加循环更能提高准确率，但在限制推理长度时循环依然有效，并且能以更少的 token 达到同样准确率。预测提早稳定还带来两点工程收益：从浅层循环做投机解码降低延迟，跨循环共享 KV 在显存受限时提高吞吐。<br>
+  [论文](https://arxiv.org/abs/2612.25599)
+
+- **[The Dynamics of Channel Dominance in Looped Transformers](https://arxiv.org/abs/2612.21667)**<br>
+  Tianyi Wang, Shengjie Xu · *arXiv 2026*<br>
+  文章追踪六个循环 Transformer 检查点和两个前馈对照里「绝对值最大的隐藏通道」——也就是通道主导现象。Huginn 中同一个块连续三圈把某通道的中位峰值压低至少 74%，但它只第一圈丢掉多数地位；Parcae 里屏蔽竞争通道的两个贡献，128 个输入上对手的全部 72 次胜出都会翻转，恢复任一贡献又全部复原。Ouro 里构造两个状态，全局峰值和循环主导通道的每个分量都相同，只在其余坐标上有一个方向不同：四圈之后，改这个方向在全部 64 对里都比随机编辑更能降低预测损失，其中 13 对甚至把原目标坐标的符号翻转。<br>
+  [论文](https://arxiv.org/abs/2612.21667)
 
 - **[LoopDistill: Student-Aware Knowledge Distillation for Looped Language Models](https://arxiv.org/abs/2612.12385)**<br>
   Yucheng Zhang et al. · *arXiv 2026*<br>
@@ -1329,7 +1389,32 @@
 ### 系统与应用
 
 <details>
-<summary><strong>2026</strong> · 63 篇</summary>
+<summary><strong>2026</strong> · 68 篇</summary>
+
+- **[LoopFlash: Multi-Token Self-Drafting and History Reuse for Looped Language Models](https://arxiv.org/abs/2612.26350)**<br>
+  Wenshuai Yao et al. · *arXiv 2026*<br>
+  LoopFlash 是循环语言模型的自投机解码器：只在临时噪声位置启用训练好的低秩适配器，让目标模型自己的浅层循环并行预测多个未来 token；如果后缀在请求历史里重复出现过，就直接复制它上次的后续。冻结的目标模型在完整深度上校验这两类草稿。在没有历史匹配的 Ouro-1.4B 上，浅层草稿器在首个预测之外平均还能连续猜对 4.56 个 token（总共有 7 个额外位置可选）；在五个模型、五个基准上几何平均加速为贪心自回归的 5.56–13.24 倍，双提议的 LoopSpec 的 2.03–2.51 倍。<br>
+  [论文](https://arxiv.org/abs/2612.26350)
+
+- **[SinkLoop: Aligned Shallow-Prefill KV Reuse for Long-Context Recurrent-Depth Language Models](https://arxiv.org/abs/2612.26528)**<br>
+  Zuowei Zhang et al. · *arXiv 2026*<br>
+  长上下文预填充只跑浅层循环、用便宜近似替代深层循环，之所以失效有具体原因：对齐后的浅层 key 会把注意力汇（attention sink）顶开，第一个位置的注意力质量被抽走 21 倍并溢到相邻位置。SinkLoop 把前四个位置固定在完整深度，其余背景 KV 用逐头、RoPE 之前的缩放加平移映射到深层循环——这步在一个三块 Triton kernel 里即时计算，不落地存储——再按需只给问题真正关注的 10% token 加深。在 Ouro-1.4B/2.6B/2.6B-Thinking 和 Huginn-3.5B 上，它省掉 63–68% 的前缀 KV 和预填充 FLOPs，LongBench 多跳 F1 在配对 95% 置信区间内与完整深度持平，8K 变量追踪比浅层复制高最多 22.5 个点，单张 40 GB GPU 上并发 8K 请求数是完整深度的 4 倍。作者还测出四个模型共有的复制兼容边界：相对 key 漂移在 0.24–0.27 之间。<br>
+  [论文](https://arxiv.org/abs/2612.26528)
+
+- **[Where Does More Computation Help? Investigating Spatial Heterogeneity in Geospatial Forecasting with Looped Transformers](https://arxiv.org/abs/2612.23966)**<br>
+  Kaiqi Chen, Min Deng · *arXiv 2026*<br>
+  文章问的是：不同地理位置是不是需要不同深度的计算？作者在两个循环 Transformer 预测架构 Mid-Loop 和 Tail-Loop（分别重复中间、最后的空间块）上，用八个地理预测数据集做实验。收益很快饱和：32 组配置里有 25 组在主预测步长上深度为 2 就已接近最优。饱和程度有空间异质性，也随预测步长变化——纽约出租车数据里，深度 4 达到饱和的地点占比从 30 分钟的 2.3% 升到三小时的 55.5%，六小时又回落到 3.8%。固定每个地点的深度最多只能把 MAE 改善 0.324%，但按空间自适应分配深度，在 32 组里有 15 组能减少循环节点更新次数，纽约出租车在 0.2% 误差容限下能省近 50%。<br>
+  [论文](https://arxiv.org/abs/2612.23966)
+
+- **[LoopDelta: Internal Bit Allocation for Cross-Loop Residual KV Codecs](https://arxiv.org/abs/2612.21564)**<br>
+  Yihan Xia et al. · *arXiv 2026*<br>
+  循环模型每一圈都要单独缓存一份 key 和 value。LoopDelta 用「共享锚点 + 每圈残差」来压这份缓存：锚点降精度能腾出比特给残差，所以它扰动每一圈，测出输出分布对缓存误差有多敏感，再按这个敏感度给候选分配方案的重建误差加权——不必为每个候选重跑模型。在两个 Ouro 模型、五个预算下，它选出的方案和穷举评测完全一致（10 组全中），其中 7 组在留出文本上 KL 最小。Ouro-1.4B 上把一比特从锚点挪给第一圈能让 KL 降三分之一；但同样存储下的 KL 收益并不稳定转化为推理准确率。<br>
+  [论文](https://arxiv.org/abs/2612.21564)
+
+- **[Nanbeige4.3-3B: Effective On-Policy Distillation for Strong Compact Agents](https://arxiv.org/abs/2612.22025)**<br>
+  Nanbeige Lab et al. · *arXiv 2026*<br>
+  Nanbeige4.3-3B 是建在循环 Transformer 上的紧凑智能体模型，非嵌入参数 3B，训练时以 33B 的模型为教师，在监督微调与强化学习之间插入在线策略蒸馏：对学生自己生成的回合做密集的 token 级监督，同时按回复级奖励加权，把蒸馏集中在学生最需要学的地方；数据管线保留任务多样性，同时上采样关键决策、困难回合和学生错误，过滤教师监督不可靠的回合。在代码、工具调用、办公、深度检索和推理共 41 个基准上，它超过所有 ≤4B 基线，总体上也领先更大的 9B 和 15B 模型，九种「基准—框架」组合全部第一。<br>
+  [论文](https://arxiv.org/abs/2612.22025)
 
 - **[LoopChem: Addressing Representation Alignment and Derivation-State Decay across Loops in Molecular String Generation](https://arxiv.org/abs/2612.14519)**<br>
   Farshad Noravesh et al. · *arXiv 2026*<br>
@@ -1665,7 +1750,17 @@
 ### 循环视觉、扩散与多模态
 
 <details>
-<summary><strong>2026</strong> · 33 篇</summary>
+<summary><strong>2026</strong> · 35 篇</summary>
+
+- **[C-Looped-DiTs: Compressed Looped Diffusion Transformers for Efficient Text-to-Image Synthesis](https://arxiv.org/abs/2612.23492)**<br>
+  Shufan Li et al. · *arXiv 2026*<br>
+  C-Looped-DiTs 在进入循环之前先压缩图像 token、循环之后再解压，从而降低循环扩散 Transformer 每一圈的开销。压缩用熵驱动区域分组，把循环算力留给复杂区域、跳过简单区域。基于 Looped-DiT-B/16，它在 GenEval、DPG、SpatialGenEval 上表现相当，采样总计算量减少 40%。<br>
+  [论文](https://arxiv.org/abs/2612.23492)
+
+- **[Don't Restart the Loop: Carrying State in Looped Diffusion Language Models](https://arxiv.org/abs/2612.24815)**<br>
+  Emmanouil Angelis et al. · *arXiv 2026*<br>
+  循环扩散语言模型沿两条轴迭代：去噪步数，以及每一步内部的循环圈数。但在标准形式里，去噪步之间只传递「已解掩码的部分序列」：仍在掩码位置的最终隐藏状态和预测、以及循环自身的状态都被丢掉了。Carries 把这些状态接续下去——水平 carry 传递最终隐藏状态或预测，垂直 carry 让下一步的循环从上一步结束处接着跑。作者从头训练最多 1.3B 参数的循环与非循环模型对比：循环提升似然和所有下游任务，数学与推理最明显；水平 carry 在去噪步数多时有用，垂直 carry 能让模型少跑循环，两者叠加在无条件生成和 GSM8K 上以更低的单步代价取得最好质量。<br>
+  [论文](https://arxiv.org/abs/2612.24815)
 
 - **[Looped Foundation Transformer for Video Geometry](https://arxiv.org/abs/2612.12494)**<br>
   Zequn Chen et al. · *arXiv 2026*<br>
@@ -1841,7 +1936,17 @@
 ### 安全与监控
 
 <details>
-<summary><strong>2026</strong> · 8 篇</summary>
+<summary><strong>2026</strong> · 10 篇</summary>
+
+- **[On Second Thought: Refusal Recovery in Looped Language Models](https://arxiv.org/abs/2612.26922)**<br>
+  Alan Đurđević et al. · *arXiv 2026*<br>
+  作者把神经元级攻击推广到循环语言模型：构造跨循环聚合的「共享安全模板」，即一小组与拒绝有关的安全神经元，用它分别在神经元、层和循环三个层面分析安全性。只动 0.8% 的 MLP 神经元就能把攻击成功率做到约 82%；而且尽管参数共享，多数被测模型的安全神经元在各循环间差别很大，靠后的循环还能在早期循环被干预后把拒绝行为恢复回来。针对第一圈下手可以绕开这种恢复，在五组配置中的四组把攻击成功率提高 35.9 到 57.7 个百分点；采用 re-read 设计的模型更稳定。<br>
+  [论文](https://arxiv.org/abs/2612.26922)
+
+- **[Refusal Beyond Training Depth: Representation-Behavior Dissociation in Looped Language Models](https://arxiv.org/abs/2612.18672)**<br>
+  Mohan Wang et al. · *arXiv 2026*<br>
+  在 Ouro-1.4B 上，拒绝行为已经坏掉之后，有害性仍然能被线性解码：把推理从 4 次循环拉到 16 次，表面拒绝率还是 72.0%，但有效的、非退化的拒绝率从 71.0% 掉到 7.5%——因为生成先崩了，而拒绝还没丢。可分方向很早就偏离了冻结的拒绝轴，线性可分性却到很晚才下降；在 32 次循环里放开中间抑制能恢复可分性，但只找回不到四分之一的拒绝。SafeLoop 不改权重，把每个 token 在冻结拒绝轴上的投影锚回浅层取值，16 次和 24 次循环时分别补回 31.5 和 29.0 个百分点的有效拒绝。<br>
+  [论文](https://arxiv.org/abs/2612.18672)
 
 - **[Depth as a Unified Knob: Hidden-State Rotation Co-Governs Reasoning and Safety in Loop LMs](https://arxiv.org/abs/2612.09976)**<br>
   Rui Wang · *arXiv 2026*<br>

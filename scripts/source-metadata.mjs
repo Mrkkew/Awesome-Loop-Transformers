@@ -30,7 +30,15 @@ export function assessSource(paper, status, html = '') {
     missing.push('No citation_title or og:title metadata');
   } else {
     const sourceTitle = title.replace(/^\[\d{4}\.\d{4,5}(?:v\d+)?\]\s*/, '').replace(/\s*[|–—-]\s*arxiv\s*$/i, '');
-    if (normalize(sourceTitle) !== normalize(paper.title)) {
+    // arXiv occasionally carries the author list inside the title field when the submission had
+    // them on one line; a source title that is the catalog title plus its own first author is
+    // that same title, not a different paper.
+    const firstAuthor = paper.authors?.split(',')[0].replace(/\s+et al\.?$/, '').trim().toLowerCase();
+    const normalizedTitle = normalize(paper.title);
+    const normalizedSource = normalize(sourceTitle);
+    const remainder = normalizedSource.startsWith(normalizedTitle) ? normalizedSource.slice(normalizedTitle.length).trim() : '';
+    const gluedAuthors = Boolean(firstAuthor) && remainder.startsWith(normalize(firstAuthor));
+    if (normalizedSource !== normalizedTitle && !gluedAuthors) {
       mismatches.push(`Title mismatch: catalog="${paper.title}"; source="${decode(title)}"`);
     }
   }
