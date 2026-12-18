@@ -1442,8 +1442,8 @@ Choose a topic, then expand a year to see the newest papers first. The [searchab
   [Paper](https://arxiv.org/abs/2612.10513)
 
 - **[LoopMax: Aggressive Speculative Decoding for Looped Transformers](https://arxiv.org/abs/2612.11533)**<br>
-  Haiquan Lu et al. · *arXiv 2026*<br>
-  Speculative decoding for looped transformers usually borrows a drafter built for a standard transformer, and the mismatch with the full-depth target shortens the accepted prefix. LoopMax drafts from the target itself: it reuses the pretrained weights and the final loop's prefix KV cache to propose several tokens in parallel at shallow depth, then verifies across recurrent depths, so the drafter can submit several blocks for one full-depth verification pass instead of one block at a time. Across three looped transformers and seven benchmarks it averages 9.9x over autoregressive decoding, 1.9x the speedup of DFlash and 2.8x that of LoopSpec, with a mean acceptance length above 16 tokens, 2.8x and 3.5x theirs. Matching the drafter to the depth it will be verified at is the part the external-drafter recipes miss.<br>
+  Haiquan Lu, Zigeng Chen, Xinchao Wang · *arXiv 2026*<br>
+  Speculative decoding for looped transformers runs a separate fast draft model, and the mismatch between its predictions and the full-depth target shortens the accepted prefix. LoopMax drafts from the target itself: it reuses the pretrained weights and the final loop's prefix KV cache to propose several tokens in parallel at shallow depth, then verifies across recurrent depths, so the drafter can submit several blocks for one full-depth verification pass instead of one block at a time. Across three looped transformers and seven benchmarks it averages 9.9x over autoregressive decoding, 1.9x the speedup of DFlash and 2.8x that of LoopSpec, with a mean acceptance length above 16 tokens, 2.8x and 3.5x theirs. The gap LoopMax closes is the one between a shallow drafter and the full-depth target.<br>
   [Paper](https://arxiv.org/abs/2612.11533)
 
 - **[RecScale: Stack Less, Loop More for Parameter-Efficient Scaling in Sequential Recommendation](https://arxiv.org/abs/2612.12107)**<br>

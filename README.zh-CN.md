@@ -1442,8 +1442,8 @@
   [论文](https://arxiv.org/abs/2612.10513)
 
 - **[LoopMax: Aggressive Speculative Decoding for Looped Transformers](https://arxiv.org/abs/2612.11533)**<br>
-  Haiquan Lu et al. · *arXiv 2026*<br>
-  循环 Transformer 的投机解码通常借一个按标准 Transformer 训好的草稿器，与满深度目标不匹配，被接受的前缀就很短。LoopMax 改用目标模型自己：复用预训练权重与最后一轮的 prefix KV 缓存，在浅层并行抛出多个 token，再跨循环深度验证，于是草稿器一次可以提交多个块、只用一次满深度验证，而不是一次一块。三个循环 Transformer、七个基准上平均 9.9 倍加速，是 DFlash 的 1.9 倍、LoopSpec 的 2.8 倍，平均接受长度超过 16 个 token，分别是它们的 2.8 倍与 3.5 倍。让草稿器与它将被验证的深度对齐，正是外接草稿器那套做法缺的一环。<br>
+  Haiquan Lu, Zigeng Chen, Xinchao Wang · *arXiv 2026*<br>
+  循环 Transformer 的投机解码要另跑一个快速草稿模型，草稿预测与满深度目标对不上，被接受的前缀就很短。LoopMax 改用目标模型自己：复用预训练权重与最后一轮的 prefix KV 缓存，在浅层并行抛出多个 token，再跨循环深度验证，于是草稿器一次可以提交多个块、只用一次满深度验证，而不是一次一块。三个循环 Transformer、七个基准上平均 9.9 倍加速，是 DFlash 的 1.9 倍、LoopSpec 的 2.8 倍，平均接受长度超过 16 个 token，分别是它们的 2.8 倍与 3.5 倍。LoopMax 补的正是浅层草稿器与满深度目标之间的这道错位。<br>
   [论文](https://arxiv.org/abs/2612.11533)
 
 - **[RecScale: Stack Less, Loop More for Parameter-Efficient Scaling in Sequential Recommendation](https://arxiv.org/abs/2612.12107)**<br>
