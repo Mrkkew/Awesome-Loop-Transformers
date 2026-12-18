@@ -334,7 +334,12 @@ Choose a topic, then expand a year to see the newest papers first. The [searchab
 ### Surveys & Overviews
 
 <details>
-<summary><strong>2026</strong> · 2 papers</summary>
+<summary><strong>2026</strong> · 3 papers</summary>
+
+- **[A Survey of Looped Transformers](https://doi.org/10.6084/m9.figshare.35397742)**<br>
+  Haoyang Su · *Figshare Preprint 2026*<br>
+  250-page survey reviewing 670 works (166 GitHub repos, 77 HF checkpoints) through Dec 2026 under a unified seven-tuple recurrent operator formulation, covering theory, architectures, scaling laws, serving systems, 5 cross-modal domains, and variable-depth safety.<br>
+  [Paper (DOI)](https://doi.org/10.6084/m9.figshare.35397742) · [Project Page](https://hoyant-su.github.io/Looped-Transformers/) · [GitHub](https://github.com/Hoyant-Su/Looped-Transformers)
 
 - **[Looped Transformers: From Parameter Efficiency to Inference-Time Scaling](https://arxiv.org/abs/2612.21644)**<br>
   Yulin Li · *arXiv 2026*<br>
