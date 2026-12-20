@@ -2230,7 +2230,7 @@ Choose a topic, then expand a year to see the newest papers first. The [searchab
   [Paper](https://arxiv.org/abs/2409.14026)
 
 - **[From Explicit CoT to Implicit CoT: Learning to Internalize CoT Step by Step](https://arxiv.org/abs/2405.14838)**<br>
-  Xuezhi Wang et al. · *arXiv 2024*<br>
+  Yuntian Deng, Yejin Choi, Stuart Shieber · *arXiv 2024*<br>
   Progressively removes explicit reasoning steps during training so their function is absorbed into hidden computation.<br>
   [Paper](https://arxiv.org/abs/2405.14838)
 
