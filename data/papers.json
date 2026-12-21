@@ -50,9 +50,9 @@
     }
   ],
   "counts": {
-    "total": 393,
-    "from2024": 388,
-    "coreFrom2024": 342,
+    "total": 394,
+    "from2024": 389,
+    "coreFrom2024": 343,
     "broaderFrom2024": 46
   },
   "papers": [
@@ -7435,6 +7435,27 @@
         "zh": "作者把神经元级攻击推广到循环语言模型：构造跨循环聚合的「共享安全模板」，即一小组与拒绝有关的安全神经元，用它分别在神经元、层和循环三个层面分析安全性。只动 0.8% 的 MLP 神经元就能把攻击成功率做到约 82%；而且尽管参数共享，多数被测模型的安全神经元在各循环间差别很大，靠后的循环还能在早期循环被干预后把拒绝行为恢复回来。针对第一圈下手可以绕开这种恢复，在五组配置中的四组把攻击成功率提高 35.9 到 57.7 个百分点；采用 re-read 设计的模型更稳定。"
       },
       "paper": "https://arxiv.org/abs/2612.26922"
+    },
+    {
+      "id": "2611.07211",
+      "date": "2026-11-04",
+      "title": "Not All Loops Cost the Same: Phase-Dependent Depth for Serving Looped Transformers",
+      "authors": "Zhixu Du, Yuhan Cheng, Hai \"Helen\" Li, Yiran Chen",
+      "venue": "arXiv 2026",
+      "category": "Systems & Applications",
+      "tags": [
+        "serving",
+        "prefill-decode",
+        "loop-budget",
+        "vllm",
+        "training-free"
+      ],
+      "summary": {
+        "en": "LoopDuet gives prefilling and decoding separate loop budgets at serving time, without retraining, and keeps decoding depth at the prefill boundary. Its vLLM implementation gathers the tokens that still need recurrence into compact batches so that shallower prefill becomes real savings, and a queue-age controller lowers prefill depth as load rises. On the full HotpotQA set with one A100, Huginn serves 19% more throughput than the fastest uniform-depth setting that meets the same accuracy criterion; on two recurrent OLMo arrival traces, adaptive prefill gains 0.92–1.35 EM over the most accurate fixed-depth controls while meeting a one-second time-to-first-token target.",
+        "zh": "LoopDuet 在服务阶段为预填充和解码分别设定循环深度预算，无需重新训练，并在预填充边界处保持解码深度。其 vLLM 实现把仍需继续递归的 token 聚合成紧凑批次，使较浅的预填充转化为实际节省；队列等待时间控制器随负载调整预填充深度。在单张 A100 上的完整 HotpotQA 实验中，Huginn 在满足相同准确率标准时比最快的统一深度设置吞吐量高 19%；在两条循环 OLMo 请求到达轨迹上，自适应预填充在满足 1 秒首 token 延迟目标的同时，比最准确的固定深度对照高 0.92–1.35 EM。"
+      },
+      "paper": "https://arxiv.org/abs/2611.07211",
+      "project": "https://zhixudu.github.io/projects/loopduet/"
     }
   ]
 }
