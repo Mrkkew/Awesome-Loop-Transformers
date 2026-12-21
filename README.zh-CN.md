@@ -11,7 +11,7 @@
 
 <p align="center"><strong><a href="https://arxiv.org/abs/2612.21644">Looped Transformers: From Parameter Efficiency to Inference-Time Scaling</a></strong><br>配套综述 · <a href="https://arxiv.org/pdf/2612.21644">PDF</a> · <a href="#citation">BibTeX</a></p>
 
-<p align="center"><strong><a href="#essential-reading">先读这 8 篇</a></strong> · <a href="#complete-catalog">全部 393 篇论文</a> · <a href="#tutorial">动手教程</a></p>
+<p align="center"><strong><a href="#essential-reading">先读这 8 篇</a></strong> · <a href="#complete-catalog">全部 394 篇论文</a> · <a href="#tutorial">动手教程</a></p>
 
 <p align="center"><sub>10 个研究方向 · 文献更新于 2026-12-16 · <a href="#sources">收录依据</a></sub></p>
 
@@ -72,7 +72,7 @@
 
 **广义潜在推理：**连续思维、隐式 CoT 与递归推理等方向的代表性工作，包括 Coconut、HRM 和 TRM。这些方法不一定采用循环 Transformer，因此单独分类。
 
-2024 年以来共收录 **388** 项工作，其中核心方向 **342** 项、广义潜在推理 **46** 项；目录同时保留更早的基础研究。
+2024 年以来共收录 **389** 项工作，其中核心方向 **343** 项、广义潜在推理 **46** 项；目录同时保留更早的基础研究。
 
 <a id="complete-catalog"></a>
 
@@ -88,7 +88,7 @@
 | **[潜在推理（31）](#latent-reasoning)** | 测试时深度、隐状态中的多步计算，以及潜在 CoT。 |
 | **[自适应计算（34）](#adaptive-compute)** | Token 级路由、学习式停止、提前退出与预算条件深度。 |
 | **[训练与机制分析（50）](#training--analysis)** | 优化、稳定性、收敛、不动点与过度思考。 |
-| **[系统与应用（69）](#systems--applications)** | 推理延迟、KV 内存、并行循环，以及代码与工具调用。 |
+| **[系统与应用（70）](#systems--applications)** | 推理延迟、KV 内存、并行循环，以及代码与工具调用。 |
 | **[循环视觉、扩散与多模态（35）](#looped-vision,-diffusion--multimodal)** | 扩散、视频、视觉语言、检索、机器人与科学成像中的循环深度。 |
 | **[安全与监控（10）](#safety--monitoring)** | 随循环深度变化的越狱风险、潜在计算监控、激活引导与深度稳健对齐。 |
 | **[广义潜在推理（46）](#broader-latent-reasoning)** | 连续思维、隐式 CoT、层次循环、HRM 与 TRM。 |
@@ -1389,7 +1389,7 @@
 ### 系统与应用
 
 <details>
-<summary><strong>2026</strong> · 68 篇</summary>
+<summary><strong>2026</strong> · 69 篇</summary>
 
 - **[LoopFlash: Multi-Token Self-Drafting and History Reuse for Looped Language Models](https://arxiv.org/abs/2612.26350)**<br>
   Wenshuai Yao et al. · *arXiv 2026*<br>
@@ -1525,6 +1525,11 @@
   Jiaqi Leng, Minshen Zhang, Zhaofeng Sun et al. · *arXiv 2026*<br>
   把循环放进因果编码器-解码器的编码器，让全局 KV 表示在多轮中被反复精修，而不是重复读取静态的解码器投影；并以随机循环深度训练，使每一轮都能复用上一轮的 KV 缓存。所得模型的内存占用与不循环版本相当，却以 1/6 的全局 KV 拿回循环 Transformer 86%–93% 的收益；在单台 4×GB200 上把 552B 的 DeepSeek-V4.1-Flash 循环 8 轮，可同时容纳 38 个 128K token 请求，8K token 提示上吞吐提升 3.6 倍。<br>
   [论文](https://arxiv.org/abs/2611.13378)
+
+- **[Not All Loops Cost the Same: Phase-Dependent Depth for Serving Looped Transformers](https://arxiv.org/abs/2611.07211)**<br>
+  Zhixu Du, Yuhan Cheng, Hai "Helen" Li, Yiran Chen · *arXiv 2026*<br>
+  LoopDuet 在服务阶段为预填充和解码分别设定循环深度预算，无需重新训练，并在预填充边界处保持解码深度。其 vLLM 实现把仍需继续递归的 token 聚合成紧凑批次，使较浅的预填充转化为实际节省；队列等待时间控制器随负载调整预填充深度。在单张 A100 上的完整 HotpotQA 实验中，Huginn 在满足相同准确率标准时比最快的统一深度设置吞吐量高 19%；在两条循环 OLMo 请求到达轨迹上，自适应预填充在满足 1 秒首 token 延迟目标的同时，比最准确的固定深度对照高 0.92–1.35 EM。<br>
+  [论文](https://arxiv.org/abs/2611.07211) · [主页](https://zhixudu.github.io/projects/loopduet/)
 
 - **[LoopFold: Parallelizing Recurrent Depth in Looped Transformers](https://arxiv.org/abs/2610.35556)**<br>
   Feichen Song et al. · *arXiv 2026*<br>

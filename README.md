@@ -11,7 +11,7 @@
 
 <p align="center"><strong><a href="https://arxiv.org/abs/2612.21644">Looped Transformers: From Parameter Efficiency to Inference-Time Scaling</a></strong><br>Companion survey · <a href="https://arxiv.org/pdf/2612.21644">PDF</a> · <a href="#citation">BibTeX</a></p>
 
-<p align="center"><strong><a href="#essential-reading">8 key papers</a></strong> · <a href="#complete-catalog">All 393 papers</a> · <a href="#tutorial">Tutorial</a></p>
+<p align="center"><strong><a href="#essential-reading">8 key papers</a></strong> · <a href="#complete-catalog">All 394 papers</a> · <a href="#tutorial">Tutorial</a></p>
 
 <p align="center"><sub>10 topics · Updated 2026-12-16 · <a href="#sources">Paper sources</a></sub></p>
 
@@ -72,7 +72,7 @@ Eight entry points, from shared-depth architectures to latent reasoning. Short n
 
 **Broader latent reasoning:** selected work on continuous thoughts, implicit CoT, and recursive reasoning, including Coconut, HRM, and TRM. These methods need not use a looped Transformer and are listed separately.
 
-Of the **388 works from 2024 onward**, **342** belong to the core track and **46** to broader latent reasoning. Earlier foundations are also included.
+Of the **389 works from 2024 onward**, **343** belong to the core track and **46** to broader latent reasoning. Earlier foundations are also included.
 
 <a id="complete-catalog"></a>
 
@@ -88,7 +88,7 @@ Choose a topic, then expand a year to see the newest papers first. The [searchab
 | **[Latent Reasoning (31)](#latent-reasoning)** | Test-time depth, silent multi-step computation, Huginn, Ouro, and latent CoT. |
 | **[Adaptive Compute (34)](#adaptive-compute)** | Token routing, learned halting, early exit, and budget-conditioned depth. |
 | **[Training & Analysis (50)](#training--analysis)** | Optimization, stability, residual scaling, fixed points, and mechanistic studies. |
-| **[Systems & Applications (69)](#systems--applications)** | Serving, KV memory, parallel loops, code, and tool use. |
+| **[Systems & Applications (70)](#systems--applications)** | Serving, KV memory, parallel loops, code, and tool use. |
 | **[Looped Vision, Diffusion & Multimodal (35)](#looped-vision,-diffusion--multimodal)** | Diffusion, video, vision-language, retrieval, robotics, and scientific imaging built on repeated depth. |
 | **[Safety & Monitoring (10)](#safety--monitoring)** | Depth-dependent jailbreaks, latent monitoring, steering, and depth-robust alignment. |
 | **[Broader Latent Reasoning (46)](#broader-latent-reasoning)** | Continuous thoughts, implicit CoT, hierarchical recurrence, HRM, and TRM. |
@@ -1389,7 +1389,7 @@ Choose a topic, then expand a year to see the newest papers first. The [searchab
 ### Systems & Applications
 
 <details>
-<summary><strong>2026</strong> · 68 papers</summary>
+<summary><strong>2026</strong> · 69 papers</summary>
 
 - **[LoopFlash: Multi-Token Self-Drafting and History Reuse for Looped Language Models](https://arxiv.org/abs/2612.26350)**<br>
   Wenshuai Yao et al. · *arXiv 2026*<br>
@@ -1525,6 +1525,11 @@ Choose a topic, then expand a year to see the newest papers first. The [searchab
   Jiaqi Leng, Minshen Zhang, Zhaofeng Sun et al. · *arXiv 2026*<br>
   Puts the recurrence in the encoder of a causal encoder-decoder so that global KV representations are refined across rounds instead of re-read from static decoder projections, and trains the loop under stochastic recurrence depth so every round can reuse the last round KV cache. The model matches an unlooped one in memory while recovering 86-93% of a looped Transformer gain with one sixth of its global KV; looping 552B DeepSeek-V4.1-Flash eight rounds on one 4xGB200 node fits 38 requests of 128K tokens and serves 3.6x higher throughput on 8K-token prompts.<br>
   [Paper](https://arxiv.org/abs/2611.13378)
+
+- **[Not All Loops Cost the Same: Phase-Dependent Depth for Serving Looped Transformers](https://arxiv.org/abs/2611.07211)**<br>
+  Zhixu Du, Yuhan Cheng, Hai "Helen" Li, Yiran Chen · *arXiv 2026*<br>
+  LoopDuet gives prefilling and decoding separate loop budgets at serving time, without retraining, and keeps decoding depth at the prefill boundary. Its vLLM implementation gathers the tokens that still need recurrence into compact batches so that shallower prefill becomes real savings, and a queue-age controller lowers prefill depth as load rises. On the full HotpotQA set with one A100, Huginn serves 19% more throughput than the fastest uniform-depth setting that meets the same accuracy criterion; on two recurrent OLMo arrival traces, adaptive prefill gains 0.92–1.35 EM over the most accurate fixed-depth controls while meeting a one-second time-to-first-token target.<br>
+  [Paper](https://arxiv.org/abs/2611.07211) · [Project](https://zhixudu.github.io/projects/loopduet/)
 
 - **[LoopFold: Parallelizing Recurrent Depth in Looped Transformers](https://arxiv.org/abs/2610.35556)**<br>
   Feichen Song et al. · *arXiv 2026*<br>
