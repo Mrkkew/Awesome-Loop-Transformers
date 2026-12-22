@@ -11,7 +11,7 @@
 
 <p align="center"><strong><a href="https://arxiv.org/abs/2612.21644">Looped Transformers: From Parameter Efficiency to Inference-Time Scaling</a></strong><br>配套综述 · <a href="https://arxiv.org/pdf/2612.21644">PDF</a> · <a href="#citation">BibTeX</a></p>
 
-<p align="center"><strong><a href="#essential-reading">先读这 8 篇</a></strong> · <a href="#complete-catalog">全部 393 篇论文</a> · <a href="#tutorial">动手教程</a></p>
+<p align="center"><strong><a href="#essential-reading">先读这 8 篇</a></strong> · <a href="#complete-catalog">全部 394 篇论文</a> · <a href="#tutorial">动手教程</a></p>
 
 <p align="center"><sub>10 个研究方向 · 文献更新于 2026-12-16 · <a href="#sources">收录依据</a></sub></p>
 
@@ -91,7 +91,7 @@
 | **[系统与应用（69）](#systems--applications)** | 推理延迟、KV 内存、并行循环，以及代码与工具调用。 |
 | **[循环视觉、扩散与多模态（35）](#looped-vision,-diffusion--multimodal)** | 扩散、视频、视觉语言、检索、机器人与科学成像中的循环深度。 |
 | **[安全与监控（10）](#safety--monitoring)** | 随循环深度变化的越狱风险、潜在计算监控、激活引导与深度稳健对齐。 |
-| **[广义潜在推理（46）](#broader-latent-reasoning)** | 连续思维、隐式 CoT、层次循环、HRM 与 TRM。 |
+| **[广义潜在推理（47）](#broader-latent-reasoning)** | 连续思维、隐式 CoT、层次循环、HRM 与 TRM。 |
 
 <a id="foundations--theory"></a>
 
@@ -2238,6 +2238,16 @@
   Jacob Pfau et al. · *COLM 2024*<br>
   使用语义为空的填充 token 为 Transformer 提供额外计算步，而无需生成语言化推理过程。<br>
   [论文](https://arxiv.org/abs/2404.15758) · [代码](https://github.com/JacobPfau/fillerTokens)
+
+</details>
+
+<details>
+<summary><strong>2023</strong> · 1 篇</summary>
+
+- **[Implicit Chain of Thought Reasoning via Knowledge Distillation](https://arxiv.org/abs/2311.01460)**<br>
+  Yuntian Deng, Kiran Prasad, Roland Fernandez, Paul Smolensky, Vishrav Chaudhary, Stuart Shieber · *arXiv 2023*<br>
+  模拟器通过蒸馏学会逐层预测教师模型生成思维链时的隐藏状态，学生模型据此直接作答。<br>
+  [论文](https://arxiv.org/abs/2311.01460) · [代码](https://github.com/da03/implicit_chain_of_thought)
 
 </details>
 

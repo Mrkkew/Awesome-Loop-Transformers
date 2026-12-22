@@ -319,6 +319,10 @@ export const papers: Paper[] = [
     summary: { en: 'Proves that gradient descent selects a looped, layer-normalized solution implementing one power iteration per attention application.', zh: '证明梯度下降会选择一种带 LayerNorm 的循环解，使每次注意力调用对应一次幂迭代。' }, paper: 'https://arxiv.org/abs/2606.00605'
   },
   {
+    id: '2311.01460', date: '2023-11-02', title: 'Implicit Chain of Thought Reasoning via Knowledge Distillation', authors: 'Yuntian Deng, Kiran Prasad, Roland Fernandez, Paul Smolensky, Vishrav Chaudhary, Stuart Shieber', venue: 'arXiv 2023', category: 'Broader Latent Reasoning', tags: ['implicit-cot', 'knowledge-distillation', 'broader-scope'],
+    summary: { en: 'An emulator learns by distillation to predict the teacher’s hidden states layer by layer, so the student can answer without generating a chain of thought.', zh: '模拟器通过蒸馏学会逐层预测教师模型生成思维链时的隐藏状态，学生模型据此直接作答。' }, paper: 'https://arxiv.org/abs/2311.01460', code: 'https://github.com/da03/implicit_chain_of_thought'
+  },
+  {
     id: '2404.15758', date: '2024-04-24', title: "Let’s Think Dot by Dot: Hidden Computation in Transformer Language Models", authors: 'Jacob Pfau et al.', venue: 'COLM 2024', category: 'Broader Latent Reasoning', tags: ['filler-tokens', 'hidden-computation', 'broader-scope'],
     summary: { en: 'Uses semantically empty filler tokens to expose additional Transformer computation without requiring a verbalized rationale.', zh: '使用语义为空的填充 token 为 Transformer 提供额外计算步，而无需生成语言化推理过程。' }, paper: 'https://arxiv.org/abs/2404.15758', code: 'https://github.com/JacobPfau/fillerTokens'
   },

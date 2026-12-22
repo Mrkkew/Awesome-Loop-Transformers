@@ -11,7 +11,7 @@
 
 <p align="center"><strong><a href="https://arxiv.org/abs/2612.21644">Looped Transformers: From Parameter Efficiency to Inference-Time Scaling</a></strong><br>Companion survey · <a href="https://arxiv.org/pdf/2612.21644">PDF</a> · <a href="#citation">BibTeX</a></p>
 
-<p align="center"><strong><a href="#essential-reading">8 key papers</a></strong> · <a href="#complete-catalog">All 393 papers</a> · <a href="#tutorial">Tutorial</a></p>
+<p align="center"><strong><a href="#essential-reading">8 key papers</a></strong> · <a href="#complete-catalog">All 394 papers</a> · <a href="#tutorial">Tutorial</a></p>
 
 <p align="center"><sub>10 topics · Updated 2026-12-16 · <a href="#sources">Paper sources</a></sub></p>
 
@@ -91,7 +91,7 @@ Choose a topic, then expand a year to see the newest papers first. The [searchab
 | **[Systems & Applications (69)](#systems--applications)** | Serving, KV memory, parallel loops, code, and tool use. |
 | **[Looped Vision, Diffusion & Multimodal (35)](#looped-vision,-diffusion--multimodal)** | Diffusion, video, vision-language, retrieval, robotics, and scientific imaging built on repeated depth. |
 | **[Safety & Monitoring (10)](#safety--monitoring)** | Depth-dependent jailbreaks, latent monitoring, steering, and depth-robust alignment. |
-| **[Broader Latent Reasoning (46)](#broader-latent-reasoning)** | Continuous thoughts, implicit CoT, hierarchical recurrence, HRM, and TRM. |
+| **[Broader Latent Reasoning (47)](#broader-latent-reasoning)** | Continuous thoughts, implicit CoT, hierarchical recurrence, HRM, and TRM. |
 
 <a id="foundations--theory"></a>
 
@@ -2238,6 +2238,16 @@ Choose a topic, then expand a year to see the newest papers first. The [searchab
   Jacob Pfau et al. · *COLM 2024*<br>
   Uses semantically empty filler tokens to expose additional Transformer computation without requiring a verbalized rationale.<br>
   [Paper](https://arxiv.org/abs/2404.15758) · [Code](https://github.com/JacobPfau/fillerTokens)
+
+</details>
+
+<details>
+<summary><strong>2023</strong> · 1 paper</summary>
+
+- **[Implicit Chain of Thought Reasoning via Knowledge Distillation](https://arxiv.org/abs/2311.01460)**<br>
+  Yuntian Deng, Kiran Prasad, Roland Fernandez, Paul Smolensky, Vishrav Chaudhary, Stuart Shieber · *arXiv 2023*<br>
+  An emulator learns by distillation to predict the teacher’s hidden states layer by layer, so the student can answer without generating a chain of thought.<br>
+  [Paper](https://arxiv.org/abs/2311.01460) · [Code](https://github.com/da03/implicit_chain_of_thought)
 
 </details>
 
