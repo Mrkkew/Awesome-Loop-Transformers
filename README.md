@@ -585,7 +585,7 @@ Choose a topic, then expand a year to see the newest papers first. The [searchab
 - **[Looping Beyond Twice: A Scalable Recipe for Looped Mixture-of-Experts](https://arxiv.org/abs/2610.01153)**<br>
   Di He et al. · *arXiv 2026*<br>
   Diagnoses why looped MoE stops paying off past two passes - residual variance growth and expert-selection collapse - then stabilizes recurrence with scaled residual updates, input re-injection, per-loop routers and a looping residual to reach 9-12 stable loops from 100M to 1.7B.<br>
-  [Paper](https://arxiv.org/abs/2610.01153) · [Code](https://github.com/hed-ucas/LOOM)
+  [Paper](https://arxiv.org/abs/2610.01153)
 
 - **[The Surprising Effectiveness of Shared Memory in Looped Transformers](https://arxiv.org/abs/2610.02383)**<br>
   Giovanni Monea et al. · *arXiv 2026*<br>

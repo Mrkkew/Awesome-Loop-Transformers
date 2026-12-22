@@ -772,7 +772,7 @@ export const papers: Paper[] = [
   },
   {
     id: '2610.01153', date: '2026-10-01', title: 'Looping Beyond Twice: A Scalable Recipe for Looped Mixture-of-Experts', authors: 'Di He et al.', venue: 'arXiv 2026', category: 'Architectures & Scaling', tags: ['mixture-of-experts', 'residual-scaling', 'stability', 'scaling'],
-    summary: { en: 'Diagnoses why looped MoE stops paying off past two passes - residual variance growth and expert-selection collapse - then stabilizes recurrence with scaled residual updates, input re-injection, per-loop routers and a looping residual to reach 9-12 stable loops from 100M to 1.7B.', zh: '诊断循环 MoE 在两轮之后收益消失的原因——残差方差随迭代增长与专家选择塌缩，再用残差缩放、输入重注入、逐循环路由器与循环残差加以稳定，在 100M–1.7B 规模上稳定循环 9–12 轮。' }, paper: 'https://arxiv.org/abs/2610.01153', code: 'https://github.com/hed-ucas/LOOM'
+    summary: { en: 'Diagnoses why looped MoE stops paying off past two passes - residual variance growth and expert-selection collapse - then stabilizes recurrence with scaled residual updates, input re-injection, per-loop routers and a looping residual to reach 9-12 stable loops from 100M to 1.7B.', zh: '诊断循环 MoE 在两轮之后收益消失的原因——残差方差随迭代增长与专家选择塌缩，再用残差缩放、输入重注入、逐循环路由器与循环残差加以稳定，在 100M–1.7B 规模上稳定循环 9–12 轮。' }, paper: 'https://arxiv.org/abs/2610.01153'
   },
   {
     id: '2610.01981', date: '2026-10-01', title: 'Universal interpolation for deep residual self-attention networks', authors: 'Sibylle Marcotte, Joan Bruna', venue: 'arXiv 2026', category: 'Foundations & Theory', tags: ['universal-approximation', 'weight-sharing', 'expressivity', 'depth'],

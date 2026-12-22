@@ -585,7 +585,7 @@
 - **[Looping Beyond Twice: A Scalable Recipe for Looped Mixture-of-Experts](https://arxiv.org/abs/2610.01153)**<br>
   Di He et al. · *arXiv 2026*<br>
   诊断循环 MoE 在两轮之后收益消失的原因——残差方差随迭代增长与专家选择塌缩，再用残差缩放、输入重注入、逐循环路由器与循环残差加以稳定，在 100M–1.7B 规模上稳定循环 9–12 轮。<br>
-  [论文](https://arxiv.org/abs/2610.01153) · [代码](https://github.com/hed-ucas/LOOM)
+  [论文](https://arxiv.org/abs/2610.01153)
 
 - **[The Surprising Effectiveness of Shared Memory in Looped Transformers](https://arxiv.org/abs/2610.02383)**<br>
   Giovanni Monea et al. · *arXiv 2026*<br>

@@ -3388,8 +3388,7 @@
         "en": "Diagnoses why looped MoE stops paying off past two passes - residual variance growth and expert-selection collapse - then stabilizes recurrence with scaled residual updates, input re-injection, per-loop routers and a looping residual to reach 9-12 stable loops from 100M to 1.7B.",
         "zh": "诊断循环 MoE 在两轮之后收益消失的原因——残差方差随迭代增长与专家选择塌缩，再用残差缩放、输入重注入、逐循环路由器与循环残差加以稳定，在 100M–1.7B 规模上稳定循环 9–12 轮。"
       },
-      "paper": "https://arxiv.org/abs/2610.01153",
-      "code": "https://github.com/hed-ucas/LOOM"
+      "paper": "https://arxiv.org/abs/2610.01153"
     },
     {
       "id": "2610.01981",
