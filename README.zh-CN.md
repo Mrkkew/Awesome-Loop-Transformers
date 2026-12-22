@@ -2230,7 +2230,7 @@
   [论文](https://arxiv.org/abs/2409.14026)
 
 - **[From Explicit CoT to Implicit CoT: Learning to Internalize CoT Step by Step](https://arxiv.org/abs/2405.14838)**<br>
-  Xuezhi Wang et al. · *arXiv 2024*<br>
+  Yuntian Deng, Yejin Choi, Stuart Shieber · *arXiv 2024*<br>
   在训练中逐步移除显式推理步骤，使其功能被模型内部的隐式计算吸收。<br>
   [论文](https://arxiv.org/abs/2405.14838)
 

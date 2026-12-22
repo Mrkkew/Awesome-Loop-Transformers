@@ -323,7 +323,7 @@ export const papers: Paper[] = [
     summary: { en: 'Uses semantically empty filler tokens to expose additional Transformer computation without requiring a verbalized rationale.', zh: '使用语义为空的填充 token 为 Transformer 提供额外计算步，而无需生成语言化推理过程。' }, paper: 'https://arxiv.org/abs/2404.15758', code: 'https://github.com/JacobPfau/fillerTokens'
   },
   {
-    id: '2405.14838', date: '2024-05-23', title: 'From Explicit CoT to Implicit CoT: Learning to Internalize CoT Step by Step', authors: 'Xuezhi Wang et al.', venue: 'arXiv 2024', category: 'Broader Latent Reasoning', tags: ['implicit-cot', 'internalization', 'broader-scope'],
+    id: '2405.14838', date: '2024-05-23', title: 'From Explicit CoT to Implicit CoT: Learning to Internalize CoT Step by Step', authors: 'Yuntian Deng, Yejin Choi, Stuart Shieber', venue: 'arXiv 2024', category: 'Broader Latent Reasoning', tags: ['implicit-cot', 'internalization', 'broader-scope'],
     summary: { en: 'Progressively removes explicit reasoning steps during training so their function is absorbed into hidden computation.', zh: '在训练中逐步移除显式推理步骤，使其功能被模型内部的隐式计算吸收。' }, paper: 'https://arxiv.org/abs/2405.14838'
   },
   {
