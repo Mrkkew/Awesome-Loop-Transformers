@@ -1529,7 +1529,7 @@ Choose a topic, then expand a year to see the newest papers first. The [searchab
 - **[Not All Loops Cost the Same: Phase-Dependent Depth for Serving Looped Transformers](https://arxiv.org/abs/2611.07211)**<br>
   Zhixu Du, Yuhan Cheng, Hai "Helen" Li, Yiran Chen · *arXiv 2026*<br>
   LoopDuet gives prefilling and decoding separate loop budgets at serving time, without retraining, and keeps decoding depth at the prefill boundary. Its vLLM implementation gathers the tokens that still need recurrence into compact batches so that shallower prefill becomes real savings, and a queue-age controller lowers prefill depth as load rises. On the full HotpotQA set with one A100, Huginn serves 19% more throughput than the fastest uniform-depth setting that meets the same accuracy criterion; on two recurrent OLMo arrival traces, adaptive prefill gains 0.92–1.35 EM over the most accurate fixed-depth controls while meeting a one-second time-to-first-token target.<br>
-  [Paper](https://arxiv.org/abs/2611.07211) · [Project](https://zhixudu.github.io/projects/loopduet/)
+  [Paper](https://arxiv.org/abs/2611.07211) · [Code](https://github.com/ZhixuDu/LoopDuet) · [Project](https://zhixudu.github.io/projects/loopduet/)
 
 - **[LoopFold: Parallelizing Recurrent Depth in Looped Transformers](https://arxiv.org/abs/2610.35556)**<br>
   Feichen Song et al. · *arXiv 2026*<br>

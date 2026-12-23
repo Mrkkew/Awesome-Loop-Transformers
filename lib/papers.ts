@@ -1949,7 +1949,7 @@ export const papers: Paper[] = [
       en: 'LoopDuet gives prefilling and decoding separate loop budgets at serving time, without retraining, and keeps decoding depth at the prefill boundary. Its vLLM implementation gathers the tokens that still need recurrence into compact batches so that shallower prefill becomes real savings, and a queue-age controller lowers prefill depth as load rises. On the full HotpotQA set with one A100, Huginn serves 19% more throughput than the fastest uniform-depth setting that meets the same accuracy criterion; on two recurrent OLMo arrival traces, adaptive prefill gains 0.92–1.35 EM over the most accurate fixed-depth controls while meeting a one-second time-to-first-token target.',
       zh: 'LoopDuet 在服务阶段为预填充和解码分别设定循环深度预算，无需重新训练，并在预填充边界处保持解码深度。其 vLLM 实现把仍需继续递归的 token 聚合成紧凑批次，使较浅的预填充转化为实际节省；队列等待时间控制器随负载调整预填充深度。在单张 A100 上的完整 HotpotQA 实验中，Huginn 在满足相同准确率标准时比最快的统一深度设置吞吐量高 19%；在两条循环 OLMo 请求到达轨迹上，自适应预填充在满足 1 秒首 token 延迟目标的同时，比最准确的固定深度对照高 0.92–1.35 EM。',
     },
-    paper: 'https://arxiv.org/abs/2611.07211', project: 'https://zhixudu.github.io/projects/loopduet/'
+    paper: 'https://arxiv.org/abs/2611.07211', code: 'https://github.com/ZhixuDu/LoopDuet', project: 'https://zhixudu.github.io/projects/loopduet/'
   },
 ];
 
