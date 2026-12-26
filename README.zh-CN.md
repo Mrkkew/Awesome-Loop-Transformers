@@ -389,7 +389,7 @@
 
 - **[Orthogonal Looped Transformer](https://arxiv.org/abs/2612.24410)**<br>
   Zijie Yu, Teng Long, Yue Song · *arXiv 2026*<br>
-  Orthogonal Looped Transformer 约束每次注意力和 MLP 的更新都与进入该分支的隐藏状态正交，让每一圈写的都是当前状态尚未覆盖的方向。在相同训练 token 下，它在 81M–330M 的四个骨架上、4 圈和 8 圈时都降低验证困惑度，11 个下游任务的五样例平均准确率在每个骨架上也有提升；只跑 4 圈就能达到 8 圈基线的困惑度，解码速度快 65–67%。<br>
+  Orthogonal Looped Transformer 约束每次注意力和 MLP 的更新都与进入该分支的隐藏状态正交，让每一圈写的都是当前状态尚未覆盖的方向。在相同训练 token 下，它在 81M–330M 的四个骨架上、4 圈和 8 圈时都降低验证困惑度；8 圈时，11 个下游任务的五样例平均准确率在每个骨架上也有提升；只跑 4 圈就能达到 8 圈基线的困惑度，解码速度快 65–67%。<br>
   [论文](https://arxiv.org/abs/2612.24410)
 
 - **[HelixLoop: Scaling Looped Transformers with Loop Transition Blocks](https://arxiv.org/abs/2612.24497)**<br>

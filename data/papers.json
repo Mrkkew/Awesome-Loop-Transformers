@@ -7259,8 +7259,8 @@
         "throughput"
       ],
       "summary": {
-        "en": "Orthogonal Looped Transformer constrains each attention and MLP update to be orthogonal to the hidden state entering that branch, so every loop writes into directions the current state does not already cover. At matched training tokens it lowers validation perplexity at 4 and 8 loops on four backbones from 81M to 330M parameters and improves mean five-shot accuracy over 11 downstream tasks on every backbone; with 4 loops it matches the perplexity of an 8-loop baseline while decoding 65 to 67% faster.",
-        "zh": "Orthogonal Looped Transformer 约束每次注意力和 MLP 的更新都与进入该分支的隐藏状态正交，让每一圈写的都是当前状态尚未覆盖的方向。在相同训练 token 下，它在 81M–330M 的四个骨架上、4 圈和 8 圈时都降低验证困惑度，11 个下游任务的五样例平均准确率在每个骨架上也有提升；只跑 4 圈就能达到 8 圈基线的困惑度，解码速度快 65–67%。"
+        "en": "Orthogonal Looped Transformer constrains each attention and MLP update to be orthogonal to the hidden state entering that branch, so every loop writes into directions the current state does not already cover. At matched training tokens it lowers validation perplexity at 4 and 8 loops on four backbones from 81M to 330M parameters and at 8 loops it also improves mean five-shot accuracy over 11 downstream tasks on every backbone; with 4 loops it matches the perplexity of an 8-loop baseline while decoding 65 to 67% faster.",
+        "zh": "Orthogonal Looped Transformer 约束每次注意力和 MLP 的更新都与进入该分支的隐藏状态正交，让每一圈写的都是当前状态尚未覆盖的方向。在相同训练 token 下，它在 81M–330M 的四个骨架上、4 圈和 8 圈时都降低验证困惑度；8 圈时，11 个下游任务的五样例平均准确率在每个骨架上也有提升；只跑 4 圈就能达到 8 圈基线的困惑度，解码速度快 65–67%。"
       },
       "paper": "https://arxiv.org/abs/2612.24410"
     },

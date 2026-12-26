@@ -389,7 +389,7 @@ Choose a topic, then expand a year to see the newest papers first. The [searchab
 
 - **[Orthogonal Looped Transformer](https://arxiv.org/abs/2612.24410)**<br>
   Zijie Yu, Teng Long, Yue Song · *arXiv 2026*<br>
-  Orthogonal Looped Transformer constrains each attention and MLP update to be orthogonal to the hidden state entering that branch, so every loop writes into directions the current state does not already cover. At matched training tokens it lowers validation perplexity at 4 and 8 loops on four backbones from 81M to 330M parameters and improves mean five-shot accuracy over 11 downstream tasks on every backbone; with 4 loops it matches the perplexity of an 8-loop baseline while decoding 65 to 67% faster.<br>
+  Orthogonal Looped Transformer constrains each attention and MLP update to be orthogonal to the hidden state entering that branch, so every loop writes into directions the current state does not already cover. At matched training tokens it lowers validation perplexity at 4 and 8 loops on four backbones from 81M to 330M parameters and at 8 loops it also improves mean five-shot accuracy over 11 downstream tasks on every backbone; with 4 loops it matches the perplexity of an 8-loop baseline while decoding 65 to 67% faster.<br>
   [Paper](https://arxiv.org/abs/2612.24410)
 
 - **[HelixLoop: Scaling Looped Transformers with Loop Transition Blocks](https://arxiv.org/abs/2612.24497)**<br>
