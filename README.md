@@ -2232,7 +2232,7 @@ Choose a topic, then expand a year to see the newest papers first. The [searchab
 - **[From Explicit CoT to Implicit CoT: Learning to Internalize CoT Step by Step](https://arxiv.org/abs/2405.14838)**<br>
   Yuntian Deng, Yejin Choi, Stuart Shieber · *arXiv 2024*<br>
   Progressively removes explicit reasoning steps during training so their function is absorbed into hidden computation.<br>
-  [Paper](https://arxiv.org/abs/2405.14838)
+  [Paper](https://arxiv.org/abs/2405.14838) · [Code](https://github.com/da03/Internalize_CoT_Step_by_Step)
 
 - **[Let’s Think Dot by Dot: Hidden Computation in Transformer Language Models](https://arxiv.org/abs/2404.15758)**<br>
   Jacob Pfau et al. · *COLM 2024*<br>
