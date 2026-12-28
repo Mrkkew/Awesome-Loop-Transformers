@@ -328,7 +328,7 @@ export const papers: Paper[] = [
   },
   {
     id: '2405.14838', date: '2024-05-23', title: 'From Explicit CoT to Implicit CoT: Learning to Internalize CoT Step by Step', authors: 'Yuntian Deng, Yejin Choi, Stuart Shieber', venue: 'arXiv 2024', category: 'Broader Latent Reasoning', tags: ['implicit-cot', 'internalization', 'broader-scope'],
-    summary: { en: 'Progressively removes explicit reasoning steps during training so their function is absorbed into hidden computation.', zh: '在训练中逐步移除显式推理步骤，使其功能被模型内部的隐式计算吸收。' }, paper: 'https://arxiv.org/abs/2405.14838'
+    summary: { en: 'Progressively removes explicit reasoning steps during training so their function is absorbed into hidden computation.', zh: '在训练中逐步移除显式推理步骤，使其功能被模型内部的隐式计算吸收。' }, paper: 'https://arxiv.org/abs/2405.14838', code: 'https://github.com/da03/Internalize_CoT_Step_by_Step'
   },
   {
     id: '2409.14026', date: '2024-09-21', title: 'Uncovering Latent Chain of Thought Vectors in Language Models', authors: 'Jason Zhang, Scott Viteri', venue: 'arXiv 2024', category: 'Broader Latent Reasoning', tags: ['steering-vectors', 'latent-cot', 'broader-scope'],

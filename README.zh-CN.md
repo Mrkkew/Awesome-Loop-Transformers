@@ -2232,7 +2232,7 @@
 - **[From Explicit CoT to Implicit CoT: Learning to Internalize CoT Step by Step](https://arxiv.org/abs/2405.14838)**<br>
   Yuntian Deng, Yejin Choi, Stuart Shieber · *arXiv 2024*<br>
   在训练中逐步移除显式推理步骤，使其功能被模型内部的隐式计算吸收。<br>
-  [论文](https://arxiv.org/abs/2405.14838)
+  [论文](https://arxiv.org/abs/2405.14838) · [代码](https://github.com/da03/Internalize_CoT_Step_by_Step)
 
 - **[Let’s Think Dot by Dot: Hidden Computation in Transformer Language Models](https://arxiv.org/abs/2404.15758)**<br>
   Jacob Pfau et al. · *COLM 2024*<br>
