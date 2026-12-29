@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "Awesome Loop Transformers",
   "repository": "https://github.com/Mrkkew/Awesome-Loop-Transformers",
-  "lastUpdated": "2026-12-16",
+  "lastUpdated": "2026-12-28",
   "scope": {
     "core": "Looped, recursive, and recurrent-depth Transformer research, including direct theory, analysis, systems, and applications.",
     "broader": "A selective track of latent-reasoning work that performs multi-step computation in learned hidden states without necessarily using a looped Transformer."
@@ -50,10 +50,10 @@
     }
   ],
   "counts": {
-    "total": 394,
-    "from2024": 388,
-    "coreFrom2024": 342,
-    "broaderFrom2024": 46
+    "total": 443,
+    "from2024": 437,
+    "coreFrom2024": 387,
+    "broaderFrom2024": 50
   },
   "papers": [
     {
@@ -7454,6 +7454,911 @@
         "zh": "作者把神经元级攻击推广到循环语言模型：构造跨循环聚合的「共享安全模板」，即一小组与拒绝有关的安全神经元，用它分别在神经元、层和循环三个层面分析安全性。只动 0.8% 的 MLP 神经元就能把攻击成功率做到约 82%；而且尽管参数共享，多数被测模型的安全神经元在各循环间差别很大，靠后的循环还能在早期循环被干预后把拒绝行为恢复回来。针对第一圈下手可以绕开这种恢复，在五组配置中的四组把攻击成功率提高 35.9 到 57.7 个百分点；采用 re-read 设计的模型更稳定。"
       },
       "paper": "https://arxiv.org/abs/2612.26922"
+    },
+    {
+      "id": "2612.28061",
+      "date": "2026-12-17",
+      "title": "GenLoop: Adaptive Looped Diffusion Transformer for Video Generation",
+      "authors": "Shuyao Shang et al.",
+      "venue": "arXiv 2026",
+      "category": "Looped Vision, Diffusion & Multimodal",
+      "tags": [
+        "video-generation",
+        "loop-routing",
+        "distillation"
+      ],
+      "summary": {
+        "en": "GenLoop trains a video diffusion Transformer to denoise at several exit depths. A router uses the current video representation and the history of earlier denoising steps to choose how often to repeat the shared block at each step.",
+        "zh": "GenLoop 先用蒸馏让视频扩散模型在不同循环深度都能去噪。生成时，路由器结合当前视频表征和此前的去噪过程，逐步决定共享模块要执行几次。"
+      },
+      "paper": "https://arxiv.org/abs/2612.28061"
+    },
+    {
+      "id": "2612.28220",
+      "date": "2026-12-17",
+      "title": "SelfLoop-RL: Separating Accuracy Gains from Token Savings in Looped Language Models",
+      "authors": "Ming Xu et al.",
+      "venue": "arXiv 2026",
+      "category": "Training & Analysis",
+      "tags": [
+        "reinforcement-learning",
+        "ouro",
+        "token-budget"
+      ],
+      "summary": {
+        "en": "SelfLoop-RL rewards shorter correct solutions at a fixed loop count. On MATH-500 with a 4,096-token budget, 390 problems accounted for 72% of the tokens Ouro-2.6B saved. Almost all of the accuracy gain came from the other 110.",
+        "zh": "SelfLoop-RL 在循环次数固定时奖励更短的正确解答。在 MATH-500 上，每题最多生成 4,096 个 token 时，Ouro-2.6B 省下的 token 有 72% 来自其中 390 道题，准确率的提升则几乎都来自另外 110 道题。"
+      },
+      "paper": "https://arxiv.org/abs/2612.28220",
+      "code": "https://github.com/shibing624/selfloop-rl"
+    },
+    {
+      "id": "2612.28420",
+      "date": "2026-12-17",
+      "title": "OptLoop: Joint Step-and-Loop Allocation for Looped Diffusion Transformers",
+      "authors": "Jin Li, Yueye Yang, Tao Chen, Saikun Sun, Chenhui Wu",
+      "venue": "arXiv 2026",
+      "category": "Looped Vision, Diffusion & Multimodal",
+      "tags": [
+        "diffusion",
+        "inference-scheduling",
+        "adaptive-depth"
+      ],
+      "summary": {
+        "en": "OptLoop profiles the cost and error of two ways to accelerate a looped diffusion Transformer. Its offline schedule chooses when to reuse a previous velocity estimate and how many times to run the shared block on the remaining steps.",
+        "zh": "扩散采样既可以沿用上一步的速度估计，也可以少跑几轮共享模块。OptLoop 先测量两种做法的耗时和误差，再离线求出哪些步可以跳过、保留的每一步该循环几次。"
+      },
+      "paper": "https://arxiv.org/abs/2612.28420"
+    },
+    {
+      "id": "2612.30129",
+      "date": "2026-12-18",
+      "title": "Depth Is a Privacy Surface: Auditing, Unlearning, and Controlling Privacy in Looped Language Models",
+      "authors": "Mingchen Li, Xufeng Yang, Zifan Peng",
+      "venue": "arXiv 2026",
+      "category": "Safety & Monitoring",
+      "tags": [
+        "privacy",
+        "unlearning",
+        "early-exit"
+      ],
+      "summary": {
+        "en": "On 273 risky prompts, early exit led Ouro to answer 14 to 37 requests it would have refused at full depth. The count varied with model size and scoring method but fell to at most two when flagged prompts ran to full depth.",
+        "zh": "研究者用 273 条高风险请求测试 Ouro。开启提前退出后，有 14 至 37 条原本会被拒绝的请求得到了回答，具体数量随模型大小和拒答判定方式而异。对检测器标记的请求执行全部轮次后，这类情况最多只剩两条。"
+      },
+      "paper": "https://arxiv.org/abs/2612.30129",
+      "code": "https://github.com/FatShion-FTD/Depth-Is-a-Privacy-Surface"
+    },
+    {
+      "id": "2612.31836",
+      "date": "2026-12-19",
+      "title": "Latent-R1: Learning Efficient Hybrid Reasoning with Discrete Latent Codes",
+      "authors": "Minghan Wang et al.",
+      "venue": "arXiv 2026",
+      "category": "Broader Latent Reasoning",
+      "tags": [
+        "discrete-latents",
+        "hybrid-reasoning",
+        "autoregressive"
+      ],
+      "summary": {
+        "en": "Latent-R1 learns a vocabulary of discrete codes for intermediate reasoning. The model can interleave these codes with ordinary text during autoregressive generation, so a single solution can compress some steps and spell out others.",
+        "zh": "Latent-R1 把部分中间推理压缩成离散编码。模型在同一条解答里可以交替生成编码和文字，既能简写部分步骤，也能用自然语言展开其他步骤。"
+      },
+      "paper": "https://arxiv.org/abs/2612.31836"
+    },
+    {
+      "id": "2612.32117",
+      "date": "2026-12-19",
+      "title": "Loop.xpu: Efficient Looped Language Model Inference on Heterogeneous Mobile SoCs",
+      "authors": "Hailong Zou et al.",
+      "venue": "arXiv 2026",
+      "category": "Systems & Applications",
+      "tags": [
+        "mobile-inference",
+        "speculative-decoding",
+        "kv-cache"
+      ],
+      "summary": {
+        "en": "On a phone, verifying more draft tokens can make each decoding step slower. Loop.xpu adjusts the draft budget to measured NPU costs and recent verification results, shares memory across branches, and uses the GPU to rank cache blocks for sparse attention.",
+        "zh": "在手机上，一次验证更多草稿 token 也会提高单步开销。Loop.xpu 结合 NPU 的实际耗时和近期验证结果调整草稿长度，让多条分支共用内存，并用 GPU 为稀疏注意力筛选 KV 缓存块。"
+      },
+      "paper": "https://arxiv.org/abs/2612.32117"
+    },
+    {
+      "id": "2612.32176",
+      "date": "2026-12-19",
+      "title": "DISA: A Depth-Indexed Safety Audit for Looped Language Models",
+      "authors": "Zesheng Shi, Yuxuan Zhou",
+      "venue": "arXiv 2026",
+      "category": "Safety & Monitoring",
+      "tags": [
+        "safety-monitoring",
+        "probing",
+        "recurrent-depth"
+      ],
+      "summary": {
+        "en": "DISA tracks refusal signals across passes in three families of looped models. In one experiment, an intervention made refusal more likely given a fixed response prefix, yet the model produced more unsafe answers when generating freely.",
+        "zh": "DISA 在三类循环模型中逐轮追踪拒答信号。一次干预后，给定相同的回复前缀时，模型更倾向于拒答，但让它自行生成完整回复时，不安全的回答反而增多了。"
+      },
+      "paper": "https://arxiv.org/abs/2612.32176"
+    },
+    {
+      "id": "2612.32260",
+      "date": "2026-12-19",
+      "title": "Depth-Shallow Alignment: Diagnosing Safety Blind Spots in Recurrent-Depth Models",
+      "authors": "Zesheng Shi, Yuxuan Zhou",
+      "venue": "arXiv 2026",
+      "category": "Safety & Monitoring",
+      "tags": [
+        "alignment",
+        "dpo",
+        "variable-depth"
+      ],
+      "summary": {
+        "en": "Preference training at selected depths can leave the first exit poorly aligned. LoopSafeDPO combines preference and response-level supervision at every depth and evaluates both unsafe answers and refusals of benign requests.",
+        "zh": "只在部分深度做偏好训练，最浅的出口仍容易给出不安全的回答。LoopSafeDPO 在每一轮都引入偏好学习和整段回复的安全监督，同时考察模型是否会回答危险请求，或误拒正常请求。"
+      },
+      "paper": "https://arxiv.org/abs/2612.32260"
+    },
+    {
+      "id": "2612.32448",
+      "date": "2026-12-19",
+      "title": "Reasoning under a cover text: the \"last-loop\" memory of a looped transformer can make its chain of thought silent about its computation",
+      "authors": "Marine Cases-Thomas",
+      "venue": "arXiv 2026",
+      "category": "Safety & Monitoring",
+      "tags": [
+        "kv-cache",
+        "chain-of-thought",
+        "interpretability"
+      ],
+      "summary": {
+        "en": "In a modified Dory model, each new token reads the final loop states of previous tokens. On arithmetic programs, intermediate values remain recoverable from those states even when the model must emit an unrelated passage.",
+        "zh": "改造后的 Dory 让每个新 token 读取此前各位置最后一轮的状态。即使要求模型输出一段与算术题无关的文字，研究者仍能从这些位置的隐状态中读出中间计算结果。"
+      },
+      "paper": "https://arxiv.org/abs/2612.32448"
+    },
+    {
+      "id": "2612.32628",
+      "date": "2026-12-19",
+      "title": "Beyond Recursion Depth: Understanding and Learning Update Strength in Token-Routed Recursive Transformers",
+      "authors": "Yihao Fang, Boxing Chen",
+      "venue": "arXiv 2026",
+      "category": "Adaptive Compute",
+      "tags": [
+        "mixture-of-recursions",
+        "residual-gating",
+        "token-routing"
+      ],
+      "summary": {
+        "en": "Routing determines how often a token revisits a layer. The authors add residual gates to control how far each visit moves its representation. Starting the extra passes at the identity improves validation loss over full updates in their Mixture-of-Recursions experiments.",
+        "zh": "在 Mixture-of-Recursions 中，路由器决定每个 token 回到共享层几次，新增的残差门则决定每次更新多大。让额外轮次从恒等映射开始学习，比每轮都做全量更新得到更低的验证损失。"
+      },
+      "paper": "https://arxiv.org/abs/2612.32628"
+    },
+    {
+      "id": "2612.33003",
+      "date": "2026-12-20",
+      "title": "Expanding Language Models: An Alternative Path for Test-Time Scaling",
+      "authors": "Siddhartha Datta, Ashton Anderson, Richard Zemel",
+      "venue": "arXiv 2026",
+      "category": "Adaptive Compute",
+      "tags": [
+        "adaptive-depth",
+        "routing",
+        "weight-generation"
+      ],
+      "summary": {
+        "en": "Expanding Language Models add a shared layer that generates weights for extra computation between existing layers. A router decides how often each token revisits this module, so successive updates can use different weights.",
+        "zh": "模型在原有层之间插入一个共享模块，由它生成额外计算层的权重。路由器决定每个 token 要调用几次这个模块，因此不同轮次可以用不同的权重更新表征。"
+      },
+      "paper": "https://arxiv.org/abs/2612.33003"
+    },
+    {
+      "id": "2612.33353",
+      "date": "2026-12-20",
+      "title": "Pipelining the Loop Lattice: Exact Block-Speculative Decoding for Looped Language Models",
+      "authors": "Runguo Li, Zixiang Ni",
+      "venue": "arXiv 2026",
+      "category": "Systems & Applications",
+      "tags": [
+        "speculative-decoding",
+        "pipelining",
+        "ouro"
+      ],
+      "summary": {
+        "en": "LoopLattice overlaps drafting with verification across loop depths. Intermediate stages can correct tentative tokens, but only the final stage commits them in order. In exact arithmetic this preserves the output of greedy decoding.",
+        "zh": "LoopLattice 让浅层起草和深层验证并行进行。中间各轮可以修订候选 token，只有最后一轮按顺序确认输出。在精确算术下，这样得到的序列与逐个 token 贪心解码一致。"
+      },
+      "paper": "https://arxiv.org/abs/2612.33353"
+    },
+    {
+      "id": "2612.33405",
+      "date": "2026-12-20",
+      "title": "When Looping Breaks Benign Overfitting: Spectral Sharpening and Statistical Overthinking in Looped Transformers",
+      "authors": "Haonan Xiao, Chunlin Li",
+      "venue": "arXiv 2026",
+      "category": "Foundations & Theory",
+      "tags": [
+        "overthinking",
+        "in-context-learning",
+        "generalization"
+      ],
+      "summary": {
+        "en": "Even a stable recurrent state can yield worse predictions with more loops. In linear in-context regression, the authors show how training at two passes can suppress weak spectral directions that would otherwise absorb label noise at greater test depth.",
+        "zh": "循环状态保持稳定，增加推理轮数却仍可能让预测变差。在线性上下文回归中，作者证明，训练时循环两轮可能抑制协方差矩阵中小特征值对应的方向。测试时继续循环，模型便更容易拟合标签噪声。"
+      },
+      "paper": "https://arxiv.org/abs/2612.33405",
+      "code": "https://github.com/haonan-xiao/looped-overthinking"
+    },
+    {
+      "id": "2612.33832",
+      "date": "2026-12-21",
+      "title": "Learning When to Stop: Adaptive Depth for Spatial Gene Expression Prediction from Histology",
+      "authors": "Koushik Howlader, Tirtho Roy, Md Tauhidul Islam, Wei Le",
+      "venue": "arXiv 2026",
+      "category": "Looped Vision, Diffusion & Multimodal",
+      "tags": [
+        "histology",
+        "adaptive-depth",
+        "spatial-attention"
+      ],
+      "summary": {
+        "en": "ADePT predicts gene expression from tissue images by repeatedly combining local features with a summary of the slide. A spot can stop updating while its representation remains available to neighboring spots that need more passes.",
+        "zh": "ADePT 用共享的 Transformer 模块反复融合邻近区域的特征和整张病理切片的信息，预测各位置的基因表达。某个位置停止更新后，仍在计算的邻居可以继续读取它的表征。"
+      },
+      "paper": "https://arxiv.org/abs/2612.33832"
+    },
+    {
+      "id": "2612.34239",
+      "date": "2026-12-21",
+      "title": "Where Does Capability Go? Decomposing the Cost of Compressing LLMs into Recurrent-Depth Students",
+      "authors": "Da-Yi Wu, Xuyang Wu",
+      "venue": "arXiv 2026",
+      "category": "Training & Analysis",
+      "tags": [
+        "distillation",
+        "compression",
+        "weight-sharing"
+      ],
+      "summary": {
+        "en": "Progressive Fold Compression turns a group of Qwen3 middle layers into a recurrent block. A sequence of controlled comparisons separates the effects of distillation, fewer stored parameters, and fewer layer evaluations on the student's performance.",
+        "zh": "作者将 Qwen3 的部分中间层折叠成循环模块。通过逐项改变训练方法、参数共享方式和实际执行的层数，分别估计蒸馏、参数压缩和深度缩减造成的性能损失。"
+      },
+      "paper": "https://arxiv.org/abs/2612.34239"
+    },
+    {
+      "id": "2612.34918",
+      "date": "2026-12-21",
+      "title": "Enabling DRAM- and Energy-Efficient Pipelined Self-Speculative Decoding of Looped Transformers on an Edge GPU",
+      "authors": "Stef Cuyckens, Robin Geens, Chao Fang, Marian Verhelst",
+      "venue": "arXiv 2026",
+      "category": "Systems & Applications",
+      "tags": [
+        "shared-kv",
+        "edge-inference",
+        "speculative-decoding"
+      ],
+      "summary": {
+        "en": "Sharing weights across loops still leaves a separate KV cache for each pass. The authors fine-tune four models to use one cache, then measure how selective cache reads and energy-aware drafting affect memory demand and energy per accepted token on a Jetson AGX Thor.",
+        "zh": "共享权重后，各轮单独保存的 KV 缓存仍会占用大量内存。作者微调四个模型，让各轮共用一份缓存，再在 Jetson AGX Thor 上测量选择性读取和按能耗调整草稿长度能节省多少内存与电量。"
+      },
+      "paper": "https://arxiv.org/abs/2612.34918"
+    },
+    {
+      "id": "2612.35043",
+      "date": "2026-12-21",
+      "title": "The Depth Tax: How Looped Language Models Spend Recurrence Across Languages",
+      "authors": "Harshitha Chollangi, Sri Surya Sameer Vaddhiparthy, SVSLN Surya Suhas Vaddhiparthy",
+      "venue": "arXiv 2026",
+      "category": "Adaptive Compute",
+      "tags": [
+        "multilingual",
+        "early-exit",
+        "calibration"
+      ],
+      "summary": {
+        "en": "In a study of 29 languages, Huginn reached 90% of its full reduction in prediction loss after six passes in English but needed twelve in Zulu. Language-specific exit thresholds narrowed the gap between language groups.",
+        "zh": "作者比较了 Huginn 在 29 种语言上的表现。以跑满 32 轮时预测损失的总降幅为基准，英语到第 6 轮就达到九成，祖鲁语则要到第 12 轮。按语言分别校准退出阈值可以缩小这种收益差距。"
+      },
+      "paper": "https://arxiv.org/abs/2612.35043"
+    },
+    {
+      "id": "2612.35102",
+      "date": "2026-12-21",
+      "title": "Post-Training Loops Work in Hybrid LLMs",
+      "authors": "Binghui Xie et al.",
+      "venue": "arXiv 2026",
+      "category": "Architectures & Scaling",
+      "tags": [
+        "post-training",
+        "hybrid-models",
+        "layer-looping"
+      ],
+      "summary": {
+        "en": "A gate connects two passes through the middle layers of pretrained hybrid models while the outer layers stay frozen. At a fixed length of 1,024 thinking tokens, the two-pass models solve more math and science problems than matched single-pass models.",
+        "zh": "作者冻结两个预训练混合模型的首尾层，让中间层连续执行两次，并用门控控制两轮之间传递的信息。在思考长度同为 1,024 个 token 时，两轮模型能答对更多数学和科学问题。"
+      },
+      "paper": "https://arxiv.org/abs/2612.35102"
+    },
+    {
+      "id": "2612.35476",
+      "date": "2026-12-21",
+      "title": "When the Model Holds the Scalpel: Breaking and Locking LLM Alignment in Weight Space",
+      "authors": "Baiyang Dai, Yuanda Xu",
+      "venue": "arXiv 2026",
+      "category": "Safety & Monitoring",
+      "tags": [
+        "safety",
+        "weight-sharing",
+        "recurrent-depth"
+      ],
+      "summary": {
+        "en": "The authors compare the effects of weight edits on safety alignment in conventional and looped Transformers. On two looped models, the effects of changing a shared block accumulate as the number of passes increases, making evaluation at a single depth incomplete.",
+        "zh": "作者对比了权重变化对普通模型和循环模型安全行为的影响。在受测的两个循环模型上，同一处权重变化的影响会随共享模块反复执行而累积，只测一个深度容易漏掉这种差异。"
+      },
+      "paper": "https://arxiv.org/abs/2612.35476",
+      "code": "https://github.com/xuyd16shenqi/wsp-safety"
+    },
+    {
+      "id": "2612.35519",
+      "date": "2026-12-21",
+      "title": "OmegaLoop: Towards Scalable Deep Looping in Language Models",
+      "authors": "Jingbo Zhou et al.",
+      "venue": "arXiv 2026",
+      "category": "Architectures & Scaling",
+      "tags": [
+        "cross-loop-residuals",
+        "moe",
+        "speculative-decoding"
+      ],
+      "summary": {
+        "en": "OmegaLoop extends the residual stream across passes and trains several loop depths in each batch. Its decoder uses shallow passes to check proposed tokens early, so the next draft can incorporate corrections before the deepest pass finishes.",
+        "zh": "OmegaLoop 将残差连接延伸到相邻循环之间，并在每个训练批次监督多个深度。解码时，浅层循环先检查候选 token，后续起草时就能用上浅层的验证结果。"
+      },
+      "paper": "https://arxiv.org/abs/2612.35519"
+    },
+    {
+      "id": "2612.36998",
+      "date": "2026-12-22",
+      "title": "Looping Can Improve LLM Self-Assessment",
+      "authors": "Shiyu Ni, Minghao Tang, Sunhao Dai, Jiafeng Guo, Keping Bi",
+      "venue": "arXiv 2026",
+      "category": "Training & Analysis",
+      "tags": [
+        "calibration",
+        "confidence",
+        "recurrent-depth"
+      ],
+      "summary": {
+        "en": "The authors vary recurrent depth and the length of written reasoning separately in Inkling 2 Mini. Extra passes tend to lower confidence on wrong answers, whereas longer written explanations can raise confidence on both right and wrong answers.",
+        "zh": "作者分别改变 Inkling 2 Mini 的循环深度和文字推理长度。多跑几轮主要会降低模型对错误答案的置信度，而把推理过程写得更长，可能让模型对正确和错误答案都更有把握。"
+      },
+      "paper": "https://arxiv.org/abs/2612.36998",
+      "code": "https://github.com/Trustworthy-Information-Access/LoopConf"
+    },
+    {
+      "id": "2612.37273",
+      "date": "2026-12-22",
+      "title": "LatentTrack: Structured Latent Reasoning for Embodied Visual Tracking",
+      "authors": "Yuan Tang, Kaiwen Zhang, Chonglin Sun, Haibo Yang",
+      "venue": "arXiv 2026",
+      "category": "Broader Latent Reasoning",
+      "tags": [
+        "visual-tracking",
+        "latent-cot",
+        "embodied-reasoning"
+      ],
+      "summary": {
+        "en": "LatentTrack represents the scene, target history, tracking progress, and action choice with four successive hidden states. Feeding each state back into the model lets a robot predict a path without generating a textual account of every decision.",
+        "zh": "LatentTrack 用四个依次生成的隐状态分别表示场景、目标历史、跟踪进度和动作选择。每一步的状态都反馈给模型，机器人据此预测行进路线，省去逐步生成文字说明的开销。"
+      },
+      "paper": "https://arxiv.org/abs/2612.37273",
+      "project": "https://tangyuan96.github.io/LatentTrack_project_page/"
+    },
+    {
+      "id": "2612.37545",
+      "date": "2026-12-22",
+      "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
+      "authors": "Andrea Miele et al.",
+      "venue": "arXiv 2026",
+      "category": "Architectures & Scaling",
+      "tags": [
+        "diffusion-lm",
+        "layer-looping",
+        "self-conditioning"
+      ],
+      "summary": {
+        "en": "Basil separates two kinds of repetition in a block diffusion language model. Within a denoising step it reuses the middle Transformer layers. Between steps it feeds back an earlier prediction to refine the same block of 32 tokens.",
+        "zh": "Basil 在两个层面复用计算。每个去噪步内，它反复执行中间的 Transformer 层。相邻去噪步之间，它又把前一步的预测作为条件，继续修正同一组 32 个 token。"
+      },
+      "paper": "https://arxiv.org/abs/2612.37545",
+      "code": "https://github.com/Rhine-AI-Lab/basil",
+      "project": "https://basil.rhinelab.ai/"
+    },
+    {
+      "id": "2612.37755",
+      "date": "2026-12-22",
+      "title": "ConvNets Beat Transformers in Parameter-Matched Looped Vision Models",
+      "authors": "Chaohao Yang, Jin Hong Moon, Anand Bhattad",
+      "venue": "arXiv 2026",
+      "category": "Looped Vision, Diffusion & Multimodal",
+      "tags": [
+        "looped-vit",
+        "convolution",
+        "weight-sharing"
+      ],
+      "summary": {
+        "en": "The authors compare looped vision Transformers with a ConvNeXt that reuses local filters to expand its receptive field. With similar parameter counts, the convolutional model achieves higher ImageNet-1K accuracy at each of the six tested pass counts.",
+        "zh": "作者将循环视觉 Transformer 与反复使用局部卷积核、逐轮扩大感受野的 ConvNeXt 对照。在参数量相近时，从一轮到六轮，卷积模型在 ImageNet-1K 上的准确率都更高。"
+      },
+      "paper": "https://arxiv.org/abs/2612.37755",
+      "project": "https://looped-convnext.github.io/",
+      "code": "https://github.com/LouisCroix/looped-convnext"
+    },
+    {
+      "id": "2612.40766",
+      "date": "2026-12-22",
+      "title": "Loop or Ask? Where Decision Models Should Spend Extra Compute",
+      "authors": "Peize Ding",
+      "venue": "arXiv 2026",
+      "category": "Latent Reasoning",
+      "tags": [
+        "decision-models",
+        "composition",
+        "test-time-compute"
+      ],
+      "summary": {
+        "en": "The study separates retrieving facts from combining them in decision tasks. Extra loops help models read individual facts, but the gains shrink or disappear on tasks that require applying priority rules or planning a route.",
+        "zh": "作者分别测试决策所需的两种能力，即读出单条事实和组合多条事实。增加循环次数能明显改善第一步，但遇到要按优先级判断或规划路线的问题，继续加深的收益就很有限。"
+      },
+      "paper": "https://arxiv.org/abs/2612.40766"
+    },
+    {
+      "id": "2612.38452",
+      "date": "2026-12-23",
+      "title": "What the logit lens shows about continuous thoughts, and what it misses",
+      "authors": "Mohamed Amine Merzouk, Adam Oberman",
+      "venue": "arXiv 2026",
+      "category": "Broader Latent Reasoning",
+      "tags": [
+        "interpretability",
+        "logit-lens",
+        "continuous-thought"
+      ],
+      "summary": {
+        "en": "Swapping hidden states between arithmetic problems tests whether a model actually uses the number decoded by the logit lens. In CODI, editing only the directions that the lens reads can change the decoded number while leaving the answer intact.",
+        "zh": "把两道算术题的隐状态互换，可以检验模型是否真的用到了 logit lens 读出的数字。在 CODI 上，只修改这个探针读取的方向，有时能改变读数，却不影响最终答案。"
+      },
+      "paper": "https://arxiv.org/abs/2612.38452"
+    },
+    {
+      "id": "2612.38583",
+      "date": "2026-12-23",
+      "title": "Reversal Blocking: Which Steps Must Stay in a Transformer's Chain of Thought?",
+      "authors": "Boxuan Jiang et al.",
+      "venue": "arXiv 2026",
+      "category": "Latent Reasoning",
+      "tags": [
+        "composition",
+        "chain-of-thought",
+        "arithmetic"
+      ],
+      "summary": {
+        "en": "Reversing the order of a lookup and an addition reveals which intermediate results another pass can use. In the looped models examined, a correct sum may become available too late for the next operation, even when the model can chain several lookups internally.",
+        "zh": "交换查表和加法的顺序，就能检验下一轮能否接着使用上一步的结果。受测循环模型可以在内部连续查表，却可能到最后才算出正确的和，来不及把它交给后续运算。"
+      },
+      "paper": "https://arxiv.org/abs/2612.38583",
+      "code": "https://github.com/smart-pigsy/reversal-blocking-cot"
+    },
+    {
+      "id": "2612.38614",
+      "date": "2026-12-23",
+      "title": "LoopSlice-CIM: Cross-Loop Incremental Compute-in-Memory for Looped LLMs",
+      "authors": "Junyi Chen",
+      "venue": "arXiv 2026",
+      "category": "Systems & Applications",
+      "tags": [
+        "compute-in-memory",
+        "activation-reuse",
+        "edge-inference"
+      ],
+      "summary": {
+        "en": "LoopSlice-CIM exploits small changes in activations between passes to reduce weight transfers in a simulated compute-in-memory accelerator. When the changes are large, it switches to an exact column-wise update instead of reusing approximate low-bit results.",
+        "zh": "LoopSlice-CIM 在存内计算加速器的仿真中，利用相邻循环的激活差异减少权重搬运。当状态变化较大时，模拟器改用精确的逐列增量计算，避免复用低位近似结果引入误差。"
+      },
+      "paper": "https://arxiv.org/abs/2612.38614"
+    },
+    {
+      "id": "2612.39444",
+      "date": "2026-12-23",
+      "title": "Where to Place a Rank-One Update in a Frozen Looped Language Model",
+      "authors": "Haoyuan Zhu, Jie Zhang",
+      "venue": "arXiv 2026",
+      "category": "Training & Analysis",
+      "tags": [
+        "low-rank-adaptation",
+        "ouro",
+        "intervention"
+      ],
+      "summary": {
+        "en": "With Ouro-1.4B frozen, a rank-one update between passes took longer to train than an equal-sized update just before readout. On 1,000 held-out addition problems, the two placements averaged 90.33% and 81.73% exact match under teacher forcing.",
+        "zh": "冻结 Ouro-1.4B 后，作者分别在两轮之间和最终读出前训练同样大小的秩一更新。在 1,000 道未参与训练的加法题上，给定正确前缀时，两种方案的平均精确匹配率分别为 90.33% 和 81.73%，前者训练更耗时。"
+      },
+      "paper": "https://arxiv.org/abs/2612.39444"
+    },
+    {
+      "id": "2612.39531",
+      "date": "2026-12-23",
+      "title": "ChromaMirrorHub and CycleARC: Geometric, Chromatic, and Forward-Inverse Inductive Biases for Pure-Scratch Visual Abstract Reasoning",
+      "authors": "Harish Santhanalakshmi Ganesan",
+      "venue": "arXiv 2026",
+      "category": "Looped Vision, Diffusion & Multimodal",
+      "tags": [
+        "arc-agi",
+        "visual-reasoning",
+        "weight-sharing"
+      ],
+      "summary": {
+        "en": "A four-block Transformer core runs three times over grid examples and a query. CycleARC trains the same weights to predict outputs from inputs and to reconstruct inputs from outputs, giving the model a second way to check a proposed grid.",
+        "zh": "在 ARC 网格推理中，示例和待解题目经过同一组四个 Transformer 模块，连续处理三轮。CycleARC 用同一套权重学习从输入推导输出和从输出还原输入，让模型能反向核对候选答案。"
+      },
+      "paper": "https://arxiv.org/abs/2612.39531",
+      "code": "https://github.com/harishsg993010/chromamirror-arc"
+    },
+    {
+      "id": "2612.39586",
+      "date": "2026-12-23",
+      "title": "Improving Speech Recognition with Deep Cross-Layer Attention and Encoder Looping",
+      "authors": "Amit Kumar Singh Yadav, Kratika Bhagtani, Robert Xu",
+      "venue": "arXiv 2026",
+      "category": "Systems & Applications",
+      "tags": [
+        "speech-recognition",
+        "encoder-looping",
+        "adaptive-depth"
+      ],
+      "summary": {
+        "en": "The authors give later speech encoder blocks access to earlier acoustic features and repeat the final blocks when predictions are uncertain. Their tests separate the effects of recovering acoustic detail and spending more depth on difficult speech.",
+        "zh": "语音编码器的后几层可以通过跨层注意力取回早期声学特征，在预测不确定时还会再执行一次。作者分别考察这两种做法对远场和嘈杂环境下语音识别的影响。"
+      },
+      "paper": "https://arxiv.org/abs/2612.39586",
+      "code": "https://github.com/aksy1999/speech-dca-loop"
+    },
+    {
+      "id": "2612.39608",
+      "date": "2026-12-23",
+      "title": "Polyphase Looped Language Models",
+      "authors": "Zekun Wang et al.",
+      "venue": "arXiv 2026",
+      "category": "Architectures & Scaling",
+      "tags": [
+        "latent-states",
+        "pretraining",
+        "readout"
+      ],
+      "summary": {
+        "en": "A polyphase model uses phase embeddings to construct several nearby versions of the state reached by a shared loop. It decodes them in parallel and trains on their average next-token distribution, avoiding an independent loop run for each alternative.",
+        "zh": "模型用相位嵌入在循环结束的隐状态附近构造多个候选状态，并行读出各自的下一词分布，再用平均分布训练。多个候选状态因此可以共用同一段循环计算。"
+      },
+      "paper": "https://arxiv.org/abs/2612.39608",
+      "code": "https://github.com/ndrsn0208/Polyphase-Looped-Language-Models"
+    },
+    {
+      "id": "2612.39723",
+      "date": "2026-12-23",
+      "title": "Marlin: Recurrent KV Memory for Looped Language Models",
+      "authors": "Konstantinos Sarantinos, Gregory Sarantinos",
+      "venue": "arXiv 2026",
+      "category": "Latent Reasoning",
+      "tags": [
+        "kv-memory",
+        "multi-hop-reasoning",
+        "latent-states"
+      ],
+      "summary": {
+        "en": "Marlin projects a hidden state onto a weighted mixture of token embeddings and stores it in prefix KV slots for later passes. On two-hop questions, replacing the stored intermediate entity lets the authors test whether the next pass actually uses it.",
+        "zh": "Marlin 把隐状态投影成若干 token 嵌入的加权组合，写入前缀的 KV 缓存，供后续循环读取。在两跳问答中，作者通过替换缓存里的中间实体，检验下一轮是否真的用到了它。"
+      },
+      "paper": "https://arxiv.org/abs/2612.39723",
+      "code": "https://github.com/simeronAI/marlin"
+    },
+    {
+      "id": "2612.40640",
+      "date": "2026-12-24",
+      "title": "ACE Music v1 Flash: Loop Is All You Need for SOTA Music Generation",
+      "authors": "Junmin Gong et al.",
+      "venue": "arXiv 2026",
+      "category": "Systems & Applications",
+      "tags": [
+        "music-generation",
+        "layer-sharing",
+        "variable-depth"
+      ],
+      "summary": {
+        "en": "ACE Music reuses eight middle Transformer layers while predicting a song plan and semantic audio tokens. Training with variable loop counts lets the same checkpoint run the shared layers once, twice, or three times before a separate model renders the audio.",
+        "zh": "ACE Music 在生成歌曲结构和语义音频 token 时复用中间八层 Transformer。训练时改变循环次数，让同一份模型权重支持一到三轮计算，之后再由独立的生成模型合成音频。"
+      },
+      "paper": "https://arxiv.org/abs/2612.40640",
+      "code": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+      "project": "https://acemusic.ai/acemusic-v1-flash/"
+    },
+    {
+      "id": "2612.40991",
+      "date": "2026-12-24",
+      "title": "EmoLoop: A Looped Vision-Language Model for Emotion Recognition and Understanding",
+      "authors": "Zijia Song et al.",
+      "venue": "arXiv 2026",
+      "category": "Looped Vision, Diffusion & Multimodal",
+      "tags": [
+        "vision-language",
+        "emotion-recognition",
+        "early-exit"
+      ],
+      "summary": {
+        "en": "EmoLoop repeats selected layers in both the image encoder and the language decoder. Gates regulate each update, and a confidence head lets individual tokens exit once the model has enough evidence to interpret an expression in context.",
+        "zh": "EmoLoop 分别复用视觉编码器和语言解码器中的若干层，让模型结合表情、动作和场景判断情绪。门控调节每轮更新的幅度，置信度预测头则决定哪些 token 可以提前退出。"
+      },
+      "paper": "https://arxiv.org/abs/2612.40991"
+    },
+    {
+      "id": "2612.41143",
+      "date": "2026-12-24",
+      "title": "Good Readers Can Be Poor Writers: KV Cache Reuse in Looped Language Models",
+      "authors": "Mengqi Li, Xiao Li",
+      "venue": "arXiv 2026",
+      "category": "Systems & Applications",
+      "tags": [
+        "kv-cache",
+        "prefix-reuse",
+        "ouro"
+      ],
+      "summary": {
+        "en": "Two cache reuse policies switched rank on 1,280 MMLU-Pro questions. The policy that led by 4.4 points when both read Ouro-1.4B's native cache fell 8.0 points behind when each built its own. Even discarded passes can affect later cache writes.",
+        "zh": "在 1,280 道 MMLU-Pro 题上，两种缓存复用策略的排名发生了逆转。读取 Ouro-1.4B 原生缓存时领先 4.4 个百分点的策略，改为各自构建缓存后反而落后 8 个百分点。即使某轮的缓存被丢弃，这轮计算仍会影响后续写入。"
+      },
+      "paper": "https://arxiv.org/abs/2612.41143",
+      "code": "https://github.com/ElementQi/looped-kv"
+    },
+    {
+      "id": "2612.41432",
+      "date": "2026-12-24",
+      "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
+      "authors": "Abdelrahman Elsayed, Ahmed Heakl, Abdelrahman Shaker, Fahad Khan, Salman Khan",
+      "venue": "arXiv 2026",
+      "category": "Foundations & Theory",
+      "tags": [
+        "weight-space-programming",
+        "algorithms",
+        "length-generalization"
+      ],
+      "summary": {
+        "en": "An LLM writes the weights for one step of an algorithm, then a looped Transformer repeats that step on larger inputs. The resulting maze solver gives a known solution against which to test whether training can find the same algorithm.",
+        "zh": "作者让语言模型把算法的一步写进权重，再由循环 Transformer 重复执行，处理更大规模的输入。这样构造出的迷宫求解器提供了一个已知解，可以用来检验训练能否在相同架构中找到这套算法。"
+      },
+      "paper": "https://arxiv.org/abs/2612.41432",
+      "code": "https://github.com/mbzuai-oryx/LoopedWSP"
+    },
+    {
+      "id": "2612.41726",
+      "date": "2026-12-25",
+      "title": "U-Loop: Rethinking Recurrent Computation in Looped Transformers",
+      "authors": "Yanzuo Jiang, Tonghan Wang",
+      "venue": "arXiv 2026",
+      "category": "Architectures & Scaling",
+      "tags": [
+        "layer-looping",
+        "training-free",
+        "scheduling"
+      ],
+      "summary": {
+        "en": "U-Loop keeps the last layer of a repeated span fixed but varies where each pass begins. An offline search ranks these schedules by how much they improve predictions on tokens that a frozen model finds uncertain.",
+        "zh": "U-Loop 固定每轮结束的位置，改变从哪一层开始重复计算，让各轮覆盖的层数可以不同。作者在模型最不确定的 token 上比较参考答案的预测概率，离线选出循环方案。"
+      },
+      "paper": "https://arxiv.org/abs/2612.41726"
+    },
+    {
+      "id": "2612.41996",
+      "date": "2026-12-25",
+      "title": "The Generalist Edge: Revisiting Speculative Decoding for Looped Transformers",
+      "authors": "Shengyin Sun et al.",
+      "venue": "arXiv 2026",
+      "category": "Systems & Applications",
+      "tags": [
+        "speculative-decoding",
+        "benchmarking",
+        "throughput"
+      ],
+      "summary": {
+        "en": "Across math and code workloads, the authors compare four general drafting methods with five designed for looped models. A trained parallel drafter wins their speed comparisons because early predictions alone cannot remove dependencies between successive drafts.",
+        "zh": "作者在数学和代码任务上对比四种通用草稿方法与五种专为循环模型设计的方法。实测最快的是经过训练的通用并行草稿模型，逐个起草 token 的方法即使能提前预测，也仍受串行依赖限制。"
+      },
+      "paper": "https://arxiv.org/abs/2612.41996",
+      "code": "https://github.com/sunshy-1/LoopedSpec-Bench"
+    },
+    {
+      "id": "2612.42556",
+      "date": "2026-12-26",
+      "title": "Folding Pretrained Tabular Foundation Models",
+      "authors": "Abdoul Majid Ousseini Thiombiano, Abdelhak Bentaleb",
+      "venue": "arXiv 2026",
+      "category": "Architectures & Scaling",
+      "tags": [
+        "tabular-data",
+        "distillation",
+        "weight-sharing"
+      ],
+      "summary": {
+        "en": "Folding a pretrained tabular Transformer into a loop can leave the final hidden state too small for its readout layer. Rondo learns to restore that scale before readout and uses a step-dependent gate to adapt the shared block across passes.",
+        "zh": "把预训练表格模型的多层折叠成循环模块后，送到读出层的隐状态范数可能过小，导致预测概率失准。Rondo 在读出前校正尺度，并用随轮次变化的门控调节共享模块。"
+      },
+      "paper": "https://arxiv.org/abs/2612.42556"
+    },
+    {
+      "id": "2612.42720",
+      "date": "2026-12-26",
+      "title": "LoopIn: Closed-Loop Latent Reasoning with Frozen Large Language Models",
+      "authors": "Qing-Yuan Shi, Zhi-Hui Zhan, Jun Zhang",
+      "venue": "arXiv 2026",
+      "category": "Broader Latent Reasoning",
+      "tags": [
+        "latent-reasoning",
+        "hidden-state-feedback",
+        "frozen-llm"
+      ],
+      "summary": {
+        "en": "LoopIn trains a small reasoner to revise continuous drafts using feedback from a frozen language model. The language model encodes the prompt once, then reads each new draft against that cached context and returns hidden states for the next revision.",
+        "zh": "LoopIn 让一个小型推理模块在隐空间里反复修改草稿。冻结的语言模型只需编码一次提示词，之后每轮都根据缓存的上下文读入草稿，返回隐状态供小模块继续修改。"
+      },
+      "paper": "https://arxiv.org/abs/2612.42720"
+    },
+    {
+      "id": "2612.43344",
+      "date": "2026-12-27",
+      "title": "Equivariance and Minimum Head Counts in Looped Self-Attention",
+      "authors": "Yihang Chen, Jiahe Wang",
+      "venue": "arXiv 2026",
+      "category": "Foundations & Theory",
+      "tags": [
+        "self-attention",
+        "equivariance",
+        "expressivity"
+      ],
+      "summary": {
+        "en": "The authors derive conditions under which the input-output function of looped self-attention determines both the effective layer and the number of passes. They also study the fewest heads needed to realize an equivariant function at a fixed value width.",
+        "zh": "只知道输入和最终输出之间的映射，能否反推出反复使用的自注意力层？作者给出连循环次数都能确定的条件，并研究在固定值向量维度下，实现给定等变函数至少需要多少个注意力头。"
+      },
+      "paper": "https://arxiv.org/abs/2612.43344",
+      "code": "https://github.com/yhangchen/looped-equivariance"
+    },
+    {
+      "id": "2612.43392",
+      "date": "2026-12-27",
+      "title": "Infinite-Width Limit of Transformers via Tensor Programs",
+      "authors": "Tansheng Zhu, Jian Li",
+      "venue": "arXiv 2026",
+      "category": "Foundations & Theory",
+      "tags": [
+        "infinite-width",
+        "initialization",
+        "weight-tying"
+      ],
+      "summary": {
+        "en": "The authors derive the joint distribution of Transformer states at initialization in the infinite-width limit. Their comparison of 32 independent layers with 32 passes through a shared block shows stronger correlations between later states in the looped model.",
+        "zh": "作者推导了随机初始化时 Transformer 各层状态在无限宽极限下的联合分布。与 32 个独立层相比，同一模块重复执行 32 轮时，后几轮状态之间的相关性更强。"
+      },
+      "paper": "https://arxiv.org/abs/2612.43392"
+    },
+    {
+      "id": "2612.43564",
+      "date": "2026-12-27",
+      "title": "FastLoop: Accelerating Inference of Looped Language Models",
+      "authors": "David Berghaus, Rafet Sifa, Volkan Cevher, Arber Zela",
+      "venue": "arXiv 2026",
+      "category": "Systems & Applications",
+      "tags": [
+        "parallel-decoding",
+        "kv-cache",
+        "prefill"
+      ],
+      "summary": {
+        "en": "FastLoop overlaps passes for consecutive tokens. Its parallel decoder preserves sequential decoding in exact arithmetic. Two optional approximations save more work by prefilling at one pass and keeping separate per-pass caches only for recent tokens.",
+        "zh": "FastLoop 让相邻 token 的不同轮次重叠执行。在精确算术下，并行解码与串行解码等价。它还提供两项可选的近似优化，预填充只跑一轮，且只为近期 token 分轮保存 KV 缓存。"
+      },
+      "paper": "https://arxiv.org/abs/2612.43564",
+      "code": "https://github.com/David-Berghaus/fastloop"
+    },
+    {
+      "id": "2612.43807",
+      "date": "2026-12-27",
+      "title": "The Watermelon Game: Can Looped Transformers Compose What They Learn Apart?",
+      "authors": "Jiaheng Chen",
+      "venue": "arXiv 2026",
+      "category": "Latent Reasoning",
+      "tags": [
+        "latent-communication",
+        "composition",
+        "specialization"
+      ],
+      "summary": {
+        "en": "Two copies of a looped model learn different skills and exchange hidden states between passes. The receiving model can use a fact supplied in the sender's prompt more readily than the same fact recalled from the sender's weights.",
+        "zh": "从同一检查点出发的两个模型分别学习不同技能，再在循环之间交换隐状态。接收方能否利用一条事实，与发送方如何获取它有关。直接把事实写进发送方的提示词，比让发送方从自身权重中回忆更有效。"
+      },
+      "paper": "https://arxiv.org/abs/2612.43807"
+    },
+    {
+      "id": "2612.44395",
+      "date": "2026-12-28",
+      "title": "Shortcut Learning Across Recurrent Depths in Language Models",
+      "authors": "Qunbo Zhou",
+      "venue": "arXiv 2026",
+      "category": "Training & Analysis",
+      "tags": [
+        "shortcut-learning",
+        "recurrent-depth",
+        "finetuning"
+      ],
+      "summary": {
+        "en": "Swapping answer labels and their definitions reveals whether a model follows the wording of an option or its meaning. In SanSi, shortcuts learned by the recurrent backbone can persist through extra passes even when ordinary accuracy looks unchanged.",
+        "zh": "作者让选项标签与定义相互冲突，检验模型究竟依据哪一项作答。两个 SanSi 模型在常规测试上得分可以很接近，但循环主干在微调中学到的标签偏好，即使多跑几轮也未必消失。"
+      },
+      "paper": "https://arxiv.org/abs/2612.44395"
+    },
+    {
+      "id": "2612.44397",
+      "date": "2026-12-28",
+      "title": "ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models",
+      "authors": "Yecheng Wu, Song Han, Han Cai",
+      "venue": "arXiv 2026",
+      "category": "Training & Analysis",
+      "tags": [
+        "post-training",
+        "distillation",
+        "recurrent-depth"
+      ],
+      "summary": {
+        "en": "ReDAPT turns a trained reasoning model into a looped model by running its middle layers three times. Supervised fine-tuning prepares it for these extra passes. During on-policy distillation, a teacher then gives token-level feedback on the solutions the model generates.",
+        "zh": "ReDAPT 把现有推理模型的中间层改成循环模块，让每个 token 通过这组层三次。作者先用监督微调让模型适应额外的计算深度，再进行同策略蒸馏。此时模型自行作答，教师模型逐个 token 提供反馈。"
+      },
+      "paper": "https://arxiv.org/abs/2612.44397",
+      "code": "https://github.com/jet-ai-projects/ReDAPT"
+    },
+    {
+      "id": "2612.44595",
+      "date": "2026-12-28",
+      "title": "GameLoop: Recurrent Decision Model for Real-Time Visual Game Control",
+      "authors": "Jiacheng Sui et al.",
+      "venue": "arXiv 2026",
+      "category": "Looped Vision, Diffusion & Multimodal",
+      "tags": [
+        "vision-language-action",
+        "real-time-control",
+        "adaptive-depth"
+      ],
+      "summary": {
+        "en": "GameLoop predicts a sequence of game controls in parallel. After the first pass it fixes high-confidence actions individually and feeds them back to the shared Transformer so the second pass can refine the choices that remain uncertain.",
+        "zh": "GameLoop 并行预测接下来几步的操作。第一轮先逐个确定置信度高的动作，再把这些决定反馈给共享的 Transformer，让第二轮集中修正尚不确定的动作。"
+      },
+      "paper": "https://arxiv.org/abs/2612.44595"
+    },
+    {
+      "id": "2612.44685",
+      "date": "2026-12-28",
+      "title": "ShiftMind: Dual-System Reinforcement Learning for NMR Structure Elucidation",
+      "authors": "Jiarun Liu et al.",
+      "venue": "arXiv 2026",
+      "category": "Systems & Applications",
+      "tags": [
+        "scientific-reasoning",
+        "partial-sharing",
+        "mixture-of-experts"
+      ],
+      "summary": {
+        "en": "ShiftMind uses a recurrent language model to assess candidate molecular structures against NMR spectra. Layers 17–28 run twice. Each expert shares its gate and up projections across passes but keeps a separate down projection for each.",
+        "zh": "ShiftMind 用循环语言模型根据核磁共振谱判断候选分子结构。模型的第 17 至 28 层执行两次，每个专家在两轮中共用门控和升维投影，但各自保留一套降维投影。"
+      },
+      "paper": "https://arxiv.org/abs/2612.44685"
     }
   ]
 }

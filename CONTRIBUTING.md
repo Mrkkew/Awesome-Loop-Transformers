@@ -6,7 +6,7 @@ Thank you for helping keep Awesome Loop Transformers accurate. Corrections are a
 
 ## Before opening a pull request
 
-1. Search the website and `lib/papers.ts` for the title and arXiv/OpenReview ID.
+1. Search the [paper catalog](README.md#complete-catalog) and `lib/papers.ts` for the title and arXiv/OpenReview ID.
 2. Link the primary source: arXiv, OpenReview, official proceedings, or the authors’ project page.
 3. Explain the internal loop, recurrent-depth mechanism, or latent-reasoning connection in one sentence.
 4. Use the paper’s first public date. Do not infer a venue from a secondary index.
@@ -15,7 +15,7 @@ Thank you for helping keep Awesome Loop Transformers accurate. Corrections are a
 
 ## 提交前检查
 
-1. 在网站和 `lib/papers.ts` 中搜索标题与 arXiv/OpenReview 编号，避免重复。
+1. 在[论文目录](README.zh-CN.md#complete-catalog)和 `lib/papers.ts` 中搜索标题与 arXiv/OpenReview 编号，避免重复。
 2. 论文链接必须使用 arXiv、OpenReview、正式会议论文页或作者官方项目页。
 3. 用一句话说明其内部循环、递归深度机制或潜在推理联系。
 4. 日期采用首次公开时间；不要依据二手索引猜测会议状态。

@@ -11,9 +11,9 @@
 
 <p align="center"><strong><a href="https://arxiv.org/abs/2612.21644">Looped Transformers: From Parameter Efficiency to Inference-Time Scaling</a></strong><br>配套综述 · <a href="https://arxiv.org/pdf/2612.21644">PDF</a> · <a href="#citation">BibTeX</a></p>
 
-<p align="center"><strong><a href="#essential-reading">先读这 8 篇</a></strong> · <a href="#complete-catalog">全部 394 篇论文</a> · <a href="#tutorial">动手教程</a></p>
+<p align="center"><strong><a href="#essential-reading">先读这 8 篇</a></strong> · <a href="#complete-catalog">全部 443 篇论文</a> · <a href="#tutorial">动手教程</a></p>
 
-<p align="center"><sub>10 个研究方向 · 文献更新于 2026-12-16 · <a href="#sources">收录依据</a></sub></p>
+<p align="center"><sub>10 个研究方向 · 文献更新于 2026-12-28 · <a href="#sources">收录依据</a></sub></p>
 
 <p align="center"><a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/actions/workflows/ci.yml"><img alt="Data and build" src="https://img.shields.io/github/actions/workflow/status/Mrkkew/Awesome-Loop-Transformers/ci.yml?style=flat-square&label=build&labelColor=080b18"></a>&nbsp;<a href="LICENSE"><img alt="License: CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-a78bfa?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="data/papers.json"><img alt="JSON catalog" src="https://img.shields.io/badge/data-JSON-c6ff4a?style=flat-square&labelColor=080b18"></a></p>
 
@@ -72,33 +72,53 @@
 
 **广义潜在推理：**连续思维、隐式 CoT 与递归推理等方向的代表性工作，包括 Coconut、HRM 和 TRM。这些方法不一定采用循环 Transformer，因此单独分类。
 
-2024 年以来共收录 **388** 项工作，其中核心方向 **342** 项、广义潜在推理 **46** 项；目录同时保留更早的基础研究。
+2024 年以来共收录 **437** 项工作，其中核心方向 **387** 项、广义潜在推理 **50** 项；目录同时保留更早的基础研究。
 
 <a id="complete-catalog"></a>
 
 ## 完整目录
 
-选择研究方向，展开年份，就能从新到旧浏览论文。也可以去[网页版](https://awesome-loop-transformers.liyulin.workers.dev/#catalog)搜索，最新收录以本页为准。
+选择研究方向，再展开年份。每年最新的论文排在最前面。
 
 | 研究方向（篇数） | 关注问题 |
 | --- | --- |
-| **[基础与理论（39）](#foundations--theory)** | 表达能力、可编程性，以及长度与深度泛化。 |
+| **[基础与理论（43）](#foundations--theory)** | 表达能力、可编程性，以及长度与深度泛化。 |
 | **[综述与总览（6）](#surveys--overviews)** | 梳理领域脉络的路线图与概念性总览。 |
-| **[架构与扩展（73）](#architectures--scaling)** | 参数共享、循环核心、MoE、多分辨率设计与扩展规律。 |
-| **[潜在推理（31）](#latent-reasoning)** | 测试时深度、隐状态中的多步计算，以及潜在 CoT。 |
-| **[自适应计算（34）](#adaptive-compute)** | Token 级路由、学习式停止、提前退出与预算条件深度。 |
-| **[训练与机制分析（50）](#training--analysis)** | 优化、稳定性、收敛、不动点与过度思考。 |
-| **[系统与应用（69）](#systems--applications)** | 推理延迟、KV 内存、并行循环，以及代码与工具调用。 |
-| **[循环视觉、扩散与多模态（35）](#looped-vision,-diffusion--multimodal)** | 扩散、视频、视觉语言、检索、机器人与科学成像中的循环深度。 |
-| **[安全与监控（10）](#safety--monitoring)** | 随循环深度变化的越狱风险、潜在计算监控、激活引导与深度稳健对齐。 |
-| **[广义潜在推理（47）](#broader-latent-reasoning)** | 连续思维、隐式 CoT、层次循环、HRM 与 TRM。 |
+| **[架构与扩展（79）](#architectures--scaling)** | 参数共享、循环核心、MoE、多分辨率设计与扩展规律。 |
+| **[潜在推理（35）](#latent-reasoning)** | 测试时深度、隐状态中的多步计算，以及潜在 CoT。 |
+| **[自适应计算（37）](#adaptive-compute)** | Token 级路由、学习式停止、提前退出与预算条件深度。 |
+| **[训练与机制分析（56）](#training--analysis)** | 优化、稳定性、收敛、不动点与过度思考。 |
+| **[系统与应用（79）](#systems--applications)** | 推理延迟、KV 内存、并行循环，以及代码与工具调用。 |
+| **[循环视觉、扩散与多模态（42）](#looped-vision,-diffusion--multimodal)** | 扩散、视频、视觉语言、检索、机器人与科学成像中的循环深度。 |
+| **[安全与监控（15）](#safety--monitoring)** | 随循环深度变化的越狱风险、潜在计算监控、激活引导与深度稳健对齐。 |
+| **[广义潜在推理（51）](#broader-latent-reasoning)** | 连续思维、隐式 CoT、层次循环、HRM 与 TRM。 |
 
 <a id="foundations--theory"></a>
 
 ### 基础与理论
 
 <details>
-<summary><strong>2026</strong> · 23 篇</summary>
+<summary><strong>2026</strong> · 27 篇</summary>
+
+- **[Equivariance and Minimum Head Counts in Looped Self-Attention](https://arxiv.org/abs/2612.43344)**<br>
+  Yihang Chen, Jiahe Wang · *arXiv 2026*<br>
+  只知道输入和最终输出之间的映射，能否反推出反复使用的自注意力层？作者给出连循环次数都能确定的条件，并研究在固定值向量维度下，实现给定等变函数至少需要多少个注意力头。<br>
+  [论文](https://arxiv.org/abs/2612.43344) · [代码](https://github.com/yhangchen/looped-equivariance)
+
+- **[Infinite-Width Limit of Transformers via Tensor Programs](https://arxiv.org/abs/2612.43392)**<br>
+  Tansheng Zhu, Jian Li · *arXiv 2026*<br>
+  作者推导了随机初始化时 Transformer 各层状态在无限宽极限下的联合分布。与 32 个独立层相比，同一模块重复执行 32 轮时，后几轮状态之间的相关性更强。<br>
+  [论文](https://arxiv.org/abs/2612.43392)
+
+- **[Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning](https://arxiv.org/abs/2612.41432)**<br>
+  Abdelrahman Elsayed, Ahmed Heakl, Abdelrahman Shaker, Fahad Khan, Salman Khan · *arXiv 2026*<br>
+  作者让语言模型把算法的一步写进权重，再由循环 Transformer 重复执行，处理更大规模的输入。这样构造出的迷宫求解器提供了一个已知解，可以用来检验训练能否在相同架构中找到这套算法。<br>
+  [论文](https://arxiv.org/abs/2612.41432) · [代码](https://github.com/mbzuai-oryx/LoopedWSP)
+
+- **[When Looping Breaks Benign Overfitting: Spectral Sharpening and Statistical Overthinking in Looped Transformers](https://arxiv.org/abs/2612.33405)**<br>
+  Haonan Xiao, Chunlin Li · *arXiv 2026*<br>
+  循环状态保持稳定，增加推理轮数却仍可能让预测变差。在线性上下文回归中，作者证明，训练时循环两轮可能抑制协方差矩阵中小特征值对应的方向。测试时继续循环，模型便更容易拟合标签噪声。<br>
+  [论文](https://arxiv.org/abs/2612.33405) · [代码](https://github.com/haonan-xiao/looped-overthinking)
 
 - **[Beyond Stability: Attention-to-MLP Interaction in Infinite-Depth Transformers](https://arxiv.org/abs/2612.26055)**<br>
   Zihan Yao, Ruoyu Wu, Tianxiang Gao · *arXiv 2026*<br>
@@ -380,7 +400,37 @@
 ### 架构与扩展
 
 <details>
-<summary><strong>2026</strong> · 66 篇</summary>
+<summary><strong>2026</strong> · 72 篇</summary>
+
+- **[Folding Pretrained Tabular Foundation Models](https://arxiv.org/abs/2612.42556)**<br>
+  Abdoul Majid Ousseini Thiombiano, Abdelhak Bentaleb · *arXiv 2026*<br>
+  把预训练表格模型的多层折叠成循环模块后，送到读出层的隐状态范数可能过小，导致预测概率失准。Rondo 在读出前校正尺度，并用随轮次变化的门控调节共享模块。<br>
+  [论文](https://arxiv.org/abs/2612.42556)
+
+- **[U-Loop: Rethinking Recurrent Computation in Looped Transformers](https://arxiv.org/abs/2612.41726)**<br>
+  Yanzuo Jiang, Tonghan Wang · *arXiv 2026*<br>
+  U-Loop 固定每轮结束的位置，改变从哪一层开始重复计算，让各轮覆盖的层数可以不同。作者在模型最不确定的 token 上比较参考答案的预测概率，离线选出循环方案。<br>
+  [论文](https://arxiv.org/abs/2612.41726)
+
+- **[Polyphase Looped Language Models](https://arxiv.org/abs/2612.39608)**<br>
+  Zekun Wang et al. · *arXiv 2026*<br>
+  模型用相位嵌入在循环结束的隐状态附近构造多个候选状态，并行读出各自的下一词分布，再用平均分布训练。多个候选状态因此可以共用同一段循环计算。<br>
+  [论文](https://arxiv.org/abs/2612.39608) · [代码](https://github.com/ndrsn0208/Polyphase-Looped-Language-Models)
+
+- **[Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training](https://arxiv.org/abs/2612.37545)**<br>
+  Andrea Miele et al. · *arXiv 2026*<br>
+  Basil 在两个层面复用计算。每个去噪步内，它反复执行中间的 Transformer 层。相邻去噪步之间，它又把前一步的预测作为条件，继续修正同一组 32 个 token。<br>
+  [论文](https://arxiv.org/abs/2612.37545) · [代码](https://github.com/Rhine-AI-Lab/basil) · [主页](https://basil.rhinelab.ai/)
+
+- **[Post-Training Loops Work in Hybrid LLMs](https://arxiv.org/abs/2612.35102)**<br>
+  Binghui Xie et al. · *arXiv 2026*<br>
+  作者冻结两个预训练混合模型的首尾层，让中间层连续执行两次，并用门控控制两轮之间传递的信息。在思考长度同为 1,024 个 token 时，两轮模型能答对更多数学和科学问题。<br>
+  [论文](https://arxiv.org/abs/2612.35102)
+
+- **[OmegaLoop: Towards Scalable Deep Looping in Language Models](https://arxiv.org/abs/2612.35519)**<br>
+  Jingbo Zhou et al. · *arXiv 2026*<br>
+  OmegaLoop 将残差连接延伸到相邻循环之间，并在每个训练批次监督多个深度。解码时，浅层循环先检查候选 token，后续起草时就能用上浅层的验证结果。<br>
+  [论文](https://arxiv.org/abs/2612.35519)
 
 - **[Graph-Looped Transformer](https://arxiv.org/abs/2612.23876)**<br>
   Michael K. Chen, Samip Dahal, Akshay Vegesna · *arXiv 2026*<br>
@@ -766,7 +816,27 @@
 ### 潜在推理
 
 <details>
-<summary><strong>2026</strong> · 26 篇</summary>
+<summary><strong>2026</strong> · 30 篇</summary>
+
+- **[The Watermelon Game: Can Looped Transformers Compose What They Learn Apart?](https://arxiv.org/abs/2612.43807)**<br>
+  Jiaheng Chen · *arXiv 2026*<br>
+  从同一检查点出发的两个模型分别学习不同技能，再在循环之间交换隐状态。接收方能否利用一条事实，与发送方如何获取它有关。直接把事实写进发送方的提示词，比让发送方从自身权重中回忆更有效。<br>
+  [论文](https://arxiv.org/abs/2612.43807)
+
+- **[Reversal Blocking: Which Steps Must Stay in a Transformer's Chain of Thought?](https://arxiv.org/abs/2612.38583)**<br>
+  Boxuan Jiang et al. · *arXiv 2026*<br>
+  交换查表和加法的顺序，就能检验下一轮能否接着使用上一步的结果。受测循环模型可以在内部连续查表，却可能到最后才算出正确的和，来不及把它交给后续运算。<br>
+  [论文](https://arxiv.org/abs/2612.38583) · [代码](https://github.com/smart-pigsy/reversal-blocking-cot)
+
+- **[Marlin: Recurrent KV Memory for Looped Language Models](https://arxiv.org/abs/2612.39723)**<br>
+  Konstantinos Sarantinos, Gregory Sarantinos · *arXiv 2026*<br>
+  Marlin 把隐状态投影成若干 token 嵌入的加权组合，写入前缀的 KV 缓存，供后续循环读取。在两跳问答中，作者通过替换缓存里的中间实体，检验下一轮是否真的用到了它。<br>
+  [论文](https://arxiv.org/abs/2612.39723) · [代码](https://github.com/simeronAI/marlin)
+
+- **[Loop or Ask? Where Decision Models Should Spend Extra Compute](https://arxiv.org/abs/2612.40766)**<br>
+  Peize Ding · *arXiv 2026*<br>
+  作者分别测试决策所需的两种能力，即读出单条事实和组合多条事实。增加循环次数能明显改善第一步，但遇到要按优先级判断或规划路线的问题，继续加深的收益就很有限。<br>
+  [论文](https://arxiv.org/abs/2612.40766)
 
 - **[Rethinking Latent Reasoning Methods: Latent Reasoning LLMs Have Not Taken Advantage of Token Continuity](https://arxiv.org/abs/2612.26220)**<br>
   Zhi Zheng, Wei Liu, Wee Sun Lee · *arXiv 2026*<br>
@@ -937,7 +1007,22 @@
 ### 自适应计算
 
 <details>
-<summary><strong>2026</strong> · 31 篇</summary>
+<summary><strong>2026</strong> · 34 篇</summary>
+
+- **[The Depth Tax: How Looped Language Models Spend Recurrence Across Languages](https://arxiv.org/abs/2612.35043)**<br>
+  Harshitha Chollangi, Sri Surya Sameer Vaddhiparthy, SVSLN Surya Suhas Vaddhiparthy · *arXiv 2026*<br>
+  作者比较了 Huginn 在 29 种语言上的表现。以跑满 32 轮时预测损失的总降幅为基准，英语到第 6 轮就达到九成，祖鲁语则要到第 12 轮。按语言分别校准退出阈值可以缩小这种收益差距。<br>
+  [论文](https://arxiv.org/abs/2612.35043)
+
+- **[Expanding Language Models: An Alternative Path for Test-Time Scaling](https://arxiv.org/abs/2612.33003)**<br>
+  Siddhartha Datta, Ashton Anderson, Richard Zemel · *arXiv 2026*<br>
+  模型在原有层之间插入一个共享模块，由它生成额外计算层的权重。路由器决定每个 token 要调用几次这个模块，因此不同轮次可以用不同的权重更新表征。<br>
+  [论文](https://arxiv.org/abs/2612.33003)
+
+- **[Beyond Recursion Depth: Understanding and Learning Update Strength in Token-Routed Recursive Transformers](https://arxiv.org/abs/2612.32628)**<br>
+  Yihao Fang, Boxing Chen · *arXiv 2026*<br>
+  在 Mixture-of-Recursions 中，路由器决定每个 token 回到共享层几次，新增的残差门则决定每次更新多大。让额外轮次从恒等映射开始学习，比每轮都做全量更新得到更低的验证损失。<br>
+  [论文](https://arxiv.org/abs/2612.32628)
 
 - **[Direct Mixture Optimization: Your Looped Language Model is Secretly a Finite Mixture Model](https://arxiv.org/abs/2612.14712)**<br>
   Ziqi Wei et al. · *arXiv 2026*<br>
@@ -1123,7 +1208,37 @@
 ### 训练与机制分析
 
 <details>
-<summary><strong>2026</strong> · 48 篇</summary>
+<summary><strong>2026</strong> · 54 篇</summary>
+
+- **[Shortcut Learning Across Recurrent Depths in Language Models](https://arxiv.org/abs/2612.44395)**<br>
+  Qunbo Zhou · *arXiv 2026*<br>
+  作者让选项标签与定义相互冲突，检验模型究竟依据哪一项作答。两个 SanSi 模型在常规测试上得分可以很接近，但循环主干在微调中学到的标签偏好，即使多跑几轮也未必消失。<br>
+  [论文](https://arxiv.org/abs/2612.44395)
+
+- **[ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models](https://arxiv.org/abs/2612.44397)**<br>
+  Yecheng Wu, Song Han, Han Cai · *arXiv 2026*<br>
+  ReDAPT 把现有推理模型的中间层改成循环模块，让每个 token 通过这组层三次。作者先用监督微调让模型适应额外的计算深度，再进行同策略蒸馏。此时模型自行作答，教师模型逐个 token 提供反馈。<br>
+  [论文](https://arxiv.org/abs/2612.44397) · [代码](https://github.com/jet-ai-projects/ReDAPT)
+
+- **[Where to Place a Rank-One Update in a Frozen Looped Language Model](https://arxiv.org/abs/2612.39444)**<br>
+  Haoyuan Zhu, Jie Zhang · *arXiv 2026*<br>
+  冻结 Ouro-1.4B 后，作者分别在两轮之间和最终读出前训练同样大小的秩一更新。在 1,000 道未参与训练的加法题上，给定正确前缀时，两种方案的平均精确匹配率分别为 90.33% 和 81.73%，前者训练更耗时。<br>
+  [论文](https://arxiv.org/abs/2612.39444)
+
+- **[Looping Can Improve LLM Self-Assessment](https://arxiv.org/abs/2612.36998)**<br>
+  Shiyu Ni, Minghao Tang, Sunhao Dai, Jiafeng Guo, Keping Bi · *arXiv 2026*<br>
+  作者分别改变 Inkling 2 Mini 的循环深度和文字推理长度。多跑几轮主要会降低模型对错误答案的置信度，而把推理过程写得更长，可能让模型对正确和错误答案都更有把握。<br>
+  [论文](https://arxiv.org/abs/2612.36998) · [代码](https://github.com/Trustworthy-Information-Access/LoopConf)
+
+- **[Where Does Capability Go? Decomposing the Cost of Compressing LLMs into Recurrent-Depth Students](https://arxiv.org/abs/2612.34239)**<br>
+  Da-Yi Wu, Xuyang Wu · *arXiv 2026*<br>
+  作者将 Qwen3 的部分中间层折叠成循环模块。通过逐项改变训练方法、参数共享方式和实际执行的层数，分别估计蒸馏、参数压缩和深度缩减造成的性能损失。<br>
+  [论文](https://arxiv.org/abs/2612.34239)
+
+- **[SelfLoop-RL: Separating Accuracy Gains from Token Savings in Looped Language Models](https://arxiv.org/abs/2612.28220)**<br>
+  Ming Xu et al. · *arXiv 2026*<br>
+  SelfLoop-RL 在循环次数固定时奖励更短的正确解答。在 MATH-500 上，每题最多生成 4,096 个 token 时，Ouro-2.6B 省下的 token 有 72% 来自其中 390 道题，准确率的提升则几乎都来自另外 110 道题。<br>
+  [论文](https://arxiv.org/abs/2612.28220) · [代码](https://github.com/shibing624/selfloop-rl)
 
 - **[Trading Loops for Layers: Distilling Recurrent-Depth Transformers into Feed-Forward Students](https://arxiv.org/abs/2612.26865)**<br>
   James O' Neill, Fergal Reid · *arXiv 2026*<br>
@@ -1389,7 +1504,57 @@
 ### 系统与应用
 
 <details>
-<summary><strong>2026</strong> · 68 篇</summary>
+<summary><strong>2026</strong> · 78 篇</summary>
+
+- **[ShiftMind: Dual-System Reinforcement Learning for NMR Structure Elucidation](https://arxiv.org/abs/2612.44685)**<br>
+  Jiarun Liu et al. · *arXiv 2026*<br>
+  ShiftMind 用循环语言模型根据核磁共振谱判断候选分子结构。模型的第 17 至 28 层执行两次，每个专家在两轮中共用门控和升维投影，但各自保留一套降维投影。<br>
+  [论文](https://arxiv.org/abs/2612.44685)
+
+- **[FastLoop: Accelerating Inference of Looped Language Models](https://arxiv.org/abs/2612.43564)**<br>
+  David Berghaus, Rafet Sifa, Volkan Cevher, Arber Zela · *arXiv 2026*<br>
+  FastLoop 让相邻 token 的不同轮次重叠执行。在精确算术下，并行解码与串行解码等价。它还提供两项可选的近似优化，预填充只跑一轮，且只为近期 token 分轮保存 KV 缓存。<br>
+  [论文](https://arxiv.org/abs/2612.43564) · [代码](https://github.com/David-Berghaus/fastloop)
+
+- **[The Generalist Edge: Revisiting Speculative Decoding for Looped Transformers](https://arxiv.org/abs/2612.41996)**<br>
+  Shengyin Sun et al. · *arXiv 2026*<br>
+  作者在数学和代码任务上对比四种通用草稿方法与五种专为循环模型设计的方法。实测最快的是经过训练的通用并行草稿模型，逐个起草 token 的方法即使能提前预测，也仍受串行依赖限制。<br>
+  [论文](https://arxiv.org/abs/2612.41996) · [代码](https://github.com/sunshy-1/LoopedSpec-Bench)
+
+- **[ACE Music v1 Flash: Loop Is All You Need for SOTA Music Generation](https://arxiv.org/abs/2612.40640)**<br>
+  Junmin Gong et al. · *arXiv 2026*<br>
+  ACE Music 在生成歌曲结构和语义音频 token 时复用中间八层 Transformer。训练时改变循环次数，让同一份模型权重支持一到三轮计算，之后再由独立的生成模型合成音频。<br>
+  [论文](https://arxiv.org/abs/2612.40640) · [代码](https://github.com/ACE-Music/ACE-Music-V1-Flash) · [主页](https://acemusic.ai/acemusic-v1-flash/)
+
+- **[Good Readers Can Be Poor Writers: KV Cache Reuse in Looped Language Models](https://arxiv.org/abs/2612.41143)**<br>
+  Mengqi Li, Xiao Li · *arXiv 2026*<br>
+  在 1,280 道 MMLU-Pro 题上，两种缓存复用策略的排名发生了逆转。读取 Ouro-1.4B 原生缓存时领先 4.4 个百分点的策略，改为各自构建缓存后反而落后 8 个百分点。即使某轮的缓存被丢弃，这轮计算仍会影响后续写入。<br>
+  [论文](https://arxiv.org/abs/2612.41143) · [代码](https://github.com/ElementQi/looped-kv)
+
+- **[LoopSlice-CIM: Cross-Loop Incremental Compute-in-Memory for Looped LLMs](https://arxiv.org/abs/2612.38614)**<br>
+  Junyi Chen · *arXiv 2026*<br>
+  LoopSlice-CIM 在存内计算加速器的仿真中，利用相邻循环的激活差异减少权重搬运。当状态变化较大时，模拟器改用精确的逐列增量计算，避免复用低位近似结果引入误差。<br>
+  [论文](https://arxiv.org/abs/2612.38614)
+
+- **[Improving Speech Recognition with Deep Cross-Layer Attention and Encoder Looping](https://arxiv.org/abs/2612.39586)**<br>
+  Amit Kumar Singh Yadav, Kratika Bhagtani, Robert Xu · *arXiv 2026*<br>
+  语音编码器的后几层可以通过跨层注意力取回早期声学特征，在预测不确定时还会再执行一次。作者分别考察这两种做法对远场和嘈杂环境下语音识别的影响。<br>
+  [论文](https://arxiv.org/abs/2612.39586) · [代码](https://github.com/aksy1999/speech-dca-loop)
+
+- **[Enabling DRAM- and Energy-Efficient Pipelined Self-Speculative Decoding of Looped Transformers on an Edge GPU](https://arxiv.org/abs/2612.34918)**<br>
+  Stef Cuyckens, Robin Geens, Chao Fang, Marian Verhelst · *arXiv 2026*<br>
+  共享权重后，各轮单独保存的 KV 缓存仍会占用大量内存。作者微调四个模型，让各轮共用一份缓存，再在 Jetson AGX Thor 上测量选择性读取和按能耗调整草稿长度能节省多少内存与电量。<br>
+  [论文](https://arxiv.org/abs/2612.34918)
+
+- **[Pipelining the Loop Lattice: Exact Block-Speculative Decoding for Looped Language Models](https://arxiv.org/abs/2612.33353)**<br>
+  Runguo Li, Zixiang Ni · *arXiv 2026*<br>
+  LoopLattice 让浅层起草和深层验证并行进行。中间各轮可以修订候选 token，只有最后一轮按顺序确认输出。在精确算术下，这样得到的序列与逐个 token 贪心解码一致。<br>
+  [论文](https://arxiv.org/abs/2612.33353)
+
+- **[Loop.xpu: Efficient Looped Language Model Inference on Heterogeneous Mobile SoCs](https://arxiv.org/abs/2612.32117)**<br>
+  Hailong Zou et al. · *arXiv 2026*<br>
+  在手机上，一次验证更多草稿 token 也会提高单步开销。Loop.xpu 结合 NPU 的实际耗时和近期验证结果调整草稿长度，让多条分支共用内存，并用 GPU 为稀疏注意力筛选 KV 缓存块。<br>
+  [论文](https://arxiv.org/abs/2612.32117)
 
 - **[LoopFlash: Multi-Token Self-Drafting and History Reuse for Looped Language Models](https://arxiv.org/abs/2612.26350)**<br>
   Wenshuai Yao et al. · *arXiv 2026*<br>
@@ -1750,7 +1915,42 @@
 ### 循环视觉、扩散与多模态
 
 <details>
-<summary><strong>2026</strong> · 35 篇</summary>
+<summary><strong>2026</strong> · 42 篇</summary>
+
+- **[GameLoop: Recurrent Decision Model for Real-Time Visual Game Control](https://arxiv.org/abs/2612.44595)**<br>
+  Jiacheng Sui et al. · *arXiv 2026*<br>
+  GameLoop 并行预测接下来几步的操作。第一轮先逐个确定置信度高的动作，再把这些决定反馈给共享的 Transformer，让第二轮集中修正尚不确定的动作。<br>
+  [论文](https://arxiv.org/abs/2612.44595)
+
+- **[EmoLoop: A Looped Vision-Language Model for Emotion Recognition and Understanding](https://arxiv.org/abs/2612.40991)**<br>
+  Zijia Song et al. · *arXiv 2026*<br>
+  EmoLoop 分别复用视觉编码器和语言解码器中的若干层，让模型结合表情、动作和场景判断情绪。门控调节每轮更新的幅度，置信度预测头则决定哪些 token 可以提前退出。<br>
+  [论文](https://arxiv.org/abs/2612.40991)
+
+- **[ChromaMirrorHub and CycleARC: Geometric, Chromatic, and Forward-Inverse Inductive Biases for Pure-Scratch Visual Abstract Reasoning](https://arxiv.org/abs/2612.39531)**<br>
+  Harish Santhanalakshmi Ganesan · *arXiv 2026*<br>
+  在 ARC 网格推理中，示例和待解题目经过同一组四个 Transformer 模块，连续处理三轮。CycleARC 用同一套权重学习从输入推导输出和从输出还原输入，让模型能反向核对候选答案。<br>
+  [论文](https://arxiv.org/abs/2612.39531) · [代码](https://github.com/harishsg993010/chromamirror-arc)
+
+- **[ConvNets Beat Transformers in Parameter-Matched Looped Vision Models](https://arxiv.org/abs/2612.37755)**<br>
+  Chaohao Yang, Jin Hong Moon, Anand Bhattad · *arXiv 2026*<br>
+  作者将循环视觉 Transformer 与反复使用局部卷积核、逐轮扩大感受野的 ConvNeXt 对照。在参数量相近时，从一轮到六轮，卷积模型在 ImageNet-1K 上的准确率都更高。<br>
+  [论文](https://arxiv.org/abs/2612.37755) · [代码](https://github.com/LouisCroix/looped-convnext) · [主页](https://looped-convnext.github.io/)
+
+- **[Learning When to Stop: Adaptive Depth for Spatial Gene Expression Prediction from Histology](https://arxiv.org/abs/2612.33832)**<br>
+  Koushik Howlader, Tirtho Roy, Md Tauhidul Islam, Wei Le · *arXiv 2026*<br>
+  ADePT 用共享的 Transformer 模块反复融合邻近区域的特征和整张病理切片的信息，预测各位置的基因表达。某个位置停止更新后，仍在计算的邻居可以继续读取它的表征。<br>
+  [论文](https://arxiv.org/abs/2612.33832)
+
+- **[GenLoop: Adaptive Looped Diffusion Transformer for Video Generation](https://arxiv.org/abs/2612.28061)**<br>
+  Shuyao Shang et al. · *arXiv 2026*<br>
+  GenLoop 先用蒸馏让视频扩散模型在不同循环深度都能去噪。生成时，路由器结合当前视频表征和此前的去噪过程，逐步决定共享模块要执行几次。<br>
+  [论文](https://arxiv.org/abs/2612.28061)
+
+- **[OptLoop: Joint Step-and-Loop Allocation for Looped Diffusion Transformers](https://arxiv.org/abs/2612.28420)**<br>
+  Jin Li, Yueye Yang, Tao Chen, Saikun Sun, Chenhui Wu · *arXiv 2026*<br>
+  扩散采样既可以沿用上一步的速度估计，也可以少跑几轮共享模块。OptLoop 先测量两种做法的耗时和误差，再离线求出哪些步可以跳过、保留的每一步该循环几次。<br>
+  [论文](https://arxiv.org/abs/2612.28420)
 
 - **[C-Looped-DiTs: Compressed Looped Diffusion Transformers for Efficient Text-to-Image Synthesis](https://arxiv.org/abs/2612.23492)**<br>
   Shufan Li et al. · *arXiv 2026*<br>
@@ -1936,7 +2136,32 @@
 ### 安全与监控
 
 <details>
-<summary><strong>2026</strong> · 10 篇</summary>
+<summary><strong>2026</strong> · 15 篇</summary>
+
+- **[When the Model Holds the Scalpel: Breaking and Locking LLM Alignment in Weight Space](https://arxiv.org/abs/2612.35476)**<br>
+  Baiyang Dai, Yuanda Xu · *arXiv 2026*<br>
+  作者对比了权重变化对普通模型和循环模型安全行为的影响。在受测的两个循环模型上，同一处权重变化的影响会随共享模块反复执行而累积，只测一个深度容易漏掉这种差异。<br>
+  [论文](https://arxiv.org/abs/2612.35476) · [代码](https://github.com/xuyd16shenqi/wsp-safety)
+
+- **[DISA: A Depth-Indexed Safety Audit for Looped Language Models](https://arxiv.org/abs/2612.32176)**<br>
+  Zesheng Shi, Yuxuan Zhou · *arXiv 2026*<br>
+  DISA 在三类循环模型中逐轮追踪拒答信号。一次干预后，给定相同的回复前缀时，模型更倾向于拒答，但让它自行生成完整回复时，不安全的回答反而增多了。<br>
+  [论文](https://arxiv.org/abs/2612.32176)
+
+- **[Depth-Shallow Alignment: Diagnosing Safety Blind Spots in Recurrent-Depth Models](https://arxiv.org/abs/2612.32260)**<br>
+  Zesheng Shi, Yuxuan Zhou · *arXiv 2026*<br>
+  只在部分深度做偏好训练，最浅的出口仍容易给出不安全的回答。LoopSafeDPO 在每一轮都引入偏好学习和整段回复的安全监督，同时考察模型是否会回答危险请求，或误拒正常请求。<br>
+  [论文](https://arxiv.org/abs/2612.32260)
+
+- **[Reasoning under a cover text: the "last-loop" memory of a looped transformer can make its chain of thought silent about its computation](https://arxiv.org/abs/2612.32448)**<br>
+  Marine Cases-Thomas · *arXiv 2026*<br>
+  改造后的 Dory 让每个新 token 读取此前各位置最后一轮的状态。即使要求模型输出一段与算术题无关的文字，研究者仍能从这些位置的隐状态中读出中间计算结果。<br>
+  [论文](https://arxiv.org/abs/2612.32448)
+
+- **[Depth Is a Privacy Surface: Auditing, Unlearning, and Controlling Privacy in Looped Language Models](https://arxiv.org/abs/2612.30129)**<br>
+  Mingchen Li, Xufeng Yang, Zifan Peng · *arXiv 2026*<br>
+  研究者用 273 条高风险请求测试 Ouro。开启提前退出后，有 14 至 37 条原本会被拒绝的请求得到了回答，具体数量随模型大小和拒答判定方式而异。对检测器标记的请求执行全部轮次后，这类情况最多只剩两条。<br>
+  [论文](https://arxiv.org/abs/2612.30129) · [代码](https://github.com/FatShion-FTD/Depth-Is-a-Privacy-Surface)
 
 - **[On Second Thought: Refusal Recovery in Looped Language Models](https://arxiv.org/abs/2612.26922)**<br>
   Alan Đurđević et al. · *arXiv 2026*<br>
@@ -1997,7 +2222,27 @@
 ### 广义潜在推理
 
 <details>
-<summary><strong>2026</strong> · 27 篇</summary>
+<summary><strong>2026</strong> · 31 篇</summary>
+
+- **[LoopIn: Closed-Loop Latent Reasoning with Frozen Large Language Models](https://arxiv.org/abs/2612.42720)**<br>
+  Qing-Yuan Shi, Zhi-Hui Zhan, Jun Zhang · *arXiv 2026*<br>
+  LoopIn 让一个小型推理模块在隐空间里反复修改草稿。冻结的语言模型只需编码一次提示词，之后每轮都根据缓存的上下文读入草稿，返回隐状态供小模块继续修改。<br>
+  [论文](https://arxiv.org/abs/2612.42720)
+
+- **[What the logit lens shows about continuous thoughts, and what it misses](https://arxiv.org/abs/2612.38452)**<br>
+  Mohamed Amine Merzouk, Adam Oberman · *arXiv 2026*<br>
+  把两道算术题的隐状态互换，可以检验模型是否真的用到了 logit lens 读出的数字。在 CODI 上，只修改这个探针读取的方向，有时能改变读数，却不影响最终答案。<br>
+  [论文](https://arxiv.org/abs/2612.38452)
+
+- **[LatentTrack: Structured Latent Reasoning for Embodied Visual Tracking](https://arxiv.org/abs/2612.37273)**<br>
+  Yuan Tang, Kaiwen Zhang, Chonglin Sun, Haibo Yang · *arXiv 2026*<br>
+  LatentTrack 用四个依次生成的隐状态分别表示场景、目标历史、跟踪进度和动作选择。每一步的状态都反馈给模型，机器人据此预测行进路线，省去逐步生成文字说明的开销。<br>
+  [论文](https://arxiv.org/abs/2612.37273) · [主页](https://tangyuan96.github.io/LatentTrack_project_page/)
+
+- **[Latent-R1: Learning Efficient Hybrid Reasoning with Discrete Latent Codes](https://arxiv.org/abs/2612.31836)**<br>
+  Minghan Wang et al. · *arXiv 2026*<br>
+  Latent-R1 把部分中间推理压缩成离散编码。模型在同一条解答里可以交替生成编码和文字，既能简写部分步骤，也能用自然语言展开其他步骤。<br>
+  [论文](https://arxiv.org/abs/2612.31836)
 
 - **[MIRA: Multimodal Interleaved Reasoning with Adaptive Visual Tokens](https://arxiv.org/abs/2612.15131)**<br>
   Kuei-Chun Wang et al. · *arXiv 2026*<br>

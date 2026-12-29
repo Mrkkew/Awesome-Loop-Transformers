@@ -2,7 +2,6 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { categories, categoryZh, lastUpdated, papers } from '../lib/papers.ts';
 
 const repo = 'https://github.com/Mrkkew/Awesome-Loop-Transformers';
-const site = 'https://awesome-loop-transformers.liyulin.workers.dev';
 const scholar = 'https://scholar.google.com/citations?user=XmxB9fIAAAAJ&hl=zh-CN';
 
 const survey = papers.find((paper) => paper.id === '2612.21644');
@@ -76,7 +75,7 @@ const intro = {
     ],
     essentialIntro: 'Eight entry points, from shared-depth architectures to latent reasoning. Short names link to the original papers; this is a reading selection, not a ranking.',
     essentialHeaders: ['Paper / model', 'Research question'],
-    catalogHint: `Choose a topic, then expand a year to see the newest papers first. The [searchable web edition](${site}/#catalog) may lag behind this list.`,
+    catalogHint: 'Choose a topic, then expand a year. Papers are listed newest first.',
     tutorialTitle: 'Hands-on tutorial',
     tutorialIntro: 'Train a Transformer with one shared block and measure when extra passes help or hurt. The [seven-chapter tutorial](tutorials/) uses synthetic data and needs about a minute of training on CPU.',
     notebook: 'Read the notebook', runNotebook: 'Run in Colab', resultsLabel: 'Example results',
@@ -140,7 +139,7 @@ const intro = {
     ],
     essentialIntro: '从共享深度架构到潜在推理，以下八项工作可作为阅读起点。简称链接至论文原文，排列不代表评价高低。',
     essentialHeaders: ['论文 / 模型', '研究问题'],
-    catalogHint: `选择研究方向，展开年份，就能从新到旧浏览论文。也可以去[网页版](${site}/#catalog)搜索，最新收录以本页为准。`,
+    catalogHint: '选择研究方向，再展开年份。每年最新的论文排在最前面。',
     tutorialTitle: '动手教程',
     tutorialIntro: '用一个共享模块搭出循环 Transformer，再改变循环次数，看看哪些题能靠多算几步答对，哪些反而会答错。这份[七章教程](tutorials/README.zh-CN.md)使用合成数据，在 CPU 上训练约需一分钟。',
     notebook: '阅读笔记本', runNotebook: '在 Colab 中运行', resultsLabel: '实验结果示例',
