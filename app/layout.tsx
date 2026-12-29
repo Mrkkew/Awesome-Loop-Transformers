@@ -3,9 +3,9 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import { lastUpdated, papers } from '../lib/papers';
 import './globals.css';
 
-const siteUrl = 'https://awesome-loop-transformers.liyulin.workers.dev';
+const siteUrl = process.env.SITE_URL;
 const catalogUrl = 'https://raw.githubusercontent.com/Mrkkew/Awesome-Loop-Transformers/main/data/papers.json';
-const description = 'A bilingual research atlas of looped and recurrent-depth Transformers, latent reasoning, adaptive compute, and test-time compute.';
+const description = 'Explore looped Transformers, latent reasoning, and adaptive computation through papers, bilingual research notes, and a hands-on tutorial.';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -18,7 +18,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: siteUrl ? new URL(siteUrl) : undefined,
+  icons: { icon: '/favicon.svg' },
   title: {
     default: 'Awesome Loop Transformers',
     template: '%s · Awesome Loop Transformers',
@@ -27,9 +28,7 @@ export const metadata: Metadata = {
   keywords: ['looped transformer', 'recurrent depth', 'latent reasoning', 'test-time compute', 'awesome list'],
   authors: [{ name: 'Awesome Loop Transformers contributors' }],
   creator: 'Awesome Loop Transformers contributors',
-  alternates: {
-    canonical: '/',
-  },
+  alternates: siteUrl ? { canonical: '/' } : undefined,
   robots: {
     index: true,
     follow: true,
@@ -42,9 +41,9 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Awesome Loop Transformers',
-    description: 'A bilingual research atlas of looped Transformers and latent reasoning · 2024—present',
+    description,
     type: 'website',
-    url: '/',
+    url: siteUrl,
     siteName: 'Awesome Loop Transformers',
     locale: 'en_US',
     alternateLocale: ['zh_CN'],
@@ -53,7 +52,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Awesome Loop Transformers',
-    description: 'A bilingual research atlas of looped Transformers and latent reasoning · 2024—present',
+    description,
     images: ['/og.png'],
   },
 };
@@ -78,7 +77,7 @@ const structuredData = {
     '@type': 'Dataset',
     name: 'Awesome Loop Transformers paper catalog',
     description: `A bilingual catalog of ${papers.length} papers and projects covering looped Transformers and related latent-reasoning research.`,
-    url: `${siteUrl}/#catalog`,
+    url: siteUrl ? new URL('/#catalog', siteUrl).href : catalogUrl,
     license: 'https://creativecommons.org/licenses/by/4.0/',
     dateModified: lastUpdated,
     creator: {

@@ -1,9 +1,10 @@
 import type { MetadataRoute } from 'next';
 import { lastUpdated } from '../lib/papers';
 
-const siteUrl = 'https://awesome-loop-transformers.liyulin.workers.dev';
-
 export default function sitemap(): MetadataRoute.Sitemap {
+  const siteUrl = process.env.SITE_URL;
+  if (!siteUrl) return [];
+
   return [
     {
       url: siteUrl,
