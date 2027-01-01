@@ -96,7 +96,7 @@ const intro = {
     surveyLabel: 'Companion survey',
     catalogLabel: 'Paper catalog',
     starTitle: 'Star history',
-    starAlt: (name) => `Cumulative GitHub stars for ${name} over time, with the latest total above the final point`,
+    starAlt: (name) => `GitHub stars over time for ${name}, with the latest recorded count above the final point`,
     back: '↑ Back to catalog',
   },
   zh: {
@@ -160,7 +160,7 @@ const intro = {
     surveyLabel: '配套综述',
     catalogLabel: '论文目录',
     starTitle: 'Star 趋势',
-    starAlt: (name) => `${name} 的 Star 增长曲线，纵轴表示累计 Star 数，曲线末端标出最新总数`,
+    starAlt: (name) => `${name} 的 GitHub Star 数变化，曲线末端标出最近一次更新时的总数`,
     back: '↑ 返回目录',
   },
 };

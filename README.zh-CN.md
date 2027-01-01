@@ -2555,7 +2555,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="public/star-history-dark.svg">
-  <img alt="Mrkkew/Awesome-Loop-Transformers 的 Star 增长曲线，纵轴表示累计 Star 数，曲线末端标出最新总数" src="public/star-history.svg" width="100%">
+  <img alt="Mrkkew/Awesome-Loop-Transformers 的 GitHub Star 数变化，曲线末端标出最近一次更新时的总数" src="public/star-history.svg" width="100%">
 </picture>
 
 ---

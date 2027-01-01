@@ -1,12 +1,11 @@
 #!/usr/bin/env node
 /**
- * Writes data/star-history.json plus two SVGs (light and dark) from the repo's
- * stargazer list, so the README can show a chart that this repository owns.
- *
- * The stargazer endpoint only returns timestamps to authenticated callers, so
- * this needs a token with `public_repo` (the workflow supplies GITHUB_TOKEN).
+ * Update the saved trend and both README charts from the repository's star
+ * count. Use stargazer timestamps to place new stars on their actual dates.
+ * The existing daily workflow supplies GITHUB_TOKEN.
  *
  *   GITHUB_TOKEN=... node scripts/star-history.mjs
+ *   node scripts/star-history.mjs --redraw            # render the saved history offline
  *   node scripts/star-history.mjs --stars=stars.json  # already-fetched stargazers
  *   node scripts/star-history.mjs --fixture           # synthetic data, for styling
  */
@@ -17,6 +16,7 @@ const OUT_JSON = 'data/star-history.json';
 const OUT_LIGHT = 'public/star-history.svg';
 const OUT_DARK = 'public/star-history-dark.svg';
 const fixture = process.argv.includes('--fixture');
+const redraw = process.argv.includes('--redraw');
 const starsFile = process.argv.find((arg) => arg.startsWith('--stars='))?.slice(8);
 
 const CYAN = '#1F7A99';
@@ -26,7 +26,7 @@ const day = (iso) => iso.slice(0, 10);
 const parse = (s) => new Date(`${s}T00:00:00Z`).getTime();
 const fmt = (ms) => new Date(ms).toISOString().slice(0, 10);
 
-/** All stargazers, oldest first, as [{ starred_at }] — paginated 100 at a time. */
+/** Stargazer timestamps, oldest first, paginated 100 at a time. */
 async function fetchStargazers(token) {
   const stars = [];
   for (let page = 1; page <= 100; page += 1) {
@@ -44,7 +44,7 @@ async function fetchStargazers(token) {
     }
     const batch = await res.json();
     if (!Array.isArray(batch) || batch.length === 0) break;
-    stars.push(...batch.map((item) => item.starred_at ?? item));
+    stars.push(...batch.map((item) => item.starred_at));
     if (batch.length < 100) break;
   }
   return stars.filter(Boolean).sort();
@@ -57,26 +57,23 @@ async function repoMeta(token) {
   });
   if (!res.ok) throw new Error(`${res.status} ${res.statusText} for repo metadata`);
   const { stargazers_count: total, created_at: created } = await res.json();
+  if (!Number.isSafeInteger(total) || total < 0) throw new Error('Invalid GitHub star count');
   return { total, created: day(created) };
 }
 
-/** One point per day that gained a star, starting from zero on the creation day. */
-function toSeries(stars, created) {
-  const counts = new Map();
-  for (const iso of stars) {
-    const d = day(iso);
-    counts.set(d, (counts.get(d) ?? 0) + 1);
+// GitHub lists only current stargazers. Recounting them from scratch would
+// erase earlier observations whenever somebody removed a star.
+function toSeries(stars, created, total, previous) {
+  const points = new Map(previous?.points ?? [[created, 0]]);
+  const recent = previous ? stars.filter((iso) => Date.parse(iso) > Date.parse(previous.updated)) : stars;
+  let count = previous?.points.at(-1)?.[1] ?? 0;
+  if (count + recent.length === total) {
+    for (const iso of recent) points.set(day(iso), ++count);
+  } else if (count !== total) {
+    // The timestamps cannot date a net change exactly. Record the observed total.
+    points.set(fmt(Date.now()), total);
   }
-  const points = [[created, 0]];
-  let running = 0;
-  for (const d of [...counts.keys()].sort()) {
-    running += counts.get(d);
-    points.push([d, running]);
-  }
-  const last = points.at(-1);
-  if (last[1] !== stars.length) points.push([fmt(Date.now()), stars.length]);
-  // a day that appears twice draws a vertical hook; keep the later value
-  return points.filter(([d], i) => i === 0 || d !== points[i - 1][0]);
+  return [...points];
 }
 
 const DAY_MS = 86_400_000;
@@ -87,8 +84,8 @@ function dateLabel(ms) {
   return `${MONTHS[date.getUTCMonth()]} ${date.getUTCDate()}, ${date.getUTCFullYear()}`;
 }
 
-// Keep actual counts at both endpoints, on Sundays and on the first of each
-// month. Anchor both ends of long quiet periods so the curve stays flat.
+// Keep every change and the month boundaries used for the time axis.
+// Anchor both ends of long quiet periods so the curve stays flat.
 function snapshots(points) {
   const samples = [];
   for (let i = 0; i < points.length; i += 1) {
@@ -98,9 +95,7 @@ function snapshots(points) {
     const quiet = i === 0 || next - start >= 7 * DAY_MS;
     for (let ms = start; ms < next; ms += DAY_MS) {
       const date = new Date(ms);
-      const boundary = ms === start || ms === next - DAY_MS;
-      const checkpoint = date.getUTCDay() === 0 || date.getUTCDate() === 1;
-      if (checkpoint || (quiet && boundary) || i === points.length - 1) {
+      if (ms === start || date.getUTCDate() === 1 || (quiet && ms === next - DAY_MS)) {
         samples.push([ms, count]);
       }
     }
@@ -121,7 +116,10 @@ function smoothPath(pts) {
   const m = new Array(n);
   m[0] = slope[0];
   m[n - 1] = slope[n - 2];
-  for (let i = 1; i < n - 1; i += 1) m[i] = (slope[i - 1] + slope[i]) / 2;
+  for (let i = 1; i < n - 1; i += 1) {
+    // A local peak or dip needs a horizontal tangent to avoid overshooting.
+    m[i] = slope[i - 1] * slope[i] <= 0 ? 0 : (slope[i - 1] + slope[i]) / 2;
+  }
   for (let i = 0; i < n - 1; i += 1) {
     if (slope[i] === 0) {
       m[i] = 0;
@@ -147,7 +145,7 @@ function smoothPath(pts) {
   return d;
 }
 
-function renderSvg(points, meta, theme) {
+function renderSvg(points, theme) {
   const dark = theme === 'dark';
   const bg = dark ? '#0D1117' : '#FFFFFF';
   const muted = dark ? '#A5B2C1' : '#566579';
@@ -161,15 +159,22 @@ function renderSvg(points, meta, theme) {
   const series = snapshots(points);
   const [start] = series[0];
   const [end, total] = series.at(-1);
+  const peak = Math.max(1, ...series.map(([, count]) => count));
   const totalLabel = `${total} ${total === 1 ? 'star' : 'stars'}`;
   const left = 36;
   // Allow for half the width of the centered total at the largest text size.
-  const right = W - Math.max(left, 10 + String(total).length * 11);
+  const labelInset = Math.max(left, 10 + String(total).length * 11);
+  const right = W - labelInset;
   const top = 54;
   const bottom = H - 51;
-  const x = (ms) => left + (ms - start) / (end - start || 1) * (right - left);
-  const y = (value) => bottom - value / (total || 1) * (bottom - top);
-  const curve = smoothPath(series.map(([ms, value]) => [x(ms), y(value)]));
+  const x = (ms) => start === end ? right : left + (ms - start) / (end - start) * (right - left);
+  const y = (value) => bottom - value / peak * (bottom - top);
+  const endY = y(total);
+  const coordinates = series.map(([ms, value]) => [x(ms), y(value)]);
+  const curve = smoothPath(coordinates);
+  // Clear both ends of any segment under the label, even after a drop.
+  const tail = coordinates.findIndex(([cx]) => cx >= right - labelInset);
+  const labelY = Math.min(...coordinates.slice(Math.max(0, tail - 1)).map(([, cy]) => cy)) - 19;
   // Unnumbered ticks keep the latest star count as the only visible number.
   const ticks = [];
   const guides = [];
@@ -192,8 +197,8 @@ function renderSvg(points, meta, theme) {
   }
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" fill="${muted}">
-  <title id="title">${meta.title} · ${totalLabel} on ${dateLabel(end)}</title>
-  <desc id="desc">Cumulative GitHub stars from ${dateLabel(start)} to ${dateLabel(end)}.</desc>
+  <title id="title">Awesome Loop Transformers · ${totalLabel} on ${dateLabel(end)}</title>
+  <desc id="desc">GitHub star count from ${dateLabel(start)} to ${dateLabel(end)}.</desc>
   <style>
     @media (max-width: 600px) {
       text { font-size: 21px }
@@ -216,59 +221,59 @@ function renderSvg(points, meta, theme) {
   </defs>
   <rect width="100%" height="100%" fill="${bg}"/>
   <path d="${guides.join(' ')}" fill="none" stroke="${grid}" stroke-dasharray="3 5"/>
-  <path d="${curve} L${x(end)} ${bottom} H${left} Z" fill="url(#area)"/>
+  ${series.length > 1 ? `<path d="${curve} L${right} ${bottom} H${left} Z" fill="url(#area)"/>` : ''}
   <path class="axes" d="M${left} ${top} V${bottom} H${right} ${ticks.join(' ')}" fill="none" stroke="${axis}" stroke-width="1.5"/>
   <path class="trend" d="${curve}" fill="none" stroke="${accent}" stroke-width="3" stroke-linecap="round"/>
   <text x="${left}" y="${top - 19}" font-weight="500">Stars</text>
   ${labels.join('\n  ')}
-  <circle cx="${x(end)}" cy="${y(total)}" r="11" fill="${accent}" opacity="0.14"/>
-  <circle cx="${x(end)}" cy="${y(total)}" r="6" fill="${accent}" stroke="${bg}" stroke-width="2"/>
-  <text class="total" x="${right}" y="${top - 19}" text-anchor="middle" font-size="19" font-weight="500" fill="${ink}">${total}</text>
+  <circle cx="${right}" cy="${endY}" r="11" fill="${accent}" opacity="0.14"/>
+  <circle cx="${right}" cy="${endY}" r="6" fill="${accent}" stroke="${bg}" stroke-width="2"/>
+  <text class="total" x="${right}" y="${labelY}" text-anchor="middle" font-size="19" font-weight="500" fill="${ink}">${total}</text>
 </svg>
 `;
 }
 
 const token = process.env.GITHUB_TOKEN ?? process.env.GH_TOKEN ?? '';
+const previous = existsSync(OUT_JSON) ? JSON.parse(readFileSync(OUT_JSON, 'utf8')) : null;
 
 let points;
-let meta;
-
-if (fixture) {
+if (redraw) {
+  if (!previous) throw new Error(`Missing ${OUT_JSON}. Fetch the star history first.`);
+  if (previous.total !== previous.points.at(-1)?.[1]) throw new Error('Saved star count and last point disagree. Refresh from GitHub.');
+  points = previous.points;
+} else if (fixture) {
   // A fixed, obviously synthetic curve so the styling can be reviewed offline.
-  meta = { title: 'Awesome Loop Transformers', total: 25, created: '2026-09-04', lastStar: '2026-11-24' };
   points = [['2026-09-04', 0], ['2026-09-18', 3], ['2026-10-02', 7], ['2026-10-19', 9], ['2026-11-05', 14], ['2026-11-16', 19], ['2026-11-24', 25]];
+} else if (starsFile) {
+  const stars = JSON.parse(readFileSync(starsFile, 'utf8')).map((item) => item?.starred_at ?? item).filter(Boolean).sort();
+  const created = previous?.points[0]?.[0] ?? (stars.length ? day(stars[0]) : fmt(Date.now()));
+  points = toSeries(stars, created, stars.length);
 } else {
-  // --stars exists because api.github.com is not reachable from every network
-  // (this laptop has to talk to it through a gateway); the workflow does not
-  // need it, it can call the API directly.
-  const stars = starsFile
-    ? JSON.parse(readFileSync(starsFile, 'utf8')).map((item) => item?.starred_at ?? item).filter(Boolean).sort()
-    : await fetchStargazers(token);
-  const onDisk = existsSync(OUT_JSON) ? JSON.parse(readFileSync(OUT_JSON, 'utf8')) : null;
-  const { total, created } = starsFile
-    ? { total: stars.length, created: onDisk?.points?.[0]?.[0] ?? day(stars[0]) }
-    : await repoMeta(token);
-  points = toSeries(stars, created);
-  meta = {
-    title: 'Awesome Loop Transformers',
-    total: Math.max(total, points.at(-1)[1]),
-    created,
-    lastStar: day(stars.at(-1) ?? created),
-  };
+  const { total, created } = await repoMeta(token);
+  const last = previous?.points.at(-1)?.[1] ?? 0;
+  let stars = [];
+  if (total > last) {
+    try {
+      stars = await fetchStargazers(token);
+    } catch (error) {
+      if (!previous) throw error;
+      console.warn(`Using today's verified count without individual timestamps: ${error.message}`);
+    }
+  }
+  points = toSeries(stars, created, total, previous);
 }
 
-// A run that finds no new star must leave the tree alone: otherwise the daily
-// workflow would commit a new timestamp every day.
-const previous = existsSync(OUT_JSON) ? JSON.parse(readFileSync(OUT_JSON, 'utf8')) : null;
-const drawn = existsSync(OUT_LIGHT) && existsSync(OUT_DARK);
-if (previous && drawn && previous.total === meta.total && JSON.stringify(previous.points) === JSON.stringify(points)) {
-  console.log(`${meta.total} stars, nothing new since ${day(previous.updated ?? '')}`);
-  process.exit(0);
+// A redraw must repair stale SVGs without changing the observation timestamp.
+const total = points.at(-1)[1];
+if (previous?.total !== total || JSON.stringify(previous.points) !== JSON.stringify(points)) {
+  mkdirSync('data', { recursive: true });
+  const updated = new Date().toISOString().slice(0, 19) + 'Z';
+  writeFileSync(OUT_JSON, `${JSON.stringify({ repo: REPO, updated, total, points }, null, 2)}\n`);
 }
 
-mkdirSync('data', { recursive: true });
 mkdirSync('public', { recursive: true });
-writeFileSync(OUT_JSON, `${JSON.stringify({ repo: REPO, updated: new Date().toISOString().slice(0, 19) + 'Z', total: meta.total, points }, null, 2)}\n`);
-writeFileSync(OUT_LIGHT, renderSvg(points, meta, 'light'));
-writeFileSync(OUT_DARK, renderSvg(points, meta, 'dark'));
-console.log(`${meta.total} stars over ${points.length} points → ${OUT_JSON}, ${OUT_LIGHT}, ${OUT_DARK}`);
+for (const [file, theme] of [[OUT_LIGHT, 'light'], [OUT_DARK, 'dark']]) {
+  const svg = renderSvg(points, theme);
+  if (!existsSync(file) || readFileSync(file, 'utf8') !== svg) writeFileSync(file, svg);
+}
+console.log(`${total} stars over ${points.length} points → ${OUT_JSON}, ${OUT_LIGHT}, ${OUT_DARK}`);
