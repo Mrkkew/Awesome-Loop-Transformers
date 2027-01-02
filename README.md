@@ -11,9 +11,9 @@
 
 <p align="center"><strong><a href="https://arxiv.org/abs/2612.21644">Looped Transformers: From Parameter Efficiency to Inference-Time Scaling</a></strong><br>Companion survey · <a href="https://arxiv.org/pdf/2612.21644">PDF</a> · <a href="#citation">BibTeX</a></p>
 
-<p align="center"><strong><a href="#essential-reading">8 key papers</a></strong> · <a href="#complete-catalog">All 443 papers</a> · <a href="#tutorial">Tutorial</a></p>
+<p align="center"><strong><a href="#essential-reading">8 key papers</a></strong> · <a href="#complete-catalog">All 444 papers</a> · <a href="#tutorial">Tutorial</a></p>
 
-<p align="center"><sub>10 topics · Updated 2026-12-28 · <a href="#sources">Paper sources</a></sub></p>
+<p align="center"><sub>10 topics · Updated 2026-12-31 · <a href="#sources">Paper sources</a></sub></p>
 
 <p align="center"><a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/actions/workflows/ci.yml"><img alt="Data and build" src="https://img.shields.io/github/actions/workflow/status/Mrkkew/Awesome-Loop-Transformers/ci.yml?style=flat-square&label=build&labelColor=080b18"></a>&nbsp;<a href="LICENSE"><img alt="License: CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-a78bfa?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="data/papers.json"><img alt="JSON catalog" src="https://img.shields.io/badge/data-JSON-c6ff4a?style=flat-square&labelColor=080b18"></a></p>
 
@@ -72,7 +72,7 @@ Eight entry points, from shared-depth architectures to latent reasoning. Short n
 
 **Broader latent reasoning:** selected work on continuous thoughts, implicit CoT, and recursive reasoning, including Coconut, HRM, and TRM. These methods need not use a looped Transformer and are listed separately.
 
-Of the **437 works from 2024 onward**, **387** belong to the core track and **50** to broader latent reasoning. Earlier foundations are also included.
+Of the **438 works from 2024 onward**, **388** belong to the core track and **50** to broader latent reasoning. Earlier foundations are also included.
 
 <a id="complete-catalog"></a>
 
@@ -88,7 +88,7 @@ Choose a topic, then expand a year. Papers are listed newest first.
 | **[Latent Reasoning (35)](#latent-reasoning)** | Test-time depth, silent multi-step computation, Huginn, Ouro, and latent CoT. |
 | **[Adaptive Compute (37)](#adaptive-compute)** | Token routing, learned halting, early exit, and budget-conditioned depth. |
 | **[Training & Analysis (56)](#training--analysis)** | Optimization, stability, residual scaling, fixed points, and mechanistic studies. |
-| **[Systems & Applications (79)](#systems--applications)** | Serving, KV memory, parallel loops, code, and tool use. |
+| **[Systems & Applications (80)](#systems--applications)** | Serving, KV memory, parallel loops, code, and tool use. |
 | **[Looped Vision, Diffusion & Multimodal (42)](#looped-vision,-diffusion--multimodal)** | Diffusion, video, vision-language, retrieval, robotics, and scientific imaging built on repeated depth. |
 | **[Safety & Monitoring (15)](#safety--monitoring)** | Depth-dependent jailbreaks, latent monitoring, steering, and depth-robust alignment. |
 | **[Broader Latent Reasoning (51)](#broader-latent-reasoning)** | Continuous thoughts, implicit CoT, hierarchical recurrence, HRM, and TRM. |
@@ -1504,7 +1504,12 @@ Choose a topic, then expand a year. Papers are listed newest first.
 ### Systems & Applications
 
 <details>
-<summary><strong>2026</strong> · 78 papers</summary>
+<summary><strong>2026</strong> · 79 papers</summary>
+
+- **[Read Once, Loop Many: Fast Long-Context Decoding for Looped Language Models](https://arxiv.org/abs/2612.46794)**<br>
+  Zhixu Du et al. · *arXiv 2026*<br>
+  Looped models read the whole KV cache again at every loop, which dominates long-context decoding. ROLM treats context chunks as the experts of an MoE layer: a few full-read loops store each chunk's output, log-mass and gradient, and the remaining loops route with one dot product per chunk and re-read only the top chunk. Training-free with a proven error bound; in vLLM, decode steps are 3.3x faster on Huginn and 4.4x on recurrent Llama-3.2 at 32K, within one point of exact attention.<br>
+  [Paper](https://arxiv.org/abs/2612.46794) · [Code](https://github.com/ZhixuDu/ROLM) · [Project](https://zhixudu.github.io/projects/rolm/)
 
 - **[ShiftMind: Dual-System Reinforcement Learning for NMR Structure Elucidation](https://arxiv.org/abs/2612.44685)**<br>
   Jiarun Liu et al. · *arXiv 2026*<br>

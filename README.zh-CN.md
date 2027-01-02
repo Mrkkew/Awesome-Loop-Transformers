@@ -11,9 +11,9 @@
 
 <p align="center"><strong><a href="https://arxiv.org/abs/2612.21644">Looped Transformers: From Parameter Efficiency to Inference-Time Scaling</a></strong><br>配套综述 · <a href="https://arxiv.org/pdf/2612.21644">PDF</a> · <a href="#citation">BibTeX</a></p>
 
-<p align="center"><strong><a href="#essential-reading">先读这 8 篇</a></strong> · <a href="#complete-catalog">全部 443 篇论文</a> · <a href="#tutorial">动手教程</a></p>
+<p align="center"><strong><a href="#essential-reading">先读这 8 篇</a></strong> · <a href="#complete-catalog">全部 444 篇论文</a> · <a href="#tutorial">动手教程</a></p>
 
-<p align="center"><sub>10 个研究方向 · 文献更新于 2026-12-28 · <a href="#sources">收录依据</a></sub></p>
+<p align="center"><sub>10 个研究方向 · 文献更新于 2026-12-31 · <a href="#sources">收录依据</a></sub></p>
 
 <p align="center"><a href="https://github.com/Mrkkew/Awesome-Loop-Transformers/actions/workflows/ci.yml"><img alt="Data and build" src="https://img.shields.io/github/actions/workflow/status/Mrkkew/Awesome-Loop-Transformers/ci.yml?style=flat-square&label=build&labelColor=080b18"></a>&nbsp;<a href="LICENSE"><img alt="License: CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-a78bfa?style=flat-square&labelColor=080b18"></a>&nbsp;<a href="data/papers.json"><img alt="JSON catalog" src="https://img.shields.io/badge/data-JSON-c6ff4a?style=flat-square&labelColor=080b18"></a></p>
 
@@ -72,7 +72,7 @@
 
 **广义潜在推理：**连续思维、隐式 CoT 与递归推理等方向的代表性工作，包括 Coconut、HRM 和 TRM。这些方法不一定采用循环 Transformer，因此单独分类。
 
-2024 年以来共收录 **437** 项工作，其中核心方向 **387** 项、广义潜在推理 **50** 项；目录同时保留更早的基础研究。
+2024 年以来共收录 **438** 项工作，其中核心方向 **388** 项、广义潜在推理 **50** 项；目录同时保留更早的基础研究。
 
 <a id="complete-catalog"></a>
 
@@ -88,7 +88,7 @@
 | **[潜在推理（35）](#latent-reasoning)** | 测试时深度、隐状态中的多步计算，以及潜在 CoT。 |
 | **[自适应计算（37）](#adaptive-compute)** | Token 级路由、学习式停止、提前退出与预算条件深度。 |
 | **[训练与机制分析（56）](#training--analysis)** | 优化、稳定性、收敛、不动点与过度思考。 |
-| **[系统与应用（79）](#systems--applications)** | 推理延迟、KV 内存、并行循环，以及代码与工具调用。 |
+| **[系统与应用（80）](#systems--applications)** | 推理延迟、KV 内存、并行循环，以及代码与工具调用。 |
 | **[循环视觉、扩散与多模态（42）](#looped-vision,-diffusion--multimodal)** | 扩散、视频、视觉语言、检索、机器人与科学成像中的循环深度。 |
 | **[安全与监控（15）](#safety--monitoring)** | 随循环深度变化的越狱风险、潜在计算监控、激活引导与深度稳健对齐。 |
 | **[广义潜在推理（51）](#broader-latent-reasoning)** | 连续思维、隐式 CoT、层次循环、HRM 与 TRM。 |
@@ -1504,7 +1504,12 @@
 ### 系统与应用
 
 <details>
-<summary><strong>2026</strong> · 78 篇</summary>
+<summary><strong>2026</strong> · 79 篇</summary>
+
+- **[Read Once, Loop Many: Fast Long-Context Decoding for Looped Language Models](https://arxiv.org/abs/2612.46794)**<br>
+  Zhixu Du et al. · *arXiv 2026*<br>
+  循环模型在每一轮都会重新读取完整的 KV 缓存，这在长上下文解码中占据主要开销。ROLM 把上下文分块视为 MoE 层的专家：少数完整读取的轮次保存每个分块的输出、对数质量和梯度，其余轮次只用每块一次点积进行路由，并仅重读得分最高的分块。该方法无需训练并有误差上界证明；在 vLLM 中，Huginn 的解码步提速 3.3 倍，循环 Llama-3.2 在 32K 上下文下提速 4.4 倍，与精确注意力的差距在 1 个点以内。<br>
+  [论文](https://arxiv.org/abs/2612.46794) · [代码](https://github.com/ZhixuDu/ROLM) · [主页](https://zhixudu.github.io/projects/rolm/)
 
 - **[ShiftMind: Dual-System Reinforcement Learning for NMR Structure Elucidation](https://arxiv.org/abs/2612.44685)**<br>
   Jiarun Liu et al. · *arXiv 2026*<br>

@@ -2656,6 +2656,22 @@ export const papers: Paper[] = [
     },
     paper: 'https://arxiv.org/abs/2612.44685',
   },
+  {
+    id: '2612.46794',
+    date: '2026-12-29',
+    title: 'Read Once, Loop Many: Fast Long-Context Decoding for Looped Language Models',
+    authors: 'Zhixu Du et al.',
+    venue: 'arXiv 2026',
+    category: 'Systems & Applications',
+    tags: ['kv-cache', 'long-context', 'sparse-attention', 'inference-latency'],
+    summary: {
+      en: 'Looped models read the whole KV cache again at every loop, which dominates long-context decoding. ROLM treats context chunks as the experts of an MoE layer: a few full-read loops store each chunk\'s output, log-mass and gradient, and the remaining loops route with one dot product per chunk and re-read only the top chunk. Training-free with a proven error bound; in vLLM, decode steps are 3.3x faster on Huginn and 4.4x on recurrent Llama-3.2 at 32K, within one point of exact attention.',
+      zh: '循环模型在每一轮都会重新读取完整的 KV 缓存，这在长上下文解码中占据主要开销。ROLM 把上下文分块视为 MoE 层的专家：少数完整读取的轮次保存每个分块的输出、对数质量和梯度，其余轮次只用每块一次点积进行路由，并仅重读得分最高的分块。该方法无需训练并有误差上界证明；在 vLLM 中，Huginn 的解码步提速 3.3 倍，循环 Llama-3.2 在 32K 上下文下提速 4.4 倍，与精确注意力的差距在 1 个点以内。',
+    },
+    paper: 'https://arxiv.org/abs/2612.46794',
+    code: 'https://github.com/ZhixuDu/ROLM',
+    project: 'https://zhixudu.github.io/projects/rolm/',
+  },
 ];
 
-export const lastUpdated = '2026-12-28';
+export const lastUpdated = '2026-12-31';
