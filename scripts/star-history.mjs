@@ -19,9 +19,6 @@ const fixture = process.argv.includes('--fixture');
 const redraw = process.argv.includes('--redraw');
 const starsFile = process.argv.find((arg) => arg.startsWith('--stars='))?.slice(8);
 
-const CYAN = '#1F7A99';
-const LIME = '#C8FF62';
-
 const day = (iso) => iso.slice(0, 10);
 const parse = (s) => new Date(`${s}T00:00:00Z`).getTime();
 const fmt = (ms) => new Date(ms).toISOString().slice(0, 10);
@@ -148,14 +145,13 @@ function smoothPath(pts) {
 function renderSvg(points, theme) {
   const dark = theme === 'dark';
   const bg = dark ? '#0D1117' : '#FFFFFF';
-  const muted = dark ? '#A5B2C1' : '#566579';
-  const axis = dark ? '#7D8C9E' : '#8291A2';
-  const grid = dark ? '#29333D' : '#E1E7ED';
-  const ink = dark ? '#E6EDF3' : '#1F2937';
-  const accent = dark ? LIME : CYAN;
+  const muted = dark ? '#B7C0CB' : '#46515E';
+  const axis = dark ? '#98A3AF' : '#56616D';
+  const ink = dark ? '#F0F6FC' : '#1F2328';
+  const accent = dark ? '#FF896A' : '#DF4B29';
 
   const W = 832;
-  const H = 318;
+  const H = 356;
   const series = snapshots(points);
   const [start] = series[0];
   const [end, total] = series.at(-1);
@@ -177,11 +173,9 @@ function renderSvg(points, theme) {
   const labelY = Math.min(...coordinates.slice(Math.max(0, tail - 1)).map(([, cy]) => cy)) - 19;
   // Unnumbered ticks keep the latest star count as the only visible number.
   const ticks = [];
-  const guides = [];
   for (let i = 1; i <= 4; i += 1) {
     const cy = (bottom - (bottom - top) * i / 4).toFixed(1);
     ticks.push(`M${left} ${cy} h-6`);
-    guides.push(`M${left} ${cy} H${right}`);
   }
 
   const labels = [];
@@ -213,22 +207,13 @@ function renderSvg(points, theme) {
       .trend { stroke-width: 4.5 }
     }
   </style>
-  <defs>
-    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
-      <stop stop-color="${accent}" stop-opacity="0.17"/>
-      <stop offset="100%" stop-color="${accent}" stop-opacity="0.02"/>
-    </linearGradient>
-  </defs>
   <rect width="100%" height="100%" fill="${bg}"/>
-  <path d="${guides.join(' ')}" fill="none" stroke="${grid}" stroke-dasharray="3 5"/>
-  ${series.length > 1 ? `<path d="${curve} L${right} ${bottom} H${left} Z" fill="url(#area)"/>` : ''}
   <path class="axes" d="M${left} ${top} V${bottom} H${right} ${ticks.join(' ')}" fill="none" stroke="${axis}" stroke-width="1.5"/>
-  <path class="trend" d="${curve}" fill="none" stroke="${accent}" stroke-width="3" stroke-linecap="round"/>
-  <text x="${left}" y="${top - 19}" font-weight="500">Stars</text>
+  <path class="trend" d="${curve}" fill="none" stroke="${accent}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="${left}" y="${top - 19}" font-weight="500">GitHub Stars</text>
   ${labels.join('\n  ')}
-  <circle cx="${right}" cy="${endY}" r="11" fill="${accent}" opacity="0.14"/>
-  <circle cx="${right}" cy="${endY}" r="6" fill="${accent}" stroke="${bg}" stroke-width="2"/>
-  <text class="total" x="${right}" y="${labelY}" text-anchor="middle" font-size="19" font-weight="500" fill="${ink}">${total}</text>
+  <circle cx="${right}" cy="${endY}" r="4.5" fill="${accent}"/>
+  <text class="total" x="${right}" y="${labelY}" text-anchor="middle" font-size="20" font-weight="600" fill="${ink}">${total}</text>
 </svg>
 `;
 }

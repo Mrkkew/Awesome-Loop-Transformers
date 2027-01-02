@@ -265,10 +265,12 @@ function render(lang) {
     `**${t.catalogLabel}**`, '', '```bibtex', catalogBibtex, '```', '',
     ...(starHistory ? [
       ...section(t.starTitle, 'star-history'),
-      '<picture>',
-      `  <source media="(prefers-color-scheme: dark)" srcset="public/star-history-dark.svg">`,
-      `  <img alt="${t.starAlt(starHistory.repo)}" src="public/star-history.svg" width="100%">`,
-      '</picture>',
+      '<p align="center">',
+      '  <picture>',
+      '    <source media="(prefers-color-scheme: dark)" srcset="public/star-history-dark.svg">',
+      `    <img alt="${t.starAlt(starHistory.repo)}" src="public/star-history.svg">`,
+      '  </picture>',
+      '</p>',
       '',
     ] : []),
     '---', '', `CC BY 4.0 · Maintained by [Yulin Li](${scholar}) · ${dataLinks}`, '');

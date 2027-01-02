@@ -2553,10 +2553,12 @@ Missing a paper or found an error? [Suggest a paper](https://github.com/Mrkkew/A
 
 ## Star history
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="public/star-history-dark.svg">
-  <img alt="GitHub stars over time for Mrkkew/Awesome-Loop-Transformers, with the latest recorded count above the final point" src="public/star-history.svg" width="100%">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/star-history-dark.svg">
+    <img alt="GitHub stars over time for Mrkkew/Awesome-Loop-Transformers, with the latest recorded count above the final point" src="public/star-history.svg">
+  </picture>
+</p>
 
 ---
 
